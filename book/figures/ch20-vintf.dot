@@ -1,0 +1,13 @@
+// ch20-vintf.dot - the four files that libvintf compares
+digraph vintf {
+    rankdir=TB; nodesep=0.9; ranksep=0.7;
+    node [fontname="Helvetica", fontsize=10, shape=box, style=filled, fillcolor="#dbe9f6", color="#555555", width=2.5];
+    edge [fontname="Helvetica", fontsize=9, color="#555555", dir=both];
+    subgraph cluster_f { label="framework: system, system_ext, product"; fontname="Helvetica"; fontsize=10; color="#999999";
+        fcm [label="compatibility matrix (FCM)\none file per level: what I accept", fillcolor="#fff2cc"];
+        fm [label="framework manifest (FM)\nwhat I offer to the vendor", fillcolor="#e2f0d9"]; }
+    subgraph cluster_d { label="device: vendor, odm, vendor APEXes"; fontname="Helvetica"; fontsize=10; color="#999999";
+        dm [label="device manifest (DM), fragments\nwhat I offer", fillcolor="#e2f0d9"];
+        dcm [label="device matrix (DCM)\nwhat I need", fillcolor="#fff2cc"]; }
+    fcm -> dm [label="must match"]; fm -> dcm [label="must match"];
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml of the application. build.sh makes one package per way of sharing: it
+     replaces @WAY@ by the name of the way and @LIBRARIES@ by the lines that it needs. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.example.greeting.app.@WAY@"
+    android:versionCode="1" android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="37" />
+    <!-- for the service: the permission to bind, and the right to see the other package -->
+    <uses-permission android:name="org.example.greeting.permission.BIND" />
+    <queries>
+        <package android:name="org.example.greeting.service" />
+    </queries>
+    <application android:label="Greeting @WAY@" android:extractNativeLibs="false">
+        @LIBRARIES@
+        <!-- "adb shell content call" reaches it; only the shell and the system may do so -->
+        <provider android:name="org.example.greeting.app.ReportProvider"
+            android:authorities="org.example.greeting.app.@WAY@" android:exported="true"
+            android:permission="android.permission.DUMP" />
+    </application>
+</manifest>

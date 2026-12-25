@@ -1,0 +1,7 @@
+{
+  "showAtBoot": true,
+  "apps": [
+    { "package": "org.example.journal", "rule": "required", "version": 1,
+      "source": "journal.apk", "sha256": "", "autostart": true }
+  ]
+}

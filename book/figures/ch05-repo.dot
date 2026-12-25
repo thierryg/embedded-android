@@ -1,0 +1,31 @@
+// ch05-repo.dot - where repo puts what it downloads
+digraph repo {
+  rankdir=TB; nodesep=0.35; ranksep=0.45;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style=filled, fillcolor="#eeeeee", height=0.4];
+  edge [fontname="Helvetica", fontsize=9.5];
+  subgraph cluster_server {
+    label="android.googlesource.com"; fontname="Helvetica"; fontsize=10.5; color="#999999"; style=dashed;
+    tool  [label="git-repo\n(the tool)", fillcolor="#e8e0f0"];
+    man   [label="platform/manifest\ndefault.xml", fillcolor="#fff2cc"];
+    super [label="platform/superproject\n(optional)", fillcolor="#fff2cc"];
+    gits  [label="1089 git repositories", fillcolor="#dbe9f6"];
+  }
+  subgraph cluster_repo {
+    label=".repo/"; fontname="Helvetica"; fontsize=10.5; color="#999999";
+    r_tool [label="repo/", fillcolor="#e8e0f0"];
+    r_man  [label="manifests.git\nmanifests/\nmanifest.xml", fillcolor="#fff2cc"];
+    r_loc  [label="local_manifests/\n*.xml (yours)", fillcolor="#f8d7da"];
+    r_obj  [label="project-objects/\n(objects, by name)", fillcolor="#dbe9f6"];
+    r_prj  [label="projects/\n(HEAD, index, by path)", fillcolor="#dbe9f6"];
+  }
+  tree [label="working tree:  art/  bionic/  build/make/  frameworks/base/  system/core/ ...", fillcolor="#e2f0d9", width=5.6];
+  tool -> r_tool [label="repo init"];
+  man -> r_man [label="repo init"];
+  super -> r_man [label="commit ids", style=dashed];
+  gits -> r_obj [label="repo sync: fetch"];
+  r_man -> r_prj [style=invis];
+  r_loc -> r_man [label="adds, removes", constraint=false];
+  r_obj -> r_prj [label="shared", constraint=false];
+  r_prj -> tree [label="checkout, .git links"];
+  r_man -> tree [label="paths, linkfile, copyfile"];
+}

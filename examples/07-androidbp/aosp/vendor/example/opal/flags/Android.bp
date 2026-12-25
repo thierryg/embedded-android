@@ -1,0 +1,43 @@
+// vendor/example/opal/flags/Android.bp - feature flags, and properties that depend on the product
+
+// [snippet:flags]
+aconfig_declarations {
+    name: "opal-flags",
+    package: "org.example.opal.flags",
+    container: "vendor",
+    srcs: ["opal.aconfig"],
+}
+
+cc_aconfig_library {
+    name: "libopal_flags",
+    aconfig_declarations: "opal-flags",
+    vendor: true,
+}
+
+java_aconfig_library {
+    name: "opal-flags-java",
+    aconfig_declarations: "opal-flags",
+}
+
+// [/snippet]
+
+// [snippet:select]
+// The makefile of a product sets the variable "bus" of the namespace "opal":
+//     $(call soong_config_set,opal,bus,spi)
+cc_library_static {
+    name: "libopal_bus",
+    vendor: true,
+    static_libs: ["libopal_flags"],
+    // select() chooses a value during the analysis
+    srcs: select(soong_config_variable("opal", "bus"), {
+        "i2c": ["bus_i2c.cpp"],
+        "spi": ["bus_spi.cpp"],
+        default: ["bus_none.cpp"],
+    }) + ["bus.cpp"],
+    cflags: select((arch(), release_flag("RELEASE_AIDL_USE_UNFROZEN")), {
+        ("arm64", true): ["-DOPAL_NEW_PROTOCOL"],
+        (default, default): [],
+    }),
+}
+
+// [/snippet]

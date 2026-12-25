@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- android:debuggable lets jdb connect. Without it: eng build, or userdebug with a property. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.example.opal.meter"
+    android:versionCode="1" android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="37" />
+    <application android:label="Opal meter" android:debuggable="true">
+        <activity android:name=".MeterActivity" android:exported="true" />
+    </application>
+</manifest>

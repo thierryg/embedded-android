@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- values.xml - this product begins in orange -->
+<resources>
+    <color name="default_led">#ff8800</color>
+</resources>

@@ -1,0 +1,14 @@
+// ch08-layers.dot - who provides each layer of the product, and in which partition it goes
+digraph layers {
+  rankdir=LR; nodesep=0.16; ranksep=1.0;
+  node [fontname="Helvetica", fontsize=11, shape=box, style=filled, fillcolor="#dbe9f6", width=2.6];
+  edge [fontname="Helvetica", fontsize=10];
+  opal [label="opal.mk\nwhat makes it an opal", fillcolor="#fff2cc"];
+  prod [label="aosp_product.mk"]; ext [label="handheld_system_ext.mk"];
+  sys [label="generic_system.mk"]; dev [label="device.mk\nfor this board", fillcolor="#fff2cc"];
+  hv [label="handheld_vendor.mk"]; bc [label="BoardConfig.mk\nkernel, sizes, keys", fillcolor="#fff2cc"];
+  node [fillcolor="#e2f0d9", width=1.9];
+  pp [label="/product"]; pe [label="/system_ext"]; ps [label="/system\n(as in a GSI)"]; pv [label="/vendor, /odm"];
+  pb [label="boot, vendor_boot,\nvendor_dlkm, super, vbmeta"];
+  opal -> pp; opal -> pe; opal -> pv; prod -> pp; ext -> pe; sys -> ps; dev -> pv; hv -> pv; bc -> pb;
+}

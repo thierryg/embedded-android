@@ -1,0 +1,20 @@
+// ch42-storage.dot - chapter 42: which secret protects which storage key
+digraph storage {
+    rankdir=TB; nodesep=0.2; ranksep=0.35;
+    node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=10, fillcolor="#dbe9f6", color="#555555", height=0.3];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    pin [label="PIN, pattern, password\n(in the memory of the user)", fillcolor="#fff2cc"];
+    wv [label="Weaver, or Gatekeeper + KeyMint\ncounts the wrong tries", fillcolor="#f8d7da"];
+    rot [label="root of trust: secret of the chip,\nstate of the bootloader, versions", fillcolor="#f8d7da"];
+    km [label="KeyMint key of vold\n+ 16 KB of random bytes", fillcolor="#f8d7da"];
+    sp [label="synthetic password\n(random, never changes)", fillcolor="#e8e0f0"];
+    ksk [label="keys of Keystore that\nneed the user"];
+    ce [label="CE key"]; de [label="DE key, device key"]; md [label="metadata key"];
+    fce [label="/data/user/0, /data/misc_ce\ncontents and names of the files", fillcolor="#e2f0d9"];
+    fde [label="/data/user_de, /data/system,\n/data/app...", fillcolor="#e2f0d9"];
+    all [label="every other block of /data:\nsizes, dates, free space, structure", fillcolor="#e2f0d9"];
+    { rank=same; pin; rot; } { rank=same; wv; km; } { rank=same; ce; de; md; ksk; }
+    pin -> wv -> sp; rot -> km; rot -> wv [style=dashed];
+    sp -> ce; sp -> ksk; km -> de; km -> md;
+    ce -> fce [label="fscrypt"]; de -> fde [label="fscrypt"]; md -> all [label="dm-default-key"];
+}

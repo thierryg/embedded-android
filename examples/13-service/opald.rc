@@ -1,0 +1,21 @@
+# opald.rc - the service of the example, for /system/etc/init/. init reads it at the next boot.
+# On a product, the daemon has its own SELinux domain (chapter "SELinux in Practice"). Here it
+# borrows the domain "su", which only exists in userdebug and eng builds.
+service opald /system/bin/opald
+    class late_start
+    user system
+    group system inet
+    socket opald stream 0660 system system
+    seclabel u:r:su:s0
+    oom_score_adjust -800
+    # A crash loop must not empty the battery: one start every 5 seconds at most is the rule
+    # of init. This service also leaves a trace of each restart.
+    onrestart setprop debug.opald.restarted 1
+
+# An action with an event and a condition: only on builds that can be debugged.
+on boot && property:ro.debuggable=1
+    setprop debug.opald.boot 1
+
+# An action with a condition alone: runs each time the property takes the value "1".
+on property:debug.opald.ping=1
+    setprop debug.opald.pong ${ro.build.version.release}

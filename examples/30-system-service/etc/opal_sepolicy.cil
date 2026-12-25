@@ -1,0 +1,8 @@
+; opal_sepolicy.cil - the policy of the service, in the compiled form (CIL) that the device can
+; load. In a full tree the source is one line of system_ext/private/service.te:
+;   type opal_service, app_api_service, system_server_service, service_manager_type;
+(type opal_service)
+(roletype object_r opal_service)
+(typeattributeset service_manager_type (opal_service))
+(typeattributeset system_server_service (opal_service))
+(typeattributeset app_api_service (opal_service))

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- org.example.greeting.xml - goes to /system/etc/permissions: declares a shared library. -->
+<permissions>
+    <library name="org.example.greeting" file="/system/framework/org.example.greeting.jar" />
+</permissions>

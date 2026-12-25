@@ -1,0 +1,18 @@
+// ch18-nodes.dot - objects, nodes, references and handles in three processes
+digraph nodes {
+    rankdir=TB; nodesep=0.3; ranksep=0.5; newrank=true;
+    node [fontname="Helvetica", fontsize=10, shape=box, style=filled, fillcolor="#dbe9f6", color="#555555"];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    subgraph cluster_client { label="client, pid 1695"; fontname="Helvetica"; fontsize=10; color="#999999";
+        proxy [label="BpMeter\n(proxy)"]; h1 [label="handle 7", fillcolor="#fff2cc"]; proxy -> h1; }
+    subgraph cluster_sm { label="servicemanager"; fontname="Helvetica"; fontsize=10; color="#999999";
+        map [label="map: \"opal.meter\"\nto a proxy"]; h2 [label="handle 381", fillcolor="#fff2cc"]; map -> h2; }
+    subgraph cluster_server { label="meterd"; fontname="Helvetica"; fontsize=10; color="#999999";
+        obj [label="BnMeter\n(C++ object)", fillcolor="#e2f0d9"]; }
+    subgraph cluster_kernel { label="Binder driver"; fontname="Helvetica"; fontsize=10; color="#999999"; style=filled; fillcolor="#f7f7f7";
+        r1 [label="reference\nof the client", fillcolor="#e8e0f0"]; r2 [label="reference\nof servicemanager", fillcolor="#e8e0f0"];
+        node1 [label="node: ptr, cookie,\nowner, strong and weak counts,\nlist of deaths, one-way queue", fillcolor="#e2f0d9"]; }
+    h1 -> r1 [style=dashed]; h2 -> r2 [style=dashed];
+    r1 -> node1; r2 -> node1;
+    obj -> node1 [dir=back, style=dashed, label="ptr"];
+}

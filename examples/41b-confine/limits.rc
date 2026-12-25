@@ -1,0 +1,45 @@
+# limits.rc - a service with resource limits, for /system/etc/init/. init reads it at boot.
+# The program leaks on purpose: "tail" keeps in memory a line that never ends.
+# On a product the daemon has its own SELinux domain (chapter "SELinux in Practice"). Here it
+# borrows the domain "su", which only exists in userdebug and eng builds.
+# [snippet:limits]
+service opal_leak /system/bin/sh -c "sleep 20; cat /dev/zero | tail"
+    class late_start
+    # A UID of its own, in the range 2900-2999 reserved to vendors: the limits by UID below
+    # would otherwise count all the processes of "system".
+    user 2950
+    group 2950
+    # The bounding set becomes empty: no program started by the daemon can gain a capability.
+    capabilities
+    # The groups of the CPU controllers: small cores, low priority for the disk.
+    task_profiles ServiceCapacityLow LowIoPriority
+    # memory.max of its own group. init refuses to start a service with this line if the property
+    # ro.config.per_app_memcg is not true. Without the next line the limit is a trap: init gives
+    # -1000 to its children, and the kernel kills no process that has -1000.
+    memcg.limit_in_bytes 67108864
+    oom_score_adjust -800
+    # At most 64 processes for the UID, and 256 open files: soft limit, then hard limit.
+    rlimit nproc 64 64
+    rlimit nofile 256 256
+    # A mount namespace: what the daemon mounts is not visible to the others.
+    namespace mnt
+    # [/snippet]
+    seclabel u:r:su:s0
+    onrestart setprop debug.opal.leak_killed 1
+
+# The same limit without the property: init writes it at each start into the group of the UID,
+# the parent of the group of the process.
+# [snippet:uid_limit]
+service opal_small /system/bin/sleep 1000
+    class late_start
+    user 2951
+    group 2951
+    capabilities
+    oom_score_adjust -800
+    # [/snippet]
+    seclabel u:r:su:s0
+
+# [snippet:uid_trigger]
+on property:init.svc.opal_small=running
+    write /sys/fs/cgroup/system/uid_2951/memory.max 67108864
+# [/snippet]

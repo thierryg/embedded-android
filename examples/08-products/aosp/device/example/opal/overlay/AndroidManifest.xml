@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml - values of the framework that change for this product -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.example.opal.framework.overlay">
+    <application android:hasCode="false" />
+    <overlay android:targetPackage="android" android:isStatic="true" android:priority="10" />
+</manifest>

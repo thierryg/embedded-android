@@ -1,0 +1,14 @@
+// ch04b-loaders.dot - the class loaders of a process whose application uses a shared library
+digraph loaders {
+    rankdir=TB; nodesep=0.35; ranksep=0.5;
+    node [fontname="Helvetica", fontsize=10, shape=box, style=filled, color="#555555", fillcolor="#dbe9f6", margin="0.12,0.07"];
+    edge [fontname="Helvetica", fontsize=10, color="#555555"];
+    boot [label="BootClassLoader\nthe JARs of the boot class path: java.*, android.*", fillcolor="#e2f0d9"];
+    app [label="PathClassLoader of the application\nfiles: base.apk, split_*.apk\nparent: BootClassLoader\nsharedLibraryLoaders: [greeting, ...]\nsearch: 1. parent  2. libraries  3. its files"];
+    lib [label="PathClassLoader of the library\nfiles: org.example.greeting.jar\nor org.example.greeting.ui_1/base.apk\nparent: null (BootClassLoader)", fillcolor="#fff2cc"];
+    dep [label="PathClassLoader\nof a library that it uses", fillcolor="#fff2cc"];
+    own [label="DexClassLoader\ncreated by the application\nparent: chosen by its code", fillcolor="#f8d7da"];
+    app -> boot [label=" 1. parent"]; app -> lib [label=" 2. libraries, in order "];
+    lib -> boot; lib -> dep [style=dashed]; own -> app [label=" parent", style=dashed];
+    {rank=same; app; lib;}
+}

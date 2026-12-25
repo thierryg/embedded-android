@@ -1,0 +1,23 @@
+// State machine of an output stream of the AIDL audio HAL (synchronous drain left out).
+digraph stream {
+  graph [rankdir=LR, fontname="Helvetica", nodesep=0.55, ranksep=0.75];
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=11, fillcolor="#dbe9f6", width=1.1];
+  edge [fontname="Courier", fontsize=9.5];
+  start [shape=point, width=0.14];
+  STANDBY [fillcolor="#eeeeee"]; IDLE [fillcolor="#eeeeee"]; ACTIVE [fillcolor="#e2f0d9"];
+  PAUSED [fillcolor="#fff2cc"]; DRAINING [fillcolor="#e2f0d9"]; DRAIN_PAUSED [fillcolor="#fff2cc"];
+  start -> STANDBY;
+  STANDBY -> IDLE [label="start"];
+  IDLE -> STANDBY [label="standby"];
+  IDLE -> ACTIVE [label="burst"];
+  ACTIVE -> ACTIVE [label="burst"];
+  ACTIVE -> DRAINING [label="drain"];
+  DRAINING -> ACTIVE [label="burst"];
+  DRAINING -> IDLE [label="buffer empty"];
+  ACTIVE -> PAUSED [label="pause"];
+  PAUSED -> ACTIVE [label="start"];
+  PAUSED -> IDLE [label="flush"];
+  DRAINING -> DRAIN_PAUSED [label="pause"];
+  DRAIN_PAUSED -> DRAINING [label="start"];
+  STANDBY -> PAUSED [label="burst"];
+}

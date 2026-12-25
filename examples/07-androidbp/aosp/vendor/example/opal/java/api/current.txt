@@ -1,0 +1,10 @@
+// Signature format: 2.0
+package org.example.opal.client {
+
+  public final class OpalManager {
+    ctor public OpalManager(android.os.IBinder);
+    method public void setColor(int);
+  }
+
+}
+

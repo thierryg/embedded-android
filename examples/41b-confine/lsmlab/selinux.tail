@@ -1,0 +1,43 @@
+# selinux.tail - the rest of the system may do everything; then the initial labels.
+allow kernel_t everything:{ process capability filesystem file dir fd lnk_file chr_file fifo_file tcp_socket } *;
+allow everything everything:filesystem associate;
+role system_r;
+role system_r types { kernel_t opald_t };
+user u roles { system_r };
+sid kernel u:system_r:kernel_t
+sid security u:system_r:kernel_t
+sid unlabeled u:system_r:kernel_t
+sid fs u:system_r:kernel_t
+sid file u:system_r:kernel_t
+sid file_labels u:system_r:kernel_t
+sid init u:system_r:kernel_t
+sid any_socket u:system_r:kernel_t
+sid port u:system_r:kernel_t
+sid netif u:system_r:kernel_t
+sid netmsg u:system_r:kernel_t
+sid node u:system_r:kernel_t
+sid igmp_packet u:system_r:kernel_t
+sid icmp_socket u:system_r:kernel_t
+sid tcp_socket u:system_r:kernel_t
+sid sysctl_modprobe u:system_r:kernel_t
+sid sysctl u:system_r:kernel_t
+sid sysctl_fs u:system_r:kernel_t
+sid sysctl_kernel u:system_r:kernel_t
+sid sysctl_net u:system_r:kernel_t
+sid sysctl_net_unix u:system_r:kernel_t
+sid sysctl_vm u:system_r:kernel_t
+sid sysctl_dev u:system_r:kernel_t
+sid kmod u:system_r:kernel_t
+sid policy u:system_r:kernel_t
+sid scmp_packet u:system_r:kernel_t
+sid devnull u:system_r:kernel_t
+fs_use_trans rootfs u:object_r:kernel_t;
+fs_use_trans tmpfs u:object_r:kernel_t;
+fs_use_trans ramfs u:object_r:kernel_t;
+fs_use_trans devtmpfs u:object_r:kernel_t;
+fs_use_task sockfs u:object_r:kernel_t;
+fs_use_task pipefs u:object_r:kernel_t;
+genfscon proc / u:object_r:kernel_t
+genfscon sysfs / u:object_r:kernel_t
+genfscon securityfs / u:object_r:kernel_t
+genfscon selinuxfs / u:object_r:kernel_t

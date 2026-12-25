@@ -1,0 +1,13 @@
+// ch04e-states.dot - the state machine of the function measure() of Suspend.kt.
+digraph g {
+  rankdir=LR; nodesep=0.4; ranksep=0.55;
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=11, fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=10];
+  s0 [label="label = 0\nlog(\"starts\")\nsave the variables"];
+  s1 [label="label = 1\nrestore them\nlog(\"continues\")"];
+  s2 [label="label = 2\nrestore them\nreturn length"];
+  end [label="result given to\nthe caller", fillcolor="#e2f0d9"];
+  s0 -> s1 [label="pauseFor()\nreturns SUSPENDED,\nresumeWith() later"];
+  s1 -> s2 [label="pauseFor()\nreturns SUSPENDED,\nresumeWith() later"];
+  s2 -> end;
+}

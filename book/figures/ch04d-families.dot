@@ -1,0 +1,27 @@
+// ch04d-families.dot - where each family of framework leaves the common code
+digraph families {
+    rankdir=TB; nodesep=0.2; ranksep=0.32;
+    node [fontname="Helvetica", fontsize=10, shape=box, style=filled, color="#555555", fillcolor="#dbe9f6"];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    { rank=same; c1; c2; c3; c4; }
+    { rank=same; f1; f2; f3; f4; }
+    { rank=same; v1; v2; v3; v4; }
+    c1 [label="Shared: logic and UI\n(Dart, QML, C#, Kotlin)"];
+    c2 [label="Shared: logic and UI\n(JavaScript, C#)"];
+    c3 [label="Shared: logic and UI\n(HTML, JavaScript)"];
+    c4 [label="Shared: logic only\n(Kotlin, Rust, C++)"];
+    f1 [label="Own renderer\nFlutter, Qt, Avalonia,\nSlint, game engines", fillcolor="#e2f0d9"];
+    f2 [label="Native widgets\nReact Native, .NET MAUI,\nNativeScript", fillcolor="#e2f0d9"];
+    f3 [label="Web view\nCapacitor, Cordova,\nTauri, TWA", fillcolor="#e2f0d9"];
+    f4 [label="Library\nKMP, UniFFI, Djinni", fillcolor="#e2f0d9"];
+    v1 [label="One surface;\nno view of Android", fillcolor="#fff2cc"];
+    v2 [label="android.view.View\nobjects", fillcolor="#fff2cc"];
+    v3 [label="One WebView, drawn\nby Chromium", fillcolor="#fff2cc"];
+    v4 [label="UI written for Android:\nCompose or views", fillcolor="#fff2cc"];
+    hw [label="HWUI: RenderThread, Skia", fillcolor="#e8e0f0"];
+    gpu [label="Vulkan or OpenGL ES", fillcolor="#e8e0f0"];
+    sf [label="SurfaceFlinger", fillcolor="#eeeeee", width=5];
+    c1 -> f1 -> v1; c2 -> f2 -> v2; c3 -> f3 -> v3; c4 -> f4 -> v4;
+    v2 -> hw; v3 -> hw; v4 -> hw;
+    v1 -> gpu; hw -> gpu; gpu -> sf;
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- strings.xml - the resource of the library. The prefix "greeting_" avoids a conflict with a
+     resource of the application, which would silently replace this one. -->
+<resources>
+    <string name="greeting_title">Greeting library, version %1$d</string>
+</resources>

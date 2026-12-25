@@ -1,0 +1,7 @@
+# device/example/opal/sepolicy/vendor/opald.te - the domain of the daemon and its device node
+type opald, domain;
+type opald_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(opald)
+
+type opal_led_device, dev_type;
+allow opald opal_led_device:chr_file rw_file_perms;

@@ -1,0 +1,15 @@
+// ch10-choose.dot - which method to install a system, from what still works on the device
+digraph choose {
+  rankdir=TB; nodesep=0.22; ranksep=0.36;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#fff2cc"];
+  edge [fontname="Helvetica", fontsize=9.5];
+  a [label="Does Android start?"]; f [label="Does fastboot answer?"];
+  u [label="Is the bootloader\nunlocked?"]; r [label="Does the recovery\nstart?"]; m [label="Is there a loader\nin the ROM?"];
+  node [style=filled, fillcolor="#e2f0d9"];
+  sync [label="a few files:\nadb sync"]; ota [label="a signed package:\nupdate_engine"];
+  dsu [label="only a test:\nDSU"]; all [label="fastboot flashall,\nupdate, flash.android.com"];
+  side [label="adb sideload\nof a full OTA"]; rom [label="vendor tool:\nuuu, EDL, maskrom..."]; prog [label="remove or reprogram\nthe chip", fillcolor="#f8d7da"];
+  a -> sync [label=" yes"]; a -> ota; a -> dsu; a -> f [label=" no, or to\n replace all"];
+  f -> u [label=" yes"]; f -> m [label=" no"]; u -> all [label=" yes"]; u -> r [label=" no"];
+  r -> side [label=" yes"]; r -> m [label=" no"]; m -> rom [label=" yes"]; m -> prog [label=" no"];
+}

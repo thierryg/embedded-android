@@ -1,0 +1,5 @@
+# keep.txt - the rules of R8 for this program: one entry point, the rest may be removed or merged.
+-keep class org.example.kt.Main { public static void main(java.lang.String[]); }
+# Keep the names, so that the traces stay readable.
+-dontobfuscate
+-dontwarn java.lang.instrument.**,sun.misc.**,org.jetbrains.annotations.**

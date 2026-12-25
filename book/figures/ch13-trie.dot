@@ -1,0 +1,22 @@
+// ch13-trie.dot - the trie of a property area: each level holds the words between two dots
+digraph trie {
+    rankdir=TB; nodesep=0.35; ranksep=0.35;
+    node [fontname="Helvetica", fontsize=10, shape=box, style="filled,rounded", color="#555555", fillcolor="#dbe9f6"];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    root [label="(root)", fillcolor="#eeeeee"];
+    ro [label="ro"]; persist [label="persist"]; sys [label="sys"];
+    build [label="build"]; boot [label="boot"]; product [label="product"];
+    version [label="version"]; type [label="type"];
+    v1 [label="prop_info: serial, value,\nro.build.type = userdebug", fillcolor="#e2f0d9"];
+    release [label="release"];
+    v2 [label="prop_info: serial, value,\nro.build.version.release = 17", fillcolor="#e2f0d9"];
+    root -> ro [label="children"];
+    persist -> ro [label="left", style=dashed, dir=back]; ro -> sys [label="right", style=dashed];
+    ro -> build [label="children"];
+    boot -> build [label="left", style=dashed, dir=back]; build -> product [label="right", style=dashed];
+    build -> version [label="children"]; type -> version [label="left", style=dashed, dir=back];
+    type -> v1 [label="prop"]; version -> release [label="children"]; release -> v2 [label="prop"];
+    { rank=same; persist; ro; sys; }
+    { rank=same; boot; build; product; }
+    { rank=same; type; version; }
+}

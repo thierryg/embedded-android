@@ -1,0 +1,4 @@
+# bad.te - three "quick solutions" that the policy of Android forbids (see compile.sh)
+allow opald system_data_file:file { open read write };
+allow opald self:capability sys_ptrace;
+allow untrusted_app opal_data_file:file { open read };

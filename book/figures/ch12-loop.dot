@@ -1,0 +1,25 @@
+// ch12-loop.dot - the main loop of init in the second stage
+digraph loop {
+    rankdir=TB; nodesep=0.3; ranksep=0.3;
+    node [fontname="Helvetica", fontsize=10, shape=box, style="filled,rounded", color="#555555", fillcolor="#dbe9f6"];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    shut [label="Shutdown requested?", shape=diamond, style=filled, fillcolor="#fff2cc"];
+    reboot [label="HandlePowerctlMessage():\nqueue the trigger shutdown, stop", fillcolor="#f8d7da"];
+    wait [label="Waiting for a property,\nor for an exec service?", shape=diamond, style=filled, fillcolor="#fff2cc"];
+    one [label="Execute ONE command\nof the current action"];
+    proc [label="Restart or stop the services\nwhose date has come"];
+    epoll [label="epoll_wait(): until the next date,\nor at once if commands remain", fillcolor="#e2f0d9"];
+    chld [label="signalfd: SIGCHLD, SIGTERM", fillcolor="#eeeeee"];
+    prop [label="property threads: change,\nctl.*, sys.powerctl", fillcolor="#eeeeee"];
+    keys [label="keychords,\nmount changes", fillcolor="#eeeeee"];
+    ctl [label="Handle the ctl.* messages:\nstart, stop, restart"];
+    shut -> reboot [label="yes"];
+    shut -> wait [label="no"];
+    wait -> one [label="no"];
+    wait -> proc [label="yes"];
+    one -> proc -> epoll -> ctl;
+    ctl -> shut [constraint=false];
+    chld -> epoll; prop -> epoll; keys -> epoll;
+    { rank=same; shut; reboot; }
+    { rank=same; chld; prop; keys; }
+}

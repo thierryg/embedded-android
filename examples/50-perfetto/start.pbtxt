@@ -1,0 +1,28 @@
+# start.pbtxt - what happens when an application starts: scheduler, Binder, trace points, frames.
+duration_ms: 8000
+buffers { size_kb: 65536 fill_policy: DISCARD }          # buffer 0: events
+buffers { size_kb: 4096 fill_policy: DISCARD }           # buffer 1: names of the processes
+
+data_sources { config { name: "linux.ftrace" target_buffer: 0 ftrace_config {
+    ftrace_events: "sched/sched_switch"                  # who runs on which processor
+    ftrace_events: "sched/sched_waking"                  # who wakes whom
+    ftrace_events: "sched/sched_process_exit"
+    ftrace_events: "sched/sched_blocked_reason"          # why a thread is in the state D
+    ftrace_events: "task/task_newtask"
+    ftrace_events: "task/task_rename"
+    ftrace_events: "power/suspend_resume"
+    atrace_categories: "am"                              # sections of the framework
+    atrace_categories: "wm"
+    atrace_categories: "view"
+    atrace_categories: "gfx"
+    atrace_categories: "dalvik"
+    atrace_categories: "aidl"
+    atrace_categories: "binder_driver"
+    atrace_apps: "org.example.opal.trace"                # sections of this application
+} } }
+data_sources { config { name: "linux.process_stats" target_buffer: 1
+    process_stats_config { scan_all_processes_on_start: true } } }
+data_sources { config { name: "android.packages_list" target_buffer: 1 } }
+data_sources { config { name: "android.surfaceflinger.frametimeline" target_buffer: 0 } }
+data_sources { config { name: "android.log" target_buffer: 0
+    android_log_config { log_ids: LID_EVENTS log_ids: LID_CRASH } } }

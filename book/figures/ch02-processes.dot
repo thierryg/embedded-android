@@ -1,0 +1,19 @@
+// ch02-processes.dot - who creates whom in a running Android
+digraph processes {
+    rankdir=TB; nodesep=0.18; ranksep=0.4;
+    node [fontname="Helvetica", fontsize=11, shape=box, style=filled, color="#555555", fillcolor="#dbe9f6"];
+    edge [fontname="Helvetica", fontsize=10, color="#555555"];
+    kernel [label="Kernel: 241 threads", fillcolor="#eeeeee"];
+    init [label="init (pid 1)", fillcolor="#fff2cc"];
+    helpers [label="vendor_init\nueventd", fillcolor="#fff2cc"];
+    core [label="Services of /system\nservicemanager, logd,\nlmkd, vold, netd,\naudioserver,\nsurfaceflinger...", fillcolor="#e2f0d9"];
+    hal [label="Services of /vendor\none process\nfor each HAL", fillcolor="#f8d7da"];
+    zygote [label="zygote64\nruntime and\npreloaded classes", fillcolor="#e8e0f0"];
+    ss [label="system_server\n236 services"];
+    sys [label="Permanent\napplications:\nSystemUI, phone,\nnfc..."];
+    app [label="Other\napplications"];
+    iso [label="webview_zygote,\nthen isolated\nprocesses", fillcolor="#e8e0f0"];
+    kernel -> init;
+    init -> helpers; init -> core; init -> hal; init -> zygote [label="  scripts *.rc"];
+    zygote -> ss [label="first fork "]; zygote -> sys; zygote -> app; zygote -> iso;
+}

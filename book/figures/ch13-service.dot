@@ -1,0 +1,20 @@
+// ch13-service.dot - the life of a service of init
+digraph service {
+    rankdir=LR; nodesep=0.45; ranksep=0.75;
+    node [fontname="Helvetica", fontsize=10, shape=box, style="filled,rounded", color="#555555"];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    off [label="(no property)\nnever started", fillcolor="#eeeeee"];
+    run [label="running", fillcolor="#e2f0d9"];
+    wait [label="restarting\n(until 5 s after\nthe last start)", fillcolor="#fff2cc"];
+    stopping [label="stopping\n(killed, not yet reaped)", fillcolor="#fff2cc"];
+    stop [label="stopped", fillcolor="#eeeeee"];
+    fatal [label="restart of the device\n(critical service)", fillcolor="#f8d7da"];
+    off -> run [label="class_start, start"];
+    run -> wait [label="exits, crashes"];
+    wait -> run [label="restart_period\nis over"];
+    run -> stop [label="exits, oneshot"];
+    run -> stopping [label="stop, ctl.stop"];
+    stopping -> stop [label="SIGCHLD"];
+    stop -> run [label="start"];
+    wait -> fatal [label="more than 4 crashes"];
+}

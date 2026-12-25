@@ -1,0 +1,2 @@
+# file_contexts - the label of the program
+/vendor/bin/hw/org\.example\.hardware\.opal-service    u:object_r:hal_opal_default_exec:s0

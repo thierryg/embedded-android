@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- strings.xml - the texts for the French configuration, with the same identifiers. -->
+<resources>
+    <string name="app_name">Journal de bord</string>
+    <string name="count">Appuis : %1$d</string>
+    <string name="button">Appuyez ici</string>
+</resources>

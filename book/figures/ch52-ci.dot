@@ -1,0 +1,17 @@
+digraph ci {
+  rankdir=LR; nodesep=0.25; ranksep=0.4;
+  node [shape=box, style=filled, fillcolor="#e8ebf7", fontname="Helvetica", fontsize=11, margin="0.12,0.08"];
+  edge [fontname="Helvetica", fontsize=10];
+  change [label="change\nfor review", shape=ellipse, fillcolor=white];
+  host [label="host tests\nTEST_MAPPING"];
+  build [label="build the image"];
+  cvd [label="boot Cuttlefish\nacceptance tests"];
+  merge [label="submitted", shape=ellipse, fillcolor=white];
+  night [label="each night\nCTS modules, trace,\nstart times"];
+  board [label="each night\nreal board: VTS,\nupdate, power cut"];
+  release [label="before a delivery\nuser image: CTS, VTS,\nCTS Verifier"];
+  change -> host -> build -> cvd -> merge;
+  merge -> night; merge -> board;
+  night -> release; board -> release;
+  { rank=same; night; board; }
+}

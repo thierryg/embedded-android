@@ -1,0 +1,5 @@
+/book/build/
+__pycache__/
+*.o
+/examples/*/bin/
+.fuse_hidden*

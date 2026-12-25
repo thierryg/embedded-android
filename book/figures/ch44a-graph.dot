@@ -1,0 +1,13 @@
+// ch44a-graph.dot - which packages a server keeps
+digraph graphe {
+  graph [rankdir=LR, fontname="Helvetica", nodesep=0.35, ranksep=0.55];
+  node [shape=circle, style=filled, fontname="Helvetica", fontsize=11, fillcolor="#dbe9f6", width=0.62, fixedsize=true];
+  edge [fontname="Helvetica", fontsize=10];
+  factory [label="v1\nfactory"]; v2; v3; v4; v5 [label="v5\ncurrent", fillcolor="#e2f0d9"];
+  any [label="any older\nversion", shape=box, fixedsize=false, fillcolor="#eeeeee"];
+  factory -> v2 -> v3 -> v4 [style=dashed, color=gray50];
+  v4 -> v5 [label="incremental", penwidth=1.6];
+  v3 -> v5 [label="incremental", penwidth=1.6, constraint=false];
+  factory -> v5 [label="incremental from the factory image", penwidth=1.6, constraint=false];
+  any -> v5 [label="full", penwidth=2.2, color="#b04040"];
+}

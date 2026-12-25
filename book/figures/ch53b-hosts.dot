@@ -1,0 +1,24 @@
+// ch53b-hosts.dot - the official hosts and the manifests that use the server
+digraph hosts {
+  rankdir=TB; nodesep=0.22; ranksep=0.5;
+  node [fontname="Helvetica", fontsize=11, shape=box, style=filled, color="#555555", fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=10, color="#555555"];
+  internal [label="Internal repositories of Google\nplatform, Mainline, Pixel", fillcolor="#eeeeee"];
+  review [label="android-review.googlesource.com\nGerrit: proposed changes", fillcolor="#fff2cc"];
+  server [label="android.googlesource.com\n3169 git repositories", penwidth=2];
+  internal -> server [label=" platform: Q2 and Q4 "];
+  review -> server [label=" kernel, AndroidX, Studio, tools:\l continuously\l"];
+  { rank=same; platform; kernel; jetpack; studio; ndk; }
+  platform [label="platform/manifest\nandroid-latest-release\n1089 projects", fillcolor="#e2f0d9"];
+  kernel [label="kernel/manifest\ncommon-android17-6.18\n58 projects", fillcolor="#e2f0d9"];
+  jetpack [label="platform/manifest\nandroidx-main\n52 projects", fillcolor="#e2f0d9"];
+  studio [label="platform/manifest\nstudio-main\nemu-main-dev", fillcolor="#e2f0d9"];
+  ndk [label="platform/manifest\nndk-r30\n27 projects", fillcolor="#e2f0d9"];
+  server -> {platform kernel jetpack studio ndk};
+  { rank=same; cs; ci; mirror; }
+  cs [label="cs.android.com\nsearch in the sources", fillcolor="#e8e0f0"];
+  ci [label="ci.android.com\nbuilds of these branches", fillcolor="#e8e0f0"];
+  mirror [label="Mirrors\nTUNA, USTC, BFSU, NJU", fillcolor="#e8e0f0"];
+  platform -> cs [style=dashed]; kernel -> ci [style=dashed]; platform -> ci [style=dashed];
+  studio -> mirror [style=invis]; jetpack -> mirror [style=dashed, label=" all the repositories "];
+}

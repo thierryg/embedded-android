@@ -1,0 +1,2 @@
+# ueventd.opal.rc - installed as /vendor/etc/ueventd.rc: owner and mode of the device file.
+/dev/opal    0660    system    system

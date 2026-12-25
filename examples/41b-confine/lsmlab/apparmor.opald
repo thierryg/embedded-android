@@ -1,0 +1,9 @@
+# apparmor.opald - AppArmor: rules on paths, one profile per program.
+abi <abi/3.0>,
+
+profile opald /sbin/opald {
+  /sbin/opald      mr,      # map its own code
+  /etc/opal.conf   r,
+  /var/opal/state  rw,
+  # No "network", "signal", "capability" or "x" rule: all of them are refused.
+}

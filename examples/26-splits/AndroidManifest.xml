@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml - an application that is delivered in several files. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.example.splits" android:versionCode="2" android:versionName="2.0">
+    <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="37" />
+    <application android:label="@string/name">
+        <provider android:name=".Words" android:exported="true"
+            android:authorities="org.example.splits" />
+    </application>
+</manifest>

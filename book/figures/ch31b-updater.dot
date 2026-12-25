@@ -1,0 +1,25 @@
+// ch31b-updater.dot - the objects of the updater, and the processes around it
+digraph updater {
+    rankdir=LR; nodesep=0.25; ranksep=0.6; compound=true;
+    node [fontname="Helvetica", fontsize=10, shape=box, style="filled,rounded", color="#555555", fillcolor="#dbe9f6"];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    subgraph cluster_app {
+        label="process org.example.opal.updater"; fontname="Helvetica"; fontsize=10; color="#3b6ea5"; style=rounded;
+        act [label="MainActivity\ndraws the state"];
+        boot [label="BootReceiver"]; job [label="CheckJob"]; cmd [label="CommandReceiver"];
+        ctl [label="UpdateController\nstate machine\nmain thread", fillcolor="#fff2cc"];
+        rel [label="Release\nimmutable"];
+        prefs [label="SharedPreferences\n(DE storage)", shape=cylinder, style=filled, fillcolor="#eeeeee"];
+    }
+    subgraph cluster_sys {
+        label="system"; fontname="Helvetica"; fontsize=10; color="#999999"; style=rounded;
+        ue [label="update_engine\n(root daemon)", fillcolor="#e2f0d9"];
+        js [label="JobScheduler", fillcolor="#e2f0d9"]; pm [label="PowerManager", fillcolor="#e2f0d9"];
+    }
+    server [label="HTTPS server\nrelease.json\npackage.zip", fillcolor="#f8e0d0"];
+    act -> ctl; boot -> ctl; job -> ctl; cmd -> ctl;
+    ctl -> rel [arrowhead=diamond, label="0..1"]; ctl -> prefs;
+    ctl -> ue [dir=both, label="applyPayload()\nonStatusUpdate()"];
+    ctl -> pm [label="reboot()"]; js -> job [constraint=false, label="onStartJob()"];
+    rel -> server [label="download()"]; ue -> server [label="ranges", constraint=false];
+}

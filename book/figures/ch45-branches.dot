@@ -1,0 +1,24 @@
+// ch45-branches.dot - from Linux to the kernel of a device
+digraph g {
+  rankdir=TB; nodesep=0.35; ranksep=0.38;
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=10.5, margin="0.12,0.06"];
+  edge [fontname="Helvetica", fontsize=9.5, arrowsize=0.7];
+  mainline [label="Linux mainline\n(kernel.org)", fillcolor="#eeeeee"];
+  lts [label="LTS branch\nlinux-6.18.y", fillcolor="#eeeeee"];
+  am [label="android-mainline\nAndroid patches, always rebuilt on the last -rc", fillcolor="#dbe9f6"];
+  ack [label="android17-6.18  (ACK)\ndevelopment, stabilization, then KMI frozen", fillcolor="#dbe9f6"];
+  gki [label="GKI: boot.img, system_dlkm.img\nbuilt and signed by Google", fillcolor="#e2f0d9"];
+  vend [label="Vendor modules, device tree\nSoC vendor and device maker", fillcolor="#fff2cc"];
+  dev [label="Kernel of the device", fillcolor="#e8e0f0"];
+  up [label="Vendors: UPSTREAM, BACKPORT,\nFROMGIT, FROMLIST, ANDROID patches", fillcolor="#fff2cc"];
+  mainline -> am [label=" each -rc and release"];
+  mainline -> lts [label=" one release a year"];
+  am -> ack [label=" branch at the LTS"];
+  lts -> ack [label=" merge of each 6.18.y", constraint=false];
+  up -> ack;
+  ack -> gki; gki -> dev; vend -> dev;
+  ack -> vend [style=dashed, label=" headers, KMI", constraint=false];
+  { rank=same; am; lts; }
+  { rank=same; ack; up; }
+  { rank=same; gki; vend; }
+}

@@ -1,0 +1,16 @@
+// ch07-variants.dot - how mutators split one module into variants (names given by Soong)
+digraph variants {
+  rankdir=TB; nodesep=0.22; ranksep=0.42;
+  node [fontname="Helvetica", fontsize=11, shape=box, style=filled, fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=10];
+  m [label="cc_library \"libopal\"\nhost_supported, soc_specific", fillcolor="#fff2cc"];
+  a [label="linux_glibc_x86_64"]; b [label="android_vendor_arm64_armv8-a"]; c [label="android_vendor_arm_armv7-a-neon"];
+  a1 [label="_static", fillcolor="#e2f0d9"];
+  b0 [label="_static_lto-none", fillcolor="#e2f0d9"]; b2 [label="_shared", fillcolor="#e2f0d9"];
+  b3 [label="_shared_apex10000", fillcolor="#e2f0d9"]; c1 [label="_static", fillcolor="#e2f0d9"];
+  t [label="libopal_test", fillcolor="#e8e0f0"]; d [label="opald", fillcolor="#e8e0f0"];
+  x [label="opald-apex", fillcolor="#e8e0f0"];
+  m -> a; m -> b [label=" os, image, arch"]; m -> c;
+  a -> a1; b -> b0; b -> b2 [label=" link"]; b -> b3 [label=" link, apex"]; c -> c1;
+  b0 -> t [style=dashed, dir=back]; b2 -> d [style=dashed, dir=back, label=" shared_libs"]; b3 -> x [style=dashed, dir=back];
+}

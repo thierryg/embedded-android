@@ -1,0 +1,18 @@
+// ch06-flags.dot - from a release configuration to the flags of the device
+digraph flags {
+  rankdir=TB; nodesep=0.3; ranksep=0.38;
+  node [fontname="Helvetica", fontsize=11, shape=box, style="filled", fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=10];
+  lunch [label="lunch PRODUCT aosp_current userdebug", fillcolor="#fff2cc"];
+  rc [label="release configuration cp4a\ninherits cp3a, cp2a, cp1a, bp4a ..."];
+  bf [label="build flags\nflag_values/cp4a/RELEASE_X.textproto", fillcolor="#e8e0f0"];
+  af [label="feature flags\naconfig/cp4a/PACKAGE/X_flag_values.textproto", fillcolor="#e8e0f0"];
+  decl [label="declarations\nX.aconfig next to the code", fillcolor="#eeeeee"];
+  mk [label="makefiles, Android.bp\n$(RELEASE_X), select(release_flag())"];
+  tool [label="aconfig create-cache"];
+  lib [label="generated libraries\nFlags.x(), x()", fillcolor="#e2f0d9"];
+  pb [label="aconfig_flags.pb, storage files\nin each partition and APEX", fillcolor="#e2f0d9"];
+  dev [label="aflags list, aflags enable", fillcolor="#f8d7da"];
+  lunch -> rc; rc -> bf; rc -> af; bf -> mk; af -> tool; decl -> tool; tool -> lib; tool -> pb; pb -> dev;
+  {rank=same; tool; decl; mk}
+}

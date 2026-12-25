@@ -1,0 +1,22 @@
+digraph g {
+  rankdir=TB; nodesep=0.45; ranksep=0.32;
+  node [shape=box, style="filled", fillcolor="#eeeeee", fontname="Helvetica", fontsize=10.5, margin="0.10,0.05"];
+  edge [fontname="Helvetica", fontsize=9.5];
+  src [label="Java, Kotlin", fillcolor="#dbe9f6"];
+  cls [label=".class files", fillcolor="#dbe9f6"];
+  dex [label="classes.dex\nin an APK or a JAR", fillcolor="#fff2cc"];
+  pre [label="dex2oat on the build machine\n(dexpreopt)", fillcolor="#e2f0d9"];
+  dev [label="dex2oat on the device\n(artd, odrefresh)", fillcolor="#e2f0d9"];
+  art [label="{.vdex  verified DEX|.odex / .oat  machine code|.art  image of the heap}", shape=record, fillcolor="#fff2cc"];
+  prof [label="profile (.prof)\nhot methods, startup classes", fillcolor="#fff2cc"];
+  run [label="{process|{nterp interpreter|JIT code cache|precompiled code}}", shape=record, fillcolor="#e8e0f0"];
+  {rank=same; src; cls;}
+  src -> cls [label=" javac, kotlinc"];
+  cls -> dex [label=" D8 or R8"];
+  dex -> pre; dex -> dev; dex -> run [label=" executed as it is", style=dashed];
+  pre -> art; dev -> art;
+  art -> run [label=" mapped"];
+  run -> prof [label=" profile saver"];
+  prof -> dev [label="bg-dexopt  ", constraint=false, minlen=2];
+  {rank=same; pre; dev; prof;}
+}

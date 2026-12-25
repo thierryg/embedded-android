@@ -1,0 +1,7 @@
+# opal-default.rc - how init starts the opal HAL (property init_rc of Android.bp)
+service vendor.opal-default /vendor/bin/hw/org.example.hardware.opal-service
+    interface aidl org.example.hardware.opal.IOpal/default
+    class hal
+    user system
+    group system
+    capabilities

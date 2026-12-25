@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml - a package with code only; bench.sh runs its main() without installing it. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.example.bench">
+    <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="37" />
+    <application android:label="Bench" />
+</manifest>

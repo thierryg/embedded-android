@@ -1,0 +1,19 @@
+// ch29-policy.dot - several administrators, one resolved policy
+digraph policy {
+  rankdir=TB; nodesep=0.3; ranksep=0.38;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style=filled, fillcolor="#e2f0d9"];
+  edge [fontname="Helvetica", fontsize=9.5];
+  {rank=same; owner; role; user}
+  owner [label="Device owner\n(kiosk application)", fillcolor="#dbe9f6"];
+  role [label="Application of the role\nDEVICE_POLICY_MANAGEMENT", fillcolor="#dbe9f6"];
+  user [label="Supervision,\nadvanced protection", fillcolor="#dbe9f6"];
+  dpms [label="DevicePolicyManagerService\nis the caller allowed to set this policy?"];
+  engine [label="DevicePolicyEngine\none value per administrator, one resolution mechanism per policy:\nMostRestrictive, TopPriority, MostRecent, union, intersection"];
+  {owner role user} -> dpms -> engine;
+  {rank=same; um; atm; pm; wm}
+  um [label="UserManager\nrestrictions", fillcolor="#fff2cc"];
+  atm [label="ActivityTaskManager\nlock task", fillcolor="#fff2cc"];
+  pm [label="PackageManager\nsuspended, hidden, permissions", fillcolor="#fff2cc"];
+  wm [label="WindowManager...\nscreen capture", fillcolor="#fff2cc"];
+  engine -> {um atm pm wm} [label=""];
+}

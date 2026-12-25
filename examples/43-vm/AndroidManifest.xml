@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml - MANAGE_VIRTUAL_MACHINE is for preinstalled applications; on a device for
+     development, "pm grant" gives it. The instrumentation is only a way to start the test. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.example.opal.vault">
+    <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="37" />
+    <uses-permission android:name="android.permission.MANAGE_VIRTUAL_MACHINE" />
+    <uses-feature android:name="android.software.virtualization_framework" />
+    <application android:label="opal vault" android:extractNativeLibs="false" />
+    <instrumentation android:name=".Main" android:targetPackage="org.example.opal.vault" />
+</manifest>

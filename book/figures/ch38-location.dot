@@ -1,0 +1,23 @@
+// The providers of location. dot -Tpdf ch38-location.dot -o ch38-location.pdf
+digraph G {
+  rankdir=TB; nodesep=0.25; ranksep=0.42;
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=12, color="#555555", margin="0.12,0.07"];
+  edge [fontname="Helvetica", fontsize=11, color="#444444"];
+  graph [fontname="Helvetica", fontsize=12];
+  app [label="application\nLocationManager", fillcolor="#dbe9f6"];
+  subgraph cluster_ss { label="system_server"; labeljust=l; style="rounded,filled"; color="#eeeeee";
+    lms [label="LocationManagerService\npermission, coarse or fine, throttling", fillcolor="#e2f0d9"];
+    pas [label="passive", fillcolor="#e2f0d9"];
+    fus [label="fused", fillcolor="#e2f0d9"];
+    net [label="network", fillcolor="#f8d7da"];
+    gps [label="gps\nGnssLocationProvider", fillcolor="#e2f0d9"];
+  }
+  fpk [label="com.android.location.fused\n(replaceable package)", fillcolor="#dbe9f6"];
+  npk [label="package of the vendor\n(absent from AOSP)", fillcolor="#f8d7da"];
+  hal [label="GNSS HAL\nIGnss", fillcolor="#fff2cc"];
+  recv [label="receiver", fillcolor="#eeeeee"];
+  app -> lms;
+  lms -> pas; lms -> fus; lms -> net; lms -> gps;
+  fus -> fpk; net -> npk; gps -> hal; hal -> recv;
+  fpk -> gps [style=dashed, label=" requests", constraint=false];
+}

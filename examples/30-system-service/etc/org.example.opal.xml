@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- org.example.opal.xml - goes to /system_ext/etc/permissions. It declares the shared library
+     for <uses-library>, and the privileged permissions that the demo application may receive. -->
+<permissions>
+    <library name="org.example.opal"
+             file="/system_ext/framework/org.example.opal.jar"/>
+    <privapp-permissions package="org.example.opal.demo">
+        <permission name="org.example.opal.permission.CONTROL"/>
+    </privapp-permissions>
+</permissions>

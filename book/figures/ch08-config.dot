@@ -1,0 +1,17 @@
+// ch08-config.dot - which makefile is read when, from lunch to the images
+digraph config {
+  rankdir=TB; nodesep=0.5; ranksep=0.32;
+  node [fontname="Helvetica", fontsize=11, shape=box, style=filled, fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=10];
+  lunch [label="lunch aosp_opal cp4a userdebug", fillcolor="#eeeeee"];
+  ap [label="AndroidProducts.mk\n(all of device/, vendor/, product/)"];
+  prod [label="aosp_opal.mk + 31 inherited makefiles"];
+  board [label="BoardConfig.mk of PRODUCT_DEVICE"];
+  rel [label="build/release: flag values"];
+  vars [label="soong.aosp_opal.variables", fillcolor="#fff2cc"];
+  soong [label="Soong: modules, file systems, images", fillcolor="#e2f0d9"];
+  lunch -> ap [label=" find the name"]; ap -> prod [label=" path of the makefile"];
+  lunch -> rel; rel -> prod [label=" RELEASE_*"];
+  prod -> board [label=" PRODUCT_*, now read-only"]; board -> vars [label=" BOARD_*, TARGET_*"];
+  prod -> vars; vars -> soong;
+}

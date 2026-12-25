@@ -1,0 +1,9 @@
+package: "org.example.opal.flags"
+container: "vendor"
+
+flag {
+    name: "smooth_transitions"
+    namespace: "opal"
+    description: "Change the color in several steps instead of one."
+    bug: "1"
+}

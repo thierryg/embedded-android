@@ -1,0 +1,9 @@
+<!-- opal-default.xml - what this service offers: a fragment of the manifest of the device.
+     Soong installs it in /vendor/etc/vintf/manifest (property vintf_fragments). -->
+<manifest version="1.0" type="device">
+    <hal format="aidl">
+        <name>org.example.hardware.opal</name>
+        <version>2</version>
+        <fqname>IOpal/default</fqname>
+    </hal>
+</manifest>

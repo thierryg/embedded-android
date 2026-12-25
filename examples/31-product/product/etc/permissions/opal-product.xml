@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- opal-product.xml - what the product has and does not have. SystemServer does not start the
+     services of the features that are unavailable. -->
+<permissions>
+    <unavailable-feature name="android.software.print"/>
+    <unavailable-feature name="android.software.backup"/>
+    <unavailable-feature name="android.software.app_widgets"/>
+    <feature name="org.example.opal.kiosk"/>
+</permissions>

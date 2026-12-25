@@ -1,0 +1,29 @@
+// The path of a sensor event. dot -Tpdf ch38-sensors.dot -o ch38-sensors.pdf
+digraph G {
+  rankdir=TB; nodesep=0.25; ranksep=0.42; compound=true;
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=12, color="#555555", margin="0.12,0.07"];
+  edge [fontname="Helvetica", fontsize=11, color="#444444"];
+  graph [fontname="Helvetica", fontsize=12];
+  app [label="application\nSensorManager (Java)\nASensorManager (NDK)", fillcolor="#dbe9f6"];
+  wm [label="window manager\n(rotation of the screen)", fillcolor="#dbe9f6"];
+  vnd [label="vendor process\nISensorManager", fillcolor="#fff2cc"];
+  subgraph cluster_ss { label="system_server"; labeljust=l; style="rounded,filled"; color="#eeeeee";
+    svc [label="SensorService\npermissions, idle applications, rate of each client", fillcolor="#e2f0d9"];
+    fus [label="virtual sensors (SensorFusion)\nrotation vector, gravity", fillcolor="#e2f0d9"];
+    dev [label="SensorDevice\none rate per sensor", fillcolor="#e2f0d9"];
+  }
+  subgraph cluster_hal { label="sensors HAL process"; labeljust=l; style="rounded,filled"; color="#eeeeee";
+    proxy [label="HalProxy (multi-HAL)", fillcolor="#fff2cc"];
+    s1 [label="sub-HAL\nof the sensor chips", fillcolor="#fff2cc"];
+    s2 [label="sub-HAL\ndynamic sensors", fillcolor="#fff2cc"];
+  }
+  hub [label="sensor hub or IIO drivers\nFIFO", fillcolor="#eeeeee"];
+  hid [label="HID device\nUSB, Bluetooth", fillcolor="#eeeeee"];
+  app -> svc [label=" socket pair", dir=back];
+  wm -> svc [dir=back];
+  vnd -> svc [dir=back];
+  svc -> dev [dir=back]; fus -> svc [style=dashed, dir=both, constraint=false];
+  dev -> proxy [label=" fast message queue", dir=back];
+  proxy -> s1 [dir=back]; proxy -> s2 [dir=back];
+  s1 -> hub [dir=back]; s2 -> hid [dir=back];
+}

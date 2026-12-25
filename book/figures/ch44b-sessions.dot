@@ -1,0 +1,19 @@
+// ch44b-sessions.dot - states of a staged session of apexd
+digraph g {
+    rankdir=LR; nodesep=0.35; ranksep=0.45;
+    node [fontname="Helvetica", fontsize=10, shape=box, style="rounded,filled", fillcolor="#dbe9f6", height=0.35];
+    edge [fontname="Helvetica", fontsize=9];
+    verified [label="VERIFIED"];
+    staged [label="STAGED"];
+    activated [label="ACTIVATED"];
+    success [label="SUCCESS", fillcolor="#e2f0d9"];
+    failed [label="ACTIVATION_FAILED", fillcolor="#f8d7da"];
+    revert [label="REVERT_IN_PROGRESS", fillcolor="#fff2cc"];
+    reverted [label="REVERTED", fillcolor="#f8d7da"];
+    verified -> staged [label="ready"];
+    staged -> activated [label="restart:\napexd mounts it"];
+    activated -> success [label="boot completed"];
+    staged -> failed [label="new build,\nbad file"];
+    activated -> revert [label="a program crashes,\n10 minutes without\nboot completed"];
+    revert -> reverted [label="previous list,\nrestart"];
+}

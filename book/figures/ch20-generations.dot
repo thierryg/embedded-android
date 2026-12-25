@@ -1,0 +1,14 @@
+// ch20-generations.dot - the three generations of HALs
+digraph generations {
+    rankdir=TB; nodesep=0.3; ranksep=0.35;
+    node [fontname="Helvetica", fontsize=10, shape=box, style=filled, fillcolor="#dbe9f6", color="#555555", width=1.75];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    subgraph cluster_a { label="library (2008)"; fontname="Helvetica"; fontsize=10; color="#999999";
+        a1 [label="system_server"]; a2 [label="lights.opal.so\n(same process)", fillcolor="#f8d7da"]; a3 [label="driver", fillcolor="#eeeeee"]; }
+    subgraph cluster_b { label="HIDL (Android 8)"; fontname="Helvetica"; fontsize=10; color="#999999";
+        b1 [label="system_server"]; b2 [label="/dev/hwbinder\nhwservicemanager", fillcolor="#fff2cc"]; b3 [label="HAL process\nvendor", fillcolor="#e2f0d9"]; b4 [label="driver", fillcolor="#eeeeee"]; }
+    subgraph cluster_c { label="AIDL (Android 11)"; fontname="Helvetica"; fontsize=10; color="#999999";
+        c1 [label="system_server"]; c2 [label="/dev/binder\nservicemanager", fillcolor="#fff2cc"]; c3 [label="HAL process\nvendor or APEX", fillcolor="#e2f0d9"]; c4 [label="driver", fillcolor="#eeeeee"]; }
+    a1 -> a2 [label="function call"]; a2 -> a3 [label="ioctl, sysfs"];
+    b1 -> b2 -> b3 -> b4; c1 -> c2 -> c3 -> c4;
+}

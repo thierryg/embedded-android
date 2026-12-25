@@ -1,0 +1,34 @@
+// vendor/example/opal/legacy/Android.bp - Android.mk after androidmk and a correction by hand
+cc_binary {
+    name: "opal-ping",
+    srcs: ["opal_ping.c"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+    arch: {
+        arm64: { // was: ifeq ($(TARGET_ARCH),arm64)
+            cflags: ["-DOPAL_FAST"],
+        },
+    },
+    shared_libs: [
+        "libcutils",
+        "liblog",
+    ],
+    vendor: true,
+}
+
+android_app {
+    name: "OpalLegacy",
+    srcs: ["src/**/*.java"],
+    certificate: "platform",
+    privileged: true,
+    sdk_version: "system_current",
+}
+
+prebuilt_etc {
+    name: "opal-legacy.conf",
+    src: "opal-legacy.conf",
+    sub_dir: "opal", // was: relative_install_path
+    vendor: true, // was: proprietary
+}

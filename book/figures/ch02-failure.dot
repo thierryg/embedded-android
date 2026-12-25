@@ -1,0 +1,20 @@
+// ch02-failure.dot - what restarts when a process of the system dies
+digraph failure {
+    rankdir=LR; nodesep=0.12; ranksep=0.6;
+    node [fontname="Helvetica", fontsize=10, shape=box, style=filled, color="#555555", fillcolor="#dbe9f6"];
+    edge [color="#555555"];
+    node [width=1.7];
+    app [label="an application"];
+    hal [label="a HAL", fillcolor="#f8d7da"];
+    ss [label="system_server"];
+    sf [label="surfaceflinger", fillcolor="#e2f0d9"];
+    sm [label="servicemanager", fillcolor="#e2f0d9"];
+    init [label="init, or the kernel", fillcolor="#eeeeee"];
+    node [width=4.2, fillcolor="#ffffff"];
+    a1 [label="Its clients receive a death notice; the system\nshows a dialog or starts a component again"];
+    a2 [label="init starts it again; its client in the framework reconnects"];
+    z [label="zygote kills itself; init restarts it with audioserver,\ncameraserver, media, netd. All applications die: the boot\nanimation returns, but the kernel keeps running", fillcolor="#fff2cc"];
+    all [label="init restarts the classes main and hal;\nafter more than 4 exits in 4 minutes, reboot", fillcolor="#fff2cc"];
+    rb [label="Reboot", fillcolor="#f8d7da"];
+    app -> a1; hal -> a2; ss -> z; sf -> z; sm -> all; init -> rb;
+}

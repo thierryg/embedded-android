@@ -1,0 +1,301 @@
+12-24 17:43:21.729   403   403 I servicemanager: Caller(pid=618,uid=1013,sid=u:r:hal_drm_clearkey_aidl:s0) Could not find android.hardware.drm.IDecryptFactory/clearkey in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:43:22.567   596   596 I boot_progress_start: 11353
+12-24 17:43:23.831   403   403 I servicemanager: Caller(pid=684,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.composer3.IComposer/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:43:24.002   403   403 I servicemanager: Caller(pid=776,uid=0,sid=u:r:usbd:s0) Could not find android.hardware.usb.gadget.IUsbGadget/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:43:24.352   782   782 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:43:24.352   782   782 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:43:24.352   782   782 F DEBUG   : Abort message: 'failed to get hwcomposer service'
+12-24 17:43:24.352   782   782 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:43:24.352   782   782 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:43:24.352   782   782 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:43:24.352   782   782 F DEBUG   :       #03 pc 000000000052fce4  /system/bin/surfaceflinger (android::Hwc2::HidlComposer::HidlComposer(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+772)
+12-24 17:43:24.352   782   782 F DEBUG   :       #04 pc 000000000051ab31  /system/bin/surfaceflinger (android::Hwc2::Composer::create(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+97)
+12-24 17:43:24.531     1     1 I init    : Service 'zygote' (pid 596) received SIGKILL
+12-24 17:43:26.436   835   835 I boot_progress_start: 15222
+12-24 17:43:26.847   835   835 I boot_progress_preload_start: 15632
+12-24 17:43:27.940   403   403 I servicemanager: Caller(pid=859,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.composer3.IComposer/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:43:28.178   885   885 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:43:28.178   885   885 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:43:28.178   885   885 F DEBUG   : Abort message: 'failed to get hwcomposer service'
+12-24 17:43:28.178   885   885 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:43:28.178   885   885 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:43:28.178   885   885 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:43:28.178   885   885 F DEBUG   :       #03 pc 000000000052fce4  /system/bin/surfaceflinger (android::Hwc2::HidlComposer::HidlComposer(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+772)
+12-24 17:43:28.178   885   885 F DEBUG   :       #04 pc 000000000051ab31  /system/bin/surfaceflinger (android::Hwc2::Composer::create(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+97)
+12-24 17:43:28.300     1     1 I init    : Service 'zygote' (pid 835) received SIGKILL
+12-24 17:43:31.289   937   937 I boot_progress_start: 20074
+12-24 17:43:31.417   937   937 I boot_progress_preload_start: 20203
+12-24 17:43:32.176   937   937 I boot_progress_preload_end: 20962
+12-24 17:43:32.545   956   956 I boot_progress_system_run: 21331
+12-24 17:43:32.987   403   403 I servicemanager: Caller(pid=973,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.composer3.IComposer/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:43:33.152  1021  1021 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:43:33.152  1021  1021 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:43:33.152  1021  1021 F DEBUG   : Abort message: 'failed to get hwcomposer service'
+12-24 17:43:33.152  1021  1021 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:43:33.152  1021  1021 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:43:33.152  1021  1021 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:43:33.152  1021  1021 F DEBUG   :       #03 pc 000000000052fce4  /system/bin/surfaceflinger (android::Hwc2::HidlComposer::HidlComposer(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+772)
+12-24 17:43:33.152  1021  1021 F DEBUG   :       #04 pc 000000000051ab31  /system/bin/surfaceflinger (android::Hwc2::Composer::create(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+97)
+12-24 17:43:33.259     1     1 I init    : Service 'zygote' (pid 937) received SIGKILL
+12-24 17:43:36.253  1078  1078 I boot_progress_start: 25039
+12-24 17:43:36.417  1078  1078 I boot_progress_preload_start: 25203
+12-24 17:43:36.811  1078  1078 I boot_progress_preload_end: 25597
+12-24 17:43:37.023  1097  1097 I boot_progress_system_run: 25809
+12-24 17:43:37.894   403   403 I servicemanager: Caller(pid=1158,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.composer3.IComposer/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:43:38.042  1190  1190 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:43:38.042  1190  1190 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:43:38.042  1190  1190 F DEBUG   : Abort message: 'failed to get hwcomposer service'
+12-24 17:43:38.042  1190  1190 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:43:38.042  1190  1190 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:43:38.042  1190  1190 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:43:38.042  1190  1190 F DEBUG   :       #03 pc 000000000052fce4  /system/bin/surfaceflinger (android::Hwc2::HidlComposer::HidlComposer(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+772)
+12-24 17:43:38.042  1190  1190 F DEBUG   :       #04 pc 000000000051ab31  /system/bin/surfaceflinger (android::Hwc2::Composer::create(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+97)
+12-24 17:43:38.121     1     1 I init    : Service 'zygote' (pid 1078) received SIGKILL
+12-24 17:43:41.288  1231  1231 I boot_progress_start: 30074
+12-24 17:43:41.473  1231  1231 I boot_progress_preload_start: 30258
+12-24 17:43:42.190  1231  1231 I boot_progress_preload_end: 30975
+12-24 17:43:42.497  1253  1253 I boot_progress_system_run: 31282
+12-24 17:43:42.943   403   403 I servicemanager: Caller(pid=1280,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.composer3.IComposer/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:43:43.129  1344  1344 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:43:43.129  1344  1344 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:43:43.129  1344  1344 F DEBUG   : Abort message: 'failed to get hwcomposer service'
+12-24 17:43:43.129  1344  1344 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:43:43.129  1344  1344 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:43:43.129  1344  1344 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:43:43.129  1344  1344 F DEBUG   :       #03 pc 000000000052fce4  /system/bin/surfaceflinger (android::Hwc2::HidlComposer::HidlComposer(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+772)
+12-24 17:43:43.129  1344  1344 F DEBUG   :       #04 pc 000000000051ab31  /system/bin/surfaceflinger (android::Hwc2::Composer::create(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+97)
+12-24 17:43:43.219     1     1 I init    : Service 'zygote' (pid 1231) received SIGKILL
+12-24 17:43:47.172  1381  1381 I boot_progress_start: 35958
+12-24 17:43:47.512  1381  1381 I boot_progress_preload_start: 36298
+12-24 17:43:48.124   403   403 I servicemanager: Caller(pid=1403,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.composer3.IComposer/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:43:48.309  1431  1431 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:43:48.309  1431  1431 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:43:48.309  1431  1431 F DEBUG   : Abort message: 'failed to get hwcomposer service'
+12-24 17:43:48.309  1431  1431 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:43:48.309  1431  1431 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:43:48.309  1431  1431 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:43:48.309  1431  1431 F DEBUG   :       #03 pc 000000000052fce4  /system/bin/surfaceflinger (android::Hwc2::HidlComposer::HidlComposer(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+772)
+12-24 17:43:48.309  1431  1431 F DEBUG   :       #04 pc 000000000051ab31  /system/bin/surfaceflinger (android::Hwc2::Composer::create(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+97)
+12-24 17:43:48.465     1     1 I init    : Service 'zygote' (pid 1381) received SIGKILL
+12-24 17:43:51.414  1477  1477 I boot_progress_start: 40200
+12-24 17:43:51.533  1477  1477 I boot_progress_preload_start: 40319
+12-24 17:43:52.112  1477  1477 I boot_progress_preload_end: 40897
+12-24 17:43:52.292  1498  1498 I boot_progress_system_run: 41078
+12-24 17:43:52.956   403   403 I servicemanager: Caller(pid=1557,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.composer3.IComposer/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:43:53.120  1588  1588 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:43:53.120  1588  1588 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:43:53.120  1588  1588 F DEBUG   : Abort message: 'failed to get hwcomposer service'
+12-24 17:43:53.120  1588  1588 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:43:53.120  1588  1588 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:43:53.120  1588  1588 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:43:53.120  1588  1588 F DEBUG   :       #03 pc 000000000052fce4  /system/bin/surfaceflinger (android::Hwc2::HidlComposer::HidlComposer(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+772)
+12-24 17:43:53.120  1588  1588 F DEBUG   :       #04 pc 000000000051ab31  /system/bin/surfaceflinger (android::Hwc2::Composer::create(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+97)
+12-24 17:43:53.228     1     1 I init    : Service 'zygote' (pid 1477) received SIGKILL
+12-24 17:43:56.369  1630  1630 I boot_progress_start: 45155
+12-24 17:43:56.513  1630  1630 I boot_progress_preload_start: 45298
+12-24 17:43:57.091  1630  1630 I boot_progress_preload_end: 45876
+12-24 17:43:57.279  1649  1649 I boot_progress_system_run: 46065
+12-24 17:43:58.018   403   403 I servicemanager: Caller(pid=1710,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.composer3.IComposer/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:43:58.163  1742  1742 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:43:58.163  1742  1742 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:43:58.163  1742  1742 F DEBUG   : Abort message: 'failed to get hwcomposer service'
+12-24 17:43:58.163  1742  1742 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:43:58.163  1742  1742 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:43:58.163  1742  1742 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:43:58.163  1742  1742 F DEBUG   :       #03 pc 000000000052fce4  /system/bin/surfaceflinger (android::Hwc2::HidlComposer::HidlComposer(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+772)
+12-24 17:43:58.163  1742  1742 F DEBUG   :       #04 pc 000000000051ab31  /system/bin/surfaceflinger (android::Hwc2::Composer::create(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+97)
+12-24 17:43:58.245     1     1 I init    : Service 'zygote' (pid 1630) received SIGKILL
+12-24 17:44:01.499  1788  1788 I boot_progress_start: 50285
+12-24 17:44:01.704  1788  1788 I boot_progress_preload_start: 50490
+12-24 17:44:02.324  1788  1788 I boot_progress_preload_end: 51109
+12-24 17:44:02.527  1809  1809 I boot_progress_system_run: 51313
+12-24 17:44:02.942   403   403 I servicemanager: Caller(pid=1854,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.composer3.IComposer/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:44:03.078  1900  1900 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:44:03.078  1900  1900 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:44:03.078  1900  1900 F DEBUG   : Abort message: 'failed to get hwcomposer service'
+12-24 17:44:03.078  1900  1900 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:44:03.078  1900  1900 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:44:03.078  1900  1900 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:44:03.078  1900  1900 F DEBUG   :       #03 pc 000000000052fce4  /system/bin/surfaceflinger (android::Hwc2::HidlComposer::HidlComposer(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+772)
+12-24 17:44:03.078  1900  1900 F DEBUG   :       #04 pc 000000000051ab31  /system/bin/surfaceflinger (android::Hwc2::Composer::create(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+97)
+12-24 17:44:03.166     1     1 I init    : Service 'zygote' (pid 1788) received SIGKILL
+12-24 17:44:06.424  1941  1941 I boot_progress_start: 55209
+12-24 17:44:06.579  1941  1941 I boot_progress_preload_start: 55365
+12-24 17:44:06.993  1941  1941 I boot_progress_preload_end: 55778
+12-24 17:44:07.191  1960  1960 I boot_progress_system_run: 55977
+12-24 17:44:07.922   403   403 I servicemanager: Caller(pid=2021,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.composer3.IComposer/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:44:07.998  2053  2053 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:44:07.998  2053  2053 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:44:07.998  2053  2053 F DEBUG   : Abort message: 'failed to get hwcomposer service'
+12-24 17:44:07.998  2053  2053 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:44:07.998  2053  2053 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:44:07.998  2053  2053 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:44:07.998  2053  2053 F DEBUG   :       #03 pc 000000000052fce4  /system/bin/surfaceflinger (android::Hwc2::HidlComposer::HidlComposer(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+772)
+12-24 17:44:07.998  2053  2053 F DEBUG   :       #04 pc 000000000051ab31  /system/bin/surfaceflinger (android::Hwc2::Composer::create(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+97)
+12-24 17:44:08.063     1     1 I init    : Service 'zygote' (pid 1941) received SIGKILL
+12-24 17:44:11.408  2095  2095 I boot_progress_start: 60193
+12-24 17:44:11.540  2095  2095 I boot_progress_preload_start: 60325
+12-24 17:44:11.954  2095  2095 I boot_progress_preload_end: 60739
+12-24 17:44:12.092  2114  2114 I boot_progress_system_run: 60878
+12-24 17:44:12.929   403   403 I servicemanager: Caller(pid=2184,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.composer3.IComposer/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:44:13.014  2218  2218 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:44:13.014  2218  2218 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:44:13.014  2218  2218 F DEBUG   : Abort message: 'failed to get hwcomposer service'
+12-24 17:44:13.014  2218  2218 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:44:13.014  2218  2218 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:44:13.014  2218  2218 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:44:13.014  2218  2218 F DEBUG   :       #03 pc 000000000052fce4  /system/bin/surfaceflinger (android::Hwc2::HidlComposer::HidlComposer(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+772)
+12-24 17:44:13.014  2218  2218 F DEBUG   :       #04 pc 000000000051ab31  /system/bin/surfaceflinger (android::Hwc2::Composer::create(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+97)
+12-24 17:44:13.107     1     1 I init    : Service 'zygote' (pid 2095) received SIGKILL
+12-24 17:44:18.136  2242  2242 I boot_progress_start: 66921
+12-24 17:44:18.594   403   403 I servicemanager: Caller(pid=2259,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.composer3.IComposer/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:44:18.758  2242  2242 I boot_progress_preload_start: 67544
+12-24 17:44:18.959  2292  2292 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:44:18.959  2292  2292 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:44:18.959  2292  2292 F DEBUG   : Abort message: 'failed to get hwcomposer service'
+12-24 17:44:18.959  2292  2292 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:44:18.959  2292  2292 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:44:18.959  2292  2292 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:44:18.959  2292  2292 F DEBUG   :       #03 pc 000000000052fce4  /system/bin/surfaceflinger (android::Hwc2::HidlComposer::HidlComposer(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+772)
+12-24 17:44:18.959  2292  2292 F DEBUG   :       #04 pc 000000000051ab31  /system/bin/surfaceflinger (android::Hwc2::Composer::create(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+97)
+12-24 17:44:19.042     1     1 I init    : Service 'zygote' (pid 2242) received SIGKILL
+12-24 17:44:21.394  2337  2337 I boot_progress_start: 70179
+12-24 17:44:21.516  2337  2337 I boot_progress_preload_start: 70302
+12-24 17:44:21.900  2337  2337 I boot_progress_preload_end: 70686
+12-24 17:44:22.070  2358  2358 I boot_progress_system_run: 70855
+12-24 17:44:22.889   403   403 I servicemanager: Caller(pid=2437,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.composer3.IComposer/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:44:22.927  2463  2463 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:44:22.927  2463  2463 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:44:22.927  2463  2463 F DEBUG   : Abort message: 'failed to get hwcomposer service'
+12-24 17:44:22.927  2463  2463 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:44:22.927  2463  2463 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:44:22.927  2463  2463 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:44:22.927  2463  2463 F DEBUG   :       #03 pc 000000000052fce4  /system/bin/surfaceflinger (android::Hwc2::HidlComposer::HidlComposer(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+772)
+12-24 17:44:22.927  2463  2463 F DEBUG   :       #04 pc 000000000051ab31  /system/bin/surfaceflinger (android::Hwc2::Composer::create(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+97)
+12-24 17:44:22.985     1     1 I init    : Service 'zygote' (pid 2337) received SIGKILL
+12-24 17:44:26.446  2486  2486 I boot_progress_start: 75232
+12-24 17:44:26.564  2486  2486 I boot_progress_preload_start: 75350
+12-24 17:44:26.909  2486  2486 I boot_progress_preload_end: 75694
+12-24 17:44:27.095  2508  2508 I boot_progress_system_run: 75880
+12-24 17:44:27.909   403   403 I servicemanager: Caller(pid=2578,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.composer3.IComposer/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:44:27.958  2613  2613 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:44:27.958  2613  2613 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:44:27.958  2613  2613 F DEBUG   : Abort message: 'failed to get hwcomposer service'
+12-24 17:44:27.958  2613  2613 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:44:27.958  2613  2613 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:44:27.958  2613  2613 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:44:27.958  2613  2613 F DEBUG   :       #03 pc 000000000052fce4  /system/bin/surfaceflinger (android::Hwc2::HidlComposer::HidlComposer(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+772)
+12-24 17:44:27.958  2613  2613 F DEBUG   :       #04 pc 000000000051ab31  /system/bin/surfaceflinger (android::Hwc2::Composer::create(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+97)
+12-24 17:44:28.013     1     1 I init    : Service 'zygote' (pid 2486) received SIGKILL
+12-24 17:44:31.405  2640  2640 I boot_progress_start: 80190
+12-24 17:44:31.494  2640  2640 I boot_progress_preload_start: 80279
+12-24 17:44:31.865  2640  2640 I boot_progress_preload_end: 80651
+12-24 17:44:32.011  2661  2661 I boot_progress_system_run: 80796
+12-24 17:44:32.883   403   403 I servicemanager: Caller(pid=2732,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.composer3.IComposer/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:44:32.954  2755  2755 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:44:32.954  2755  2755 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:44:32.954  2755  2755 F DEBUG   : Abort message: 'failed to get hwcomposer service'
+12-24 17:44:32.954  2755  2755 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:44:32.954  2755  2755 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:44:32.954  2755  2755 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:44:32.954  2755  2755 F DEBUG   :       #03 pc 000000000052fce4  /system/bin/surfaceflinger (android::Hwc2::HidlComposer::HidlComposer(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+772)
+12-24 17:44:32.954  2755  2755 F DEBUG   :       #04 pc 000000000051ab31  /system/bin/surfaceflinger (android::Hwc2::Composer::create(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+97)
+12-24 17:44:33.014     1     1 I init    : Service 'zygote' (pid 2640) received SIGKILL
+12-24 17:44:36.517  2794  2794 I boot_progress_start: 85302
+12-24 17:44:36.632  2794  2794 I boot_progress_preload_start: 85417
+12-24 17:44:37.123  2794  2794 I boot_progress_preload_end: 85909
+12-24 17:44:37.262  2813  2813 I boot_progress_system_run: 86048
+12-24 17:44:37.897   403   403 I servicemanager: Caller(pid=2883,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.composer3.IComposer/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:44:37.968  2918  2918 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:44:37.968  2918  2918 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:44:37.968  2918  2918 F DEBUG   : Abort message: 'failed to get hwcomposer service'
+12-24 17:44:37.968  2918  2918 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:44:37.968  2918  2918 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:44:37.968  2918  2918 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:44:37.968  2918  2918 F DEBUG   :       #03 pc 000000000052fce4  /system/bin/surfaceflinger (android::Hwc2::HidlComposer::HidlComposer(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+772)
+12-24 17:44:37.968  2918  2918 F DEBUG   :       #04 pc 000000000051ab31  /system/bin/surfaceflinger (android::Hwc2::Composer::create(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+97)
+12-24 17:44:38.022     1     1 I init    : Service 'zygote' (pid 2794) received SIGKILL
+12-24 17:44:41.431  2947  2947 I boot_progress_start: 90217
+12-24 17:44:41.518  2947  2947 I boot_progress_preload_start: 90303
+12-24 17:44:41.852  2947  2947 I boot_progress_preload_end: 90638
+12-24 17:44:42.015  2968  2968 I boot_progress_system_run: 90800
+12-24 17:44:42.929   403   403 I servicemanager: Caller(pid=3037,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.composer3.IComposer/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:44:42.971  3074  3074 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:44:42.971  3074  3074 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:44:42.971  3074  3074 F DEBUG   : Abort message: 'failed to get hwcomposer service'
+12-24 17:44:42.971  3074  3074 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:44:42.971  3074  3074 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:44:42.971  3074  3074 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:44:42.971  3074  3074 F DEBUG   :       #03 pc 000000000052fce4  /system/bin/surfaceflinger (android::Hwc2::HidlComposer::HidlComposer(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+772)
+12-24 17:44:42.971  3074  3074 F DEBUG   :       #04 pc 000000000051ab31  /system/bin/surfaceflinger (android::Hwc2::Composer::create(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+97)
+12-24 17:44:43.031     1     1 I init    : Service 'zygote' (pid 2947) received SIGKILL
+12-24 17:44:46.454  3101  3101 I boot_progress_start: 95240
+12-24 17:44:46.589  3101  3101 I boot_progress_preload_start: 95375
+12-24 17:44:46.996  3101  3101 I boot_progress_preload_end: 95782
+12-24 17:44:47.163  3120  3120 I boot_progress_system_run: 95949
+12-24 17:44:47.921   403   403 I servicemanager: Caller(pid=3195,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.composer3.IComposer/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:44:47.952  3227  3227 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:44:47.952  3227  3227 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:44:47.952  3227  3227 F DEBUG   : Abort message: 'failed to get hwcomposer service'
+12-24 17:44:47.952  3227  3227 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:44:47.952  3227  3227 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:44:47.952  3227  3227 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:44:47.952  3227  3227 F DEBUG   :       #03 pc 000000000052fce4  /system/bin/surfaceflinger (android::Hwc2::HidlComposer::HidlComposer(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+772)
+12-24 17:44:47.952  3227  3227 F DEBUG   :       #04 pc 000000000051ab31  /system/bin/surfaceflinger (android::Hwc2::Composer::create(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+97)
+12-24 17:44:48.012     1     1 I init    : Service 'zygote' (pid 3101) received SIGKILL
+12-24 17:44:51.472  3255  3255 I boot_progress_start: 100258
+12-24 17:44:51.632  3255  3255 I boot_progress_preload_start: 100418
+12-24 17:44:52.179  3255  3255 I boot_progress_preload_end: 100964
+12-24 17:44:52.327  3274  3274 I boot_progress_system_run: 101113
+12-24 17:44:52.941   403   403 I servicemanager: Caller(pid=3344,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.composer3.IComposer/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:44:53.021  3379  3379 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:44:53.021  3379  3379 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:44:53.021  3379  3379 F DEBUG   : Abort message: 'failed to get hwcomposer service'
+12-24 17:44:53.021  3379  3379 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:44:53.021  3379  3379 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:44:53.021  3379  3379 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:44:53.021  3379  3379 F DEBUG   :       #03 pc 000000000052fce4  /system/bin/surfaceflinger (android::Hwc2::HidlComposer::HidlComposer(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+772)
+12-24 17:44:53.021  3379  3379 F DEBUG   :       #04 pc 000000000051ab31  /system/bin/surfaceflinger (android::Hwc2::Composer::create(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+97)
+12-24 17:44:53.079     1     1 I init    : Service 'zygote' (pid 3255) received SIGKILL
+12-24 17:44:56.453  3406  3406 I boot_progress_start: 105238
+12-24 17:44:56.589  3406  3406 I boot_progress_preload_start: 105375
+12-24 17:44:57.057  3406  3406 I boot_progress_preload_end: 105843
+12-24 17:44:57.211  3425  3425 I boot_progress_system_run: 105997
+12-24 17:44:57.997   403   403 I servicemanager: Caller(pid=3491,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.composer3.IComposer/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:44:58.090  3518  3518 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:44:58.090  3518  3518 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:44:58.090  3518  3518 F DEBUG   : Abort message: 'failed to get hwcomposer service'
+12-24 17:44:58.090  3518  3518 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:44:58.090  3518  3518 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:44:58.090  3518  3518 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:44:58.090  3518  3518 F DEBUG   :       #03 pc 000000000052fce4  /system/bin/surfaceflinger (android::Hwc2::HidlComposer::HidlComposer(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+772)
+12-24 17:44:58.090  3518  3518 F DEBUG   :       #04 pc 000000000051ab31  /system/bin/surfaceflinger (android::Hwc2::Composer::create(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+97)
+12-24 17:44:58.152     1     1 I init    : Service 'zygote' (pid 3406) received SIGKILL
+12-24 17:45:01.436  3561  3561 I boot_progress_start: 110222
+12-24 17:45:01.532  3561  3561 I boot_progress_preload_start: 110318
+12-24 17:45:01.865  3561  3561 I boot_progress_preload_end: 110650
+12-24 17:45:02.016  3580  3580 I boot_progress_system_run: 110801
+12-24 17:45:02.898   403   403 I servicemanager: Caller(pid=3650,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.composer3.IComposer/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:45:02.943  3681  3681 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:45:02.943  3681  3681 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:45:02.943  3681  3681 F DEBUG   : Abort message: 'failed to get hwcomposer service'
+12-24 17:45:02.943  3681  3681 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:45:02.943  3681  3681 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:45:02.943  3681  3681 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:45:02.943  3681  3681 F DEBUG   :       #03 pc 000000000052fce4  /system/bin/surfaceflinger (android::Hwc2::HidlComposer::HidlComposer(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+772)
+12-24 17:45:02.943  3681  3681 F DEBUG   :       #04 pc 000000000051ab31  /system/bin/surfaceflinger (android::Hwc2::Composer::create(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+97)
+12-24 17:45:03.006     1     1 I init    : Service 'zygote' (pid 3561) received SIGKILL
+12-24 17:45:06.463  3713  3713 I boot_progress_start: 115249
+12-24 17:45:06.602  3713  3713 I boot_progress_preload_start: 115388
+12-24 17:45:07.029  3713  3713 I boot_progress_preload_end: 115815
+12-24 17:45:07.210  3732  3732 I boot_progress_system_run: 115995
+12-24 17:45:07.909   403   403 I servicemanager: Caller(pid=3807,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.composer3.IComposer/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:45:07.952  3832  3832 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:45:07.952  3832  3832 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:45:07.952  3832  3832 F DEBUG   : Abort message: 'failed to get hwcomposer service'
+12-24 17:45:07.952  3832  3832 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:45:07.952  3832  3832 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:45:07.952  3832  3832 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:45:07.952  3832  3832 F DEBUG   :       #03 pc 000000000052fce4  /system/bin/surfaceflinger (android::Hwc2::HidlComposer::HidlComposer(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+772)
+12-24 17:45:07.952  3832  3832 F DEBUG   :       #04 pc 000000000051ab31  /system/bin/surfaceflinger (android::Hwc2::Composer::create(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+97)
+12-24 17:45:08.013     1     1 I init    : Service 'zygote' (pid 3713) received SIGKILL

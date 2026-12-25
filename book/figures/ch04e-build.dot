@@ -1,0 +1,21 @@
+// ch04e-build.dot - from Kotlin and Java sources to DEX.
+digraph g {
+  rankdir=TB; nodesep=0.35; ranksep=0.35;
+  node [shape=box, style=filled, fontname="Helvetica", fontsize=11, fillcolor="#eeeeee"];
+  edge [fontname="Helvetica", fontsize=10];
+  kt [label="*.kt"]; java [label="*.java"];
+  front [label="kotlinc, front end K2\nnames, types, null checks", fillcolor="#dbe9f6"];
+  back [label="kotlinc, back end\nintermediate form, inlining, JVM code", fillcolor="#dbe9f6"];
+  javac [label="javac", fillcolor="#fff2cc"];
+  plug [label="compiler plugins\nCompose, serialization, parcelize", fillcolor="#e8e0f0"];
+  ksp [label="KSP processors\n(Dagger, Room)", fillcolor="#e8e0f0"];
+  kclass [label="*.class + @Metadata"]; jclass [label="*.class"];
+  libs [label="kotlin-stdlib,\nkotlinx.coroutines"];
+  d8 [label="D8: translate, desugar\nR8: also remove, inline, merge", fillcolor="#e2f0d9"];
+  dex [label="classes.dex"];
+  kt -> front; kt -> ksp; ksp -> front [label="new sources"];
+  java -> front [label="read only", style=dashed];
+  java -> javac; front -> back; plug -> back; back -> kclass;
+  kclass -> javac [label="class path", style=dashed]; javac -> jclass;
+  kclass -> d8; jclass -> d8; libs -> d8; d8 -> dex;
+}

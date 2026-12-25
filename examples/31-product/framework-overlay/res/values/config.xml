@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- config.xml - values that replace those of frameworks/base/core/res/res/values/config.xml. -->
+<resources>
+    <!-- Doze and app standby: AOSP disables them. -->
+    <bool name="config_enableAutoPowerModes">true</bool>
+    <!-- A kiosk has no wallpaper: the service does not start. -->
+    <bool name="config_enableWallpaperService">false</bool>
+    <!-- Long press on the power key: 0 is "nothing", 1 the menu, 5 the assistant. -->
+    <integer name="config_longPressOnPowerBehavior">0</integer>
+</resources>

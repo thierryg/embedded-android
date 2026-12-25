@@ -1,0 +1,4 @@
+# MODULE CLASS#TEST LAST_DAY REASON
+OpalProductTest OpalBuild#IsForUsers 2099-12-31 the virtual device exists only as a userdebug build
+OpalProductTest OpalBuild#IsSignedWithOurKeys 2099-12-31 the virtual device is signed with the test keys
+OpalProductTest Product/OpalService#IsRegistered/3 2099-12-31 the HAL opal is not in this image

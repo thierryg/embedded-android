@@ -1,0 +1,2 @@
+# Kbuild - the module: one object, opal.o, from one source.
+obj-m := opal.o

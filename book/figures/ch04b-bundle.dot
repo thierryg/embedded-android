@@ -1,0 +1,15 @@
+// ch04b-bundle.dot - an App Bundle, the APKs made from it, and those that one device receives
+digraph bundle {
+    rankdir=TB; nodesep=0.2; ranksep=0.45;
+    node [fontname="Helvetica", fontsize=10, shape=box, style=filled, color="#555555", fillcolor="#dbe9f6", margin="0.09,0.05"];
+    edge [fontname="Helvetica", fontsize=10, color="#555555"];
+    aab [label="sample.aab\nbase/: manifest/, resources.pb, dex/, lib/        extra/: manifest/, resources.pb, dex/", width=6.2, fillcolor="#fff2cc"];
+    subgraph cluster_all { label="sample.apks: 12 splits, for all the devices"; labelloc=b; labeljust=l; fontname="Helvetica"; fontsize=10; style=filled; color="#f7f7f7";
+        a [label="SDK 26 to 28\nDEX compressed\n4 splits"]; b [label="SDK 29 to 31\nDEX stored\n4 splits"];
+        m [label="base-master_3.apk\nSDK 32 and more\nDEX stored, sparse table", fillcolor="#e2f0d9"];
+        f [label="base-fr_3.apk\nconfig.fr", fillcolor="#e2f0d9"]; x [label="base-x86_64_3.apk\nconfig.x86_64", fillcolor="#e2f0d9"];
+        e [label="extra-master_3.apk\nextra", fillcolor="#e2f0d9"]; }
+    aab -> b [label="   bundletool build-apks"]; aab -> a [style=invis]; aab -> m; aab -> f; aab -> x; aab -> e; aab -> a;
+    d [label="/data/app/~~.../org.example.sample-.../", fillcolor="#e8e0f0", width=5];
+    m -> d [label=" base.apk"]; f -> d [label=" same session"]; x -> d; e -> d [label=" later, on demand", style=dashed];
+}

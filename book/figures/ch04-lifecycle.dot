@@ -1,0 +1,20 @@
+// ch04-lifecycle.dot - the states of an activity, and the death of its process
+digraph lifecycle {
+    rankdir=TB; nodesep=0.55; ranksep=0.42;
+    node [fontname="Helvetica", fontsize=11, shape=box, style="filled,rounded", color="#555555", fillcolor="#dbe9f6"];
+    edge [fontname="Helvetica", fontsize=10, color="#555555"];
+    none [label="No activity", fillcolor="#eeeeee"];
+    created [label="Created\nnot visible"];
+    started [label="Started\nvisible"];
+    resumed [label="Resumed\nin front, with the focus", fillcolor="#e2f0d9"];
+    dead [label="Process killed\nonly the saved state remains,\nin system_server", fillcolor="#f8d7da"];
+    none -> created [label="  onCreate(state)"];
+    created -> started [label="  onStart()"];
+    started -> resumed [label="  onResume()"];
+    resumed -> started [label="  onPause()"];
+    started -> created [label="  onStop(), then\n  onSaveInstanceState()"];
+    created -> none [label="  onDestroy()"];
+    created -> dead [label="  memory needed:\n  no callback", style=dashed];
+    dead -> none [label="  the user returns", style=dashed];
+    { rank=same; created; dead; }
+}

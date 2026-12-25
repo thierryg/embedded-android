@@ -1,0 +1,395 @@
+Build: aosp_cf_x86_64_only_phone-userdebug 17 CP4A.261205.010 17174557 test-keys
+Uptime: up 0 weeks, 0 days, 1 hour, 50 minutes,  load average: 2.50, 3.18, 4.68
+------ SYSTEM LOG (logcat -v threadtime -v printable -v uid -d *:v) ------
+--------- beginning of kernel
+12-24 17:58:37.872  logd   438   438 I logd    : logdr: UID=0 GID=0 PID=23560 b tail=1 logMask=bf pi
+--------- beginning of system
+12-24 18:04:20.645  1000   885   909 V WindowManager: Sent Transition (#645) createdAt=12-24 18:04:2
+--------- beginning of main
+12-24 18:06:23.069  1041   650   756 D AHAL_Module: resetAudioPatch: default: erased patch 34
+--------- beginning of crash
+12-24 18:06:26.000 shell  8856  8856 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fa
+12-24 18:06:26.023 shell  8859  8859 F DEBUG   : Cmdline: ./crash null
+12-24 18:06:26.023 shell  8859  8859 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000018 (read)
+12-24 18:06:26.023 shell  8859  8859 F DEBUG   : Cause: null pointer dereference
+12-24 18:06:26.047 shell  8870  8870 F DEBUG   : Cmdline: ./crash abort
+12-24 18:06:26.047 shell  8870  8870 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 18:06:26.047 shell  8870  8870 F DEBUG   : Abort message: 'level out of range'
+12-24 18:06:26.083 shell  8880  8880 F DEBUG   : Cmdline: ./crash fdsan
+12-24 18:06:26.083 shell  8880  8880 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 18:06:26.083 shell  8880  8880 F DEBUG   : Abort message: 'fdsan: attempted to close file descriptor 3, expected to be unowned, actually owned by native object of unknown type 0x4c4544'
+12-24 18:06:26.116 shell  8888  8888 F DEBUG   : Cmdline: ./crash stack
+12-24 18:06:26.116 shell  8888  8888 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x00007fff67085f74 (write)
+12-24 18:06:26.141 shell  8897  8897 F DEBUG   : Cmdline: ./crash overflow
+12-24 18:06:26.141 shell  8897  8897 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007b3205a64000 (write)
+12-24 18:06:26.141 shell  8897  8897 F DEBUG   : Cause: [GWP-ASan]: Buffer Overflow, 0 bytes right of a 64-byte allocation at 0x7b3205a63fc0
+12-24 18:06:26.154 shell  8906  8906 F DEBUG   : Cmdline: ./crash overflow
+12-24 18:06:26.154 shell  8906  8906 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007b3205a66000 (write)
+12-24 18:06:26.154 shell  8906  8906 F DEBUG   : Cause: [GWP-ASan]: Buffer Overflow, 0 bytes right of a 64-byte allocation at 0x7b3205a65fc0
+12-24 18:06:26.171 shell  8913  8913 F DEBUG   : Cmdline: ./crash overflow
+12-24 18:06:26.171 shell  8913  8913 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007b3205a74000 (write)
+12-24 18:06:26.171 shell  8913  8913 F DEBUG   : Cause: [GWP-ASan]: Buffer Overflow, 0 bytes right of a 64-byte allocation at 0x7b3205a73fc0
+12-24 18:06:26.187 shell  8920  8920 F DEBUG   : Cmdline: ./crash overflow
+12-24 18:06:26.187 shell  8920  8920 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007b3205a7a000 (write)
+12-24 18:06:26.187 shell  8920  8920 F DEBUG   : Cause: [GWP-ASan]: Buffer Overflow, 0 bytes right of a 64-byte allocation at 0x7b3205a79fc0
+12-24 18:06:26.209 shell  8927  8927 F DEBUG   : Cmdline: ./crash overflow
+12-24 18:06:26.209 shell  8927  8927 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007b3205a82000 (write)
+12-24 18:06:26.209 shell  8927  8927 F DEBUG   : Cause: [GWP-ASan]: Buffer Overflow, 0 bytes right of a 64-byte allocation at 0x7b3205a81fc0
+12-24 18:06:26.227 shell  8934  8934 F DEBUG   : Cmdline: ./crash overflow
+12-24 18:06:26.227 shell  8934  8934 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007b3205a84000 (write)
+12-24 18:06:26.227 shell  8934  8934 F DEBUG   : Cause: [GWP-ASan]: Buffer Overflow, 0 bytes right of a 64-byte allocation at 0x7b3205a83fc0
+12-24 18:06:26.245 shell  8941  8941 F DEBUG   : Cmdline: ./crash overflow
+12-24 18:06:26.245 shell  8941  8941 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007b3205a86000 (write)
+12-24 18:06:26.245 shell  8941  8941 F DEBUG   : Cause: [GWP-ASan]: Buffer Overflow, 0 bytes right of a 64-byte allocation at 0x7b3205a85fc0
+12-24 18:06:26.259 shell  8950  8950 F DEBUG   : Cmdline: ./crash overflow
+12-24 18:06:26.259 shell  8950  8950 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007b3205a94000 (write)
+12-24 18:06:26.259 shell  8950  8950 F DEBUG   : Cause: [GWP-ASan]: Buffer Overflow, 0 bytes right of a 64-byte allocation at 0x7b3205a93fc0
+12-24 18:06:26.277 shell  8957  8957 F DEBUG   : Cmdline: ./crash overflow
+12-24 18:06:26.277 shell  8957  8957 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007b3205a96000 (write)
+12-24 18:06:26.277 shell  8957  8957 F DEBUG   : Cause: [GWP-ASan]: Buffer Overflow, 0 bytes right of a 64-byte allocation at 0x7b3205a95fc0
+12-24 18:06:26.291 shell  8964  8964 F DEBUG   : Cmdline: ./crash overflow
+12-24 18:06:26.291 shell  8964  8964 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007b3205a98000 (write)
+12-24 18:06:26.291 shell  8964  8964 F DEBUG   : Cause: [GWP-ASan]: Buffer Overflow, 0 bytes right of a 64-byte allocation at 0x7b3205a97fc0
+12-24 18:06:26.307 shell  8971  8971 F DEBUG   : Cmdline: ./crash overflow
+12-24 18:06:26.307 shell  8971  8971 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007b3205a9a000 (write)
+12-24 18:06:26.307 shell  8971  8971 F DEBUG   : Cause: [GWP-ASan]: Buffer Overflow, 0 bytes right of a 64-byte allocation at 0x7b3205a99fc0
+12-24 18:06:26.327 shell  8978  8978 F DEBUG   : Cmdline: ./crash overflow
+12-24 18:06:26.327 shell  8978  8978 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007b3205a9e000 (write)
+12-24 18:06:26.327 shell  8978  8978 F DEBUG   : Cause: [GWP-ASan]: Buffer Overflow, 0 bytes right of a 64-byte allocation at 0x7b3205a9dfc0
+12-24 18:06:26.342 shell  8985  8985 F DEBUG   : Cmdline: ./crash overflow
+12-24 18:06:26.342 shell  8985  8985 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007b3205aa0000 (write)
+12-24 18:06:26.342 shell  8985  8985 F DEBUG   : Cause: [GWP-ASan]: Buffer Overflow, 0 bytes right of a 64-byte allocation at 0x7b3205a9ffc0
+12-24 18:06:26.356 shell  8992  8992 F DEBUG   : Cmdline: ./crash overflow
+12-24 18:06:26.356 shell  8992  8992 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007b3205aa2000 (write)
+12-24 18:06:26.356 shell  8992  8992 F DEBUG   : Cause: [GWP-ASan]: Buffer Overflow, 0 bytes right of a 64-byte allocation at 0x7b3205aa1fc0
+12-24 18:06:26.368 shell  9001  9001 F DEBUG   : Cmdline: ./crash overflow
+12-24 18:06:26.368 shell  9001  9001 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007b3205aa4000 (write)
+12-24 18:06:26.368 shell  9001  9001 F DEBUG   : Cause: [GWP-ASan]: Buffer Overflow, 0 bytes right of a 64-byte allocation at 0x7b3205aa3fc0
+12-24 18:06:26.382 shell  9008  9008 F DEBUG   : Cmdline: ./crash overflow
+12-24 18:06:26.382 shell  9008  9008 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007b3205aa6000 (write)
+12-24 18:06:26.382 shell  9008  9008 F DEBUG   : Cause: [GWP-ASan]: Buffer Overflow, 0 bytes right of a 64-byte allocation at 0x7b3205aa5fc0
+12-24 18:06:26.397 shell  9015  9015 F DEBUG   : Cmdline: ./crash overflow
+12-24 18:06:26.397 shell  9015  9015 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007b3205ab0000 (write)
+12-24 18:06:26.397 shell  9015  9015 F DEBUG   : Cause: [GWP-ASan]: Buffer Overflow, 0 bytes right of a 64-byte allocation at 0x7b3205aaffc0
+12-24 18:06:26.413 shell  9022  9022 F DEBUG   : Cmdline: ./crash overflow
+12-24 18:06:26.413 shell  9022  9022 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007b3205ab2000 (write)
+12-24 18:06:26.413 shell  9022  9022 F DEBUG   : Cause: [GWP-ASan]: Buffer Overflow, 0 bytes right of a 64-byte allocation at 0x7b3205ab1fc0
+12-24 18:06:26.427 shell  9029  9029 F DEBUG   : Cmdline: ./crash overflow
+12-24 18:06:26.427 shell  9029  9029 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007b3205ab8000 (write)
+12-24 18:06:26.427 shell  9029  9029 F DEBUG   : Cause: [GWP-ASan]: Buffer Overflow, 0 bytes right of a 64-byte allocation at 0x7b3205ab7fc0
+12-24 18:06:26.450 shell  9037  9037 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.450 shell  9037  9037 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee44205fff8 (read)
+12-24 18:06:26.450 shell  9037  9037 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee44205ffe0
+12-24 18:06:26.472 shell  9045  9045 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.472 shell  9045  9045 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee442061018 (read)
+12-24 18:06:26.472 shell  9045  9045 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee442061000
+12-24 18:06:26.487 shell  9054  9054 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.487 shell  9054  9054 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee442063018 (read)
+12-24 18:06:26.487 shell  9054  9054 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee442063000
+12-24 18:06:26.503 shell  9061  9061 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.503 shell  9061  9061 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee442065018 (read)
+12-24 18:06:26.503 shell  9061  9061 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee442065000
+12-24 18:06:26.521 shell  9068  9068 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.521 shell  9068  9068 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee442067018 (read)
+12-24 18:06:26.521 shell  9068  9068 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee442067000
+12-24 18:06:26.537 shell  9075  9075 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.537 shell  9075  9075 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee442069ff8 (read)
+12-24 18:06:26.537 shell  9075  9075 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee442069fe0
+12-24 18:06:26.558 shell  9082  9082 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.558 shell  9082  9082 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee44206bff8 (read)
+12-24 18:06:26.558 shell  9082  9082 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee44206bfe0
+12-24 18:06:26.575 shell  9089  9089 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.575 shell  9089  9089 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee44206dff8 (read)
+12-24 18:06:26.575 shell  9089  9089 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee44206dfe0
+12-24 18:06:26.592 shell  9097  9097 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.592 shell  9097  9097 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee44206f018 (read)
+12-24 18:06:26.592 shell  9097  9097 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee44206f000
+12-24 18:06:26.606 shell  9105  9105 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.606 shell  9105  9105 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee442071018 (read)
+12-24 18:06:26.606 shell  9105  9105 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee442071000
+12-24 18:06:26.622 shell  9112  9112 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.622 shell  9112  9112 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee442073ff8 (read)
+12-24 18:06:26.622 shell  9112  9112 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee442073fe0
+12-24 18:06:26.652 shell  9119  9119 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.652 shell  9119  9119 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee442075ff8 (read)
+12-24 18:06:26.652 shell  9119  9119 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee442075fe0
+12-24 18:06:26.676 shell  9126  9126 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.676 shell  9126  9126 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee442077ff8 (read)
+12-24 18:06:26.676 shell  9126  9126 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee442077fe0
+12-24 18:06:26.697 shell  9134  9134 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.697 shell  9134  9134 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee442079ff8 (read)
+12-24 18:06:26.697 shell  9134  9134 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee442079fe0
+12-24 18:06:26.720 shell  9141  9141 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.720 shell  9141  9141 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee44207b018 (read)
+12-24 18:06:26.720 shell  9141  9141 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee44207b000
+12-24 18:06:26.743 shell  9148  9148 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.743 shell  9148  9148 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee44207d018 (read)
+12-24 18:06:26.743 shell  9148  9148 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee44207d000
+12-24 18:06:26.768 shell  9156  9156 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.768 shell  9156  9156 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee44207fff8 (read)
+12-24 18:06:26.768 shell  9156  9156 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee44207ffe0
+12-24 18:06:26.791 shell  9163  9163 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.791 shell  9163  9163 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee442081018 (read)
+12-24 18:06:26.791 shell  9163  9163 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee442081000
+12-24 18:06:26.815 shell  9170  9170 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.815 shell  9170  9170 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee442083ff8 (read)
+12-24 18:06:26.815 shell  9170  9170 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee442083fe0
+12-24 18:06:26.840 shell  9177  9177 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.840 shell  9177  9177 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee442085ff8 (read)
+12-24 18:06:26.840 shell  9177  9177 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee442085fe0
+12-24 18:06:26.862 shell  9184  9184 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.862 shell  9184  9184 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee442087ff8 (read)
+12-24 18:06:26.862 shell  9184  9184 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee442087fe0
+12-24 18:06:26.885 shell  9191  9191 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.885 shell  9191  9191 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee442089018 (read)
+12-24 18:06:26.885 shell  9191  9191 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee442089000
+12-24 18:06:26.904 shell  9198  9198 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.904 shell  9198  9198 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee44208bff8 (read)
+12-24 18:06:26.904 shell  9198  9198 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee44208bfe0
+12-24 18:06:26.920 shell  9205  9205 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.920 shell  9205  9205 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee44208dff8 (read)
+12-24 18:06:26.920 shell  9205  9205 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee44208dfe0
+12-24 18:06:26.937 shell  9219  9219 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.937 shell  9219  9219 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee44208f018 (read)
+12-24 18:06:26.937 shell  9219  9219 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee44208f000
+12-24 18:06:26.956 shell  9226  9226 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.956 shell  9226  9226 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee442091018 (read)
+12-24 18:06:26.956 shell  9226  9226 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee442091000
+12-24 18:06:26.973 shell  9234  9234 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.973 shell  9234  9234 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee442093ff8 (read)
+12-24 18:06:26.973 shell  9234  9234 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee442093fe0
+12-24 18:06:26.992 shell  9241  9241 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:26.992 shell  9241  9241 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee442095ff8 (read)
+12-24 18:06:26.992 shell  9241  9241 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee442095fe0
+12-24 18:06:27.011 shell  9248  9248 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:27.011 shell  9248  9248 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee442097ff8 (read)
+12-24 18:06:27.011 shell  9248  9248 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee442097fe0
+12-24 18:06:27.030 shell  9255  9255 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:27.030 shell  9255  9255 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee442099ff8 (read)
+12-24 18:06:27.030 shell  9255  9255 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee442099fe0
+12-24 18:06:27.050 shell  9262  9262 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:27.050 shell  9262  9262 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee44209bff8 (read)
+12-24 18:06:27.050 shell  9262  9262 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee44209bfe0
+12-24 18:06:27.071 shell  9269  9269 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:27.071 shell  9269  9269 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee44209d018 (read)
+12-24 18:06:27.071 shell  9269  9269 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee44209d000
+12-24 18:06:27.093 shell  9276  9276 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:27.093 shell  9276  9276 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee44209fff8 (read)
+12-24 18:06:27.093 shell  9276  9276 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee44209ffe0
+12-24 18:06:27.119 shell  9283  9283 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:27.119 shell  9283  9283 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee4420a1ff8 (read)
+12-24 18:06:27.119 shell  9283  9283 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee4420a1fe0
+12-24 18:06:27.144 shell  9290  9290 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:27.144 shell  9290  9290 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee4420a3018 (read)
+12-24 18:06:27.144 shell  9290  9290 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee4420a3000
+12-24 18:06:27.166 shell  9297  9297 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:27.166 shell  9297  9297 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee4420a5ff8 (read)
+12-24 18:06:27.166 shell  9297  9297 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee4420a5fe0
+12-24 18:06:27.182 shell  9304  9304 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:27.182 shell  9304  9304 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee4420a7018 (read)
+12-24 18:06:27.182 shell  9304  9304 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee4420a7000
+12-24 18:06:27.202 shell  9311  9311 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:27.202 shell  9311  9311 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee4420a9ff8 (read)
+12-24 18:06:27.202 shell  9311  9311 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee4420a9fe0
+12-24 18:06:27.220 shell  9318  9318 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:27.220 shell  9318  9318 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee4420ab018 (read)
+12-24 18:06:27.220 shell  9318  9318 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee4420ab000
+12-24 18:06:27.244 shell  9325  9325 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:27.244 shell  9325  9325 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee4420adff8 (read)
+12-24 18:06:27.244 shell  9325  9325 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee4420adfe0
+12-24 18:06:27.262 shell  9332  9332 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:27.262 shell  9332  9332 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee4420af018 (read)
+12-24 18:06:27.262 shell  9332  9332 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee4420af000
+12-24 18:06:27.281 shell  9339  9339 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:27.281 shell  9339  9339 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee4420b1ff8 (read)
+12-24 18:06:27.281 shell  9339  9339 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee4420b1fe0
+12-24 18:06:27.306 shell  9346  9346 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:27.306 shell  9346  9346 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee4420b3ff8 (read)
+12-24 18:06:27.306 shell  9346  9346 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee4420b3fe0
+12-24 18:06:27.330 shell  9353  9353 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:27.330 shell  9353  9353 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee4420b5ff8 (read)
+12-24 18:06:27.330 shell  9353  9353 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee4420b5fe0
+12-24 18:06:27.349 shell  9360  9360 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:27.349 shell  9360  9360 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee4420b7018 (read)
+12-24 18:06:27.349 shell  9360  9360 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee4420b7000
+12-24 18:06:27.368 shell  9367  9367 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:27.368 shell  9367  9367 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee4420b9018 (read)
+12-24 18:06:27.368 shell  9367  9367 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee4420b9000
+12-24 18:06:27.383 shell  9374  9374 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:27.383 shell  9374  9374 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee4420bbff8 (read)
+12-24 18:06:27.383 shell  9374  9374 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee4420bbfe0
+12-24 18:06:27.398 shell  9381  9381 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:27.398 shell  9381  9381 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee4420bdff8 (read)
+12-24 18:06:27.398 shell  9381  9381 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee4420bdfe0
+12-24 18:06:27.418 shell  9388  9388 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:27.418 shell  9388  9388 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee4420bf018 (read)
+12-24 18:06:27.418 shell  9388  9388 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee4420bf000
+12-24 18:06:27.432 shell  9395  9395 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:27.432 shell  9395  9395 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee4420c1ff8 (read)
+12-24 18:06:27.432 shell  9395  9395 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee4420c1fe0
+12-24 18:06:27.447 shell  9402  9402 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:27.447 shell  9402  9402 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee4420c3ff8 (read)
+12-24 18:06:27.447 shell  9402  9402 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee4420c3fe0
+12-24 18:06:27.460 shell  9409  9409 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:06:27.460 shell  9409  9409 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007ee4420c5ff8 (read)
+12-24 18:06:27.460 shell  9409  9409 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7ee4420c5fe0
+12-24 18:06:52.969 shell 10138 10138 F DEBUG   : Cmdline: ./crash null
+12-24 18:06:52.969 shell 10138 10138 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000018 (read)
+12-24 18:06:52.969 shell 10138 10138 F DEBUG   : Cause: null pointer dereference
+12-24 18:07:30.689 shell 10587 10587 F DEBUG   : Cmdline: ./crash null
+12-24 18:07:30.689 shell 10587 10587 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000018 (read)
+12-24 18:07:30.689 shell 10587 10587 F DEBUG   : Cause: null pointer dereference
+12-24 18:07:32.975 shell 10675 10675 F DEBUG   : Cmdline: ./crash abort
+12-24 18:07:32.975 shell 10675 10675 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 18:07:32.975 shell 10675 10675 F DEBUG   : Abort message: 'level out of range'
+12-24 18:07:35.249 shell 10751 10751 F DEBUG   : Cmdline: ./crash overflow
+12-24 18:07:35.249 shell 10751 10751 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007623ea382000 (write)
+12-24 18:07:35.249 shell 10751 10751 F DEBUG   : Cause: [GWP-ASan]: Buffer Overflow, 0 bytes right of a 64-byte allocation at 0x7623ea381fc0
+12-24 18:07:37.273 shell 10792 10792 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:07:37.273 shell 10792 10792 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007881eeb81ff8 (read)
+12-24 18:07:37.273 shell 10792 10792 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x7881eeb81fe0
+12-24 18:07:39.207 shell 10837 10837 F DEBUG   : Cmdline: ./crash fdsan
+12-24 18:07:39.207 shell 10837 10837 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 18:07:39.207 shell 10837 10837 F DEBUG   : Abort message: 'fdsan: attempted to close file descriptor 3, expected to be unowned, actually owned by native object of unknown type 0x4c4544'
+12-24 18:07:41.129 shell 10865 10865 F DEBUG   : Cmdline: ./crash stack
+12-24 18:07:41.129 shell 10865 10865 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x00007ffec19b3ae5 (write)
+12-24 18:08:01.501 shell 11153 11153 F DEBUG   : Cmdline: ./crash null
+12-24 18:08:01.501 shell 11153 11153 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000018 (read)
+12-24 18:08:01.501 shell 11153 11153 F DEBUG   : Cause: null pointer dereference
+12-24 18:08:03.237 shell 11173 11173 F DEBUG   : Cmdline: ./crash abort
+12-24 18:08:03.237 shell 11173 11173 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 18:08:03.237 shell 11173 11173 F DEBUG   : Abort message: 'level out of range'
+12-24 18:08:04.956 shell 11193 11193 F DEBUG   : Cmdline: ./crash overflow
+12-24 18:08:04.956 shell 11193 11193 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007eac45982000 (write)
+12-24 18:08:04.956 shell 11193 11193 F DEBUG   : Cause: [GWP-ASan]: Buffer Overflow, 0 bytes right of a 64-byte allocation at 0x7eac45981fc0
+12-24 18:08:06.757 shell 11224 11224 F DEBUG   : Cmdline: ./crash uaf
+12-24 18:08:06.757 shell 11224 11224 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x000074a50e385018 (read)
+12-24 18:08:06.757 shell 11224 11224 F DEBUG   : Cause: [GWP-ASan]: Use After Free, 24 bytes into a 28-byte allocation at 0x74a50e385000
+12-24 18:08:08.434 shell 11294 11294 F DEBUG   : Cmdline: ./crash fdsan
+12-24 18:08:08.434 shell 11294 11294 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 18:08:08.434 shell 11294 11294 F DEBUG   : Abort message: 'fdsan: attempted to close file descriptor 3, expected to be unowned, actually owned by native object of unknown type 0x4c4544'
+12-24 18:08:10.255 shell 11330 11330 F DEBUG   : Cmdline: ./crash stack
+12-24 18:08:10.255 shell 11330 11330 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x00007ffc44a15986 (write)
+------ EVENT LOG (logcat -b events -v threadtime -v printable -v uid -d *:v) ------
+--------- beginning of events
+12-24 18:01:25.285  1000   885   911 I commit_sys_config_file: [package-session,14]
+12-24 18:01:38.982  1000   885 27228 I am_kill : [0,30030,org.example.journal,700,kill background,182144]
+12-24 18:01:59.970  1000   885   912 I am_kill : [0,31726,org.example.journal,0,stop org.example.journal due to killDueToPackageUpdate,192876]
+12-24 18:01:59.974  1000   885   912 I am_kill : [0,31810,org.example.journal:worker,905,stop org.example.journal due to killDueToPackageUpdate,98872]
+12-24 18:02:04.922  1000   885 26862 I am_kill : [0,32057,org.example.opal.kiosk,0,stop org.example.opal.kiosk due to from pid 32118,175380]
+12-24 18:02:11.921  1000   885  3592 I am_kill : [0,31966,org.example.journal,700,kill background,181948]
+12-24 18:02:25.347  1000   885 27228 I am_kill : [0,32605,org.example.journal,0,stop org.example.journal due to from pid 1179,193700]
+12-24 18:02:25.356  1000   885 27228 I am_kill : [0,524,org.example.journal:worker,905,stop org.example.journal due to from pid 1179,101172]
+12-24 18:02:31.217  1000   885   918 I am_kill : [0,1288,org.example.journal,915,stop org.example.journal due to deletePackageX,106024]
+12-24 18:02:35.508  1000   885 26862 I am_kill : [0,1405,org.example.baseline,0,stop org.example.baseline due to from pid 1773,188128]
+12-24 18:02:42.281  1000   885  3496 I am_kill : [0,1862,org.example.baseline,900,stop org.example.baseline due to from pid 2043,253400]
+12-24 18:02:42.285  1000   885  3496 I am_kill : [0,1914,org.example.baseline:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed,188112]
+12-24 18:02:50.469  1000   885  8895 I am_kill : [0,2074,org.example.cross,200,stop org.example.cross due to from pid 2180,233724]
+12-24 18:02:50.689  1000   885 26862 I am_kill : [0,1755,org.example.journal,700,kill background,182748]
+12-24 18:02:58.580  1000   885  2886 I am_kill : [0,2218,org.example.baseline,0,stop org.example.baseline due to from pid 2344,188292]
+12-24 18:03:05.419  1000   885  4428 I am_kill : [0,2475,org.example.baseline,900,stop org.example.baseline due to from pid 2631,236092]
+12-24 18:03:05.422  1000   885  4428 I am_kill : [0,2534,org.example.baseline:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed,188712]
+12-24 18:03:07.527  1000   885  8786 I am_kill : [0,2199,org.example.journal,900,stop org.example.journal due to from pid 2858,175836]
+12-24 18:03:07.532  1000   885  8786 I am_kill : [0,2306,org.example.journal:worker,905,stop org.example.journal due to from pid 2858,98888]
+12-24 18:03:11.365  1000   885   918 I am_kill : [0,3140,org.example.journal,905,stop org.example.journal due to deletePackageX,106052]
+12-24 18:03:12.193  1000   885  3496 I am_kill : [0,2730,org.example.cross,0,stop org.example.cross due to from pid 4036,281932]
+12-24 18:03:18.306  1000   885  2968 I am_kill : [0,4132,org.example.baseline,700,stop org.example.baseline due to from pid 4432,175732]
+12-24 18:03:25.675  1000   885  2968 I am_kill : [0,4476,org.example.baseline,0,stop org.example.baseline due to from pid 4657,270488]
+12-24 18:03:25.679  1000   885  2968 I am_kill : [0,4509,org.example.baseline:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed,192916]
+12-24 18:03:27.279  1000   885  3496 I am_kill : [0,4189,org.example.journal,700,kill background,182528]
+12-24 18:03:32.383  1000   885  3496 I am_kill : [0,4684,org.example.cross,700,stop org.example.cross due to from pid 4854,229336]
+12-24 18:03:38.667  1000   885  2428 I am_kill : [0,4889,org.example.baseline,0,stop org.example.baseline due to from pid 5013,187096]
+12-24 18:03:40.161  1000   885  4143 I am_kill : [0,4752,org.example.journal,0,stop org.example.journal due to from pid 5114,194340]
+12-24 18:03:40.164  1000   885  4143 I am_kill : [0,4830,org.example.journal:worker,905,stop org.example.journal due to from pid 5114,101188]
+12-24 18:03:43.675  1000   885   918 I am_kill : [0,5188,org.example.journal,905,stop org.example.journal due to deletePackageX,106084]
+12-24 18:03:44.555  1000   885  4428 I am_kill : [0,5061,org.example.baseline,0,stop org.example.baseline due to from pid 5263,270664]
+12-24 18:03:44.559  1000   885  4428 I am_kill : [0,5090,org.example.baseline:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed,192668]
+12-24 18:03:51.025  1000   885   936 I am_kill : [0,5355,org.example.cross,700,stop org.example.cross due to from pid 5506,229164]
+12-24 18:03:56.851  1000   885  2428 I am_kill : [0,5528,org.example.baseline,0,stop org.example.baseline due to from pid 5598,187220]
+12-24 18:03:58.542  1000   885 27761 I am_kill : [0,5339,org.example.journal,700,kill background,183168]
+12-24 18:04:02.754  1000   885  2428 I am_kill : [0,5623,org.example.baseline,700,stop org.example.baseline due to from pid 5780,259208]
+12-24 18:04:02.760  1000   885  2428 I am_kill : [0,5651,org.example.baseline:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed,193056]
+12-24 18:04:08.926  1000   885  3387 I am_kill : [0,5793,org.example.cross,0,stop org.example.cross due to from pid 5882,276420]
+12-24 18:04:14.541  1000   885  2428 I am_kill : [0,5897,org.example.baseline,0,stop org.example.baseline due to from pid 5978,187224]
+12-24 18:04:15.957  1000   885   912 I am_kill : [0,5720,org.example.journal,0,stop org.example.journal due to killDueToPackageUpdate,193740]
+12-24 18:04:16.580  1000   885  2750 I am_kill : [0,2399,org.example.states,0,stop org.example.states due to from pid 6137,177240]
+12-24 18:04:20.442  1000   885  3751 I am_kill : [0,6184,org.example.journal,905,stop org.example.journal due to from pid 6262,106152]
+12-24 18:04:21.405  1000   885  2886 I am_kill : [0,6145,org.example.states,700,stop org.example.states due to from pid 6332,172744]
+12-24 18:04:21.489  1000   885  2886 I am_kill : [0,6021,org.example.baseline,900,stop org.example.baseline due to from pid 6342,259204]
+12-24 18:04:21.499  1000   885  2886 I am_kill : [0,6056,org.example.baseline:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed,195240]
+12-24 18:04:27.238  1000   885  2968 I am_kill : [0,6393,org.example.cross,0,stop org.example.cross due to from pid 6543,282932]
+12-24 18:04:30.328  1000   885  8895 I am_kill : [0,6273,org.example.journal,900,kill background,176812]
+12-24 18:04:32.974  1000   885  8895 I am_kill : [0,6567,org.example.baseline,700,stop org.example.baseline due to from pid 6679,175464]
+12-24 18:04:36.629  1000   885  2750 I am_kill : [0,6825,org.example.states,500,stop org.example.states due to from pid 6843,100156]
+12-24 18:04:37.707  1000   885  8786 I am_kill : [0,6855,org.example.states,905,stop org.example.states due to from pid 6867,100028]
+12-24 18:04:37.960  1000   885  2750 I am_kill : [0,6619,org.example.journal,700,stop org.example.journal due to from pid 6895,181624]
+12-24 18:04:38.833  1000   885  3387 I am_kill : [0,6702,org.example.baseline,700,stop org.example.baseline due to from pid 6951,259088]
+12-24 18:04:38.834  1000   885  3387 I am_kill : [0,6733,org.example.baseline:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed,192908]
+12-24 18:04:44.958  1000   885  3387 I am_kill : [0,6975,org.example.cross,0,stop org.example.cross due to from pid 7057,276776]
+12-24 18:04:47.707  1000   885 26862 I am_kill : [0,6906,org.example.journal,700,kill background,181204]
+12-24 18:04:50.195  1000   885  3592 I am_kill : [0,7082,org.example.baseline,900,stop org.example.baseline due to from pid 7180,170140]
+12-24 18:04:55.671  1000   885  6448 I am_kill : [0,7132,org.example.journal,700,stop org.example.journal due to from pid 7333,181668]
+12-24 18:04:56.658  1000   885  2968 I am_kill : [0,7202,org.example.baseline,700,stop org.example.baseline due to from pid 7387,259204]
+12-24 18:04:56.662  1000   885  2968 I am_kill : [0,7244,org.example.baseline:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed,192980]
+12-24 18:05:02.314  1000   885  2820 I am_kill : [0,7411,org.example.cross,0,stop org.example.cross due to from pid 7492,283136]
+12-24 18:05:05.462  1000   885   936 I am_kill : [0,7342,org.example.journal,900,kill background,176556]
+12-24 18:05:07.824  1000   885  7620 I am_anr  : [0,6878,org.example.states,816430660,Broadcast of Intent { flg=0x10400010 cmp=org.example.states/.Life$Beacon (has extras) }]
+12-24 18:05:07.870  1000   885  8786 I am_kill : [0,7516,org.example.baseline,700,stop org.example.baseline due to from pid 7625,175280]
+12-24 18:05:07.906  1000   885  7620 I am_kill : [0,6878,org.example.states,905,bg anr,106300]
+12-24 18:05:12.788  1000   885  3751 I am_kill : [0,7566,org.example.journal,700,stop org.example.journal due to from pid 7753,181496]
+12-24 18:05:13.526  1000   885  8786 I am_kill : [0,7648,org.example.baseline,700,stop org.example.baseline due to from pid 7812,259388]
+12-24 18:05:13.528  1000   885  8786 I am_kill : [0,7679,org.example.baseline:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed,192984]
+12-24 18:05:19.052  1000   885  8895 I am_kill : [0,7840,org.example.cross,0,stop org.example.cross due to from pid 7921,276908]
+12-24 18:05:22.066  1000   885   936 I am_kill : [0,7762,org.example.journal,700,kill background,180916]
+12-24 18:05:29.188  1000   885 26862 I am_kill : [0,8006,org.example.journal,0,stop org.example.journal due to from pid 8080,193988]
+12-24 18:05:38.741  1000   885  2750 I am_kill : [0,8091,org.example.journal,900,kill background,174476]
+12-24 18:05:39.266  1000   885  2886 I am_kill : [0,8146,org.example.cross,700,stop org.example.cross due to from pid 8299,233752]
+12-24 18:05:53.451  1000   885  3496 I am_kill : [0,8326,org.example.journal,0,stop org.example.journal due to from pid 8485,194248]
+12-24 18:05:53.462  1000   885  3496 I am_kill : [0,8391,org.example.journal:worker,905,stop org.example.journal due to from pid 8485,101164]
+12-24 18:06:06.962  1000   885  6448 I am_kill : [0,8549,org.example.journal,905,stop org.example.journal due to from pid 8575,106068]
+12-24 18:06:16.157  1000   885  8895 I am_kill : [0,8584,org.example.journal,700,kill background,181172]
+12-24 18:06:27.988  1000   885   936 I am_kill : [0,8683,org.example.journal,0,stop org.example.journal due to from pid 9423,193588]
+12-24 18:06:28.002  1000   885   936 I am_kill : [0,8752,org.example.journal:worker,905,stop org.example.journal due to from pid 9423,101164]
+12-24 18:06:31.479  1000   885   918 I am_kill : [0,9444,org.example.journal,905,stop org.example.journal due to deletePackageX,106004]
+------ RADIO LOG (logcat -b radio -v threadtime -v printable -v uid -d *:v) ------
+--------- beginning of radio
+12-24 16:17:53.580 radio  2934  3591 D RilRequest: [0161]< SET_SATELLITE_ENABLED_FOR_CARRIER error: 
+MemTotal:        3962168 kB
+MemAvailable:    1749992 kB
+------ KERNEL LOG (logcat -b kernel -v threadtime -v printable -v uid -d *:v) ------
+--------- beginning of kernel
+12-24 18:08:33.872  1000   427   427 I servicemanager: Caller(pid=12351,uid=10314,sid=u:r:untrusted_
+[ro.boot.bootreason]: [reboot,factory_reset]
+--------- beginning of kernel
+12-24 17:01:03.214   427   427 I servicemanager: Notifying android.system.virtualizationmaintenance 
+--------- beginning of main
+12-24 17:01:56.495 28622 28622 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread coun
+--------- beginning of system
+12-24 17:01:57.912   885  2820 I BluetoothPowerStatsCollector: BluetoothActivityEnergyInfo not suppo
+--------- beginning of kernel
+12-24 17:15:11.091 17988 17988 I apexd   : Skipping APEX at path /vendor/apex/com.android.hardware.k
+--------- beginning of system
+12-24 17:15:14.170   885  2825 W UsbDeviceManager: Ignore missing legacy kernel path in bugreport du
+--------- beginning of main
+12-24 17:15:14.183 15808 15808 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread coun
+--------- beginning of kernel
+12-24 17:15:11.117 17988 17988 I apexd   : Found "/apex/com.android.i18n@1" backed by file /system/a
+--------- beginning of system
+12-24 17:15:20.040   459 16547 I keystore2: system/security/keystore2/watchdog/src/lib.rs:371 - Watc
+--------- beginning of main
+12-24 17:15:20.131   731   731 I adbd    : adbd service requested 'shell,v2,raw:getevent -lp | head 
+--------- beginning of kernel
+12-24 18:08:56.047 13326 13326 I apexd   : Found pre-installed APEX /system/apex/com.android.uprobes
+--------- beginning of main
+12-24 18:08:58.968   885  8786 W UsbDescriptorParser: Unrecognized Audio Interface len: 5 type:0x24
+--------- beginning of system
+12-24 18:08:58.968   885  8786 I UsbPortManager: USB HAL AIDL version: USB_HAL_V2_0
+------ SYSTEM LOG (logcat -v threadtime -v printable -v uid -d *:v -T 2026-12-24 18:08:23.000) ------
+--------- beginning of main
+12-24 18:08:50.383 shell 11660 11660 W libbinder.BackendUnifiedServiceManager: Thread Pool max threa
+--------- beginning of system
+12-24 18:08:50.562  1000   885  8786 I BluetoothPowerStatsCollector: BluetoothActivityEnergyInfo not
+--------- beginning of kernel
+12-24 18:08:51.010  1000   427   427 I servicemanager: Caller(pid=13019,uid=10315,sid=u:r:untrusted_
+--------- beginning of crash
+12-24 18:08:54.271 shell 13280 13280 F linker  : CANNOT LINK EXECUTABLE "./cl36": cannot locate symb

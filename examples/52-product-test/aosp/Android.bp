@@ -1,0 +1,9 @@
+// Android.bp - the module in the source tree. Soong generates AndroidTest.xml if there is none.
+cc_test {
+    name: "OpalProductTest",
+    srcs: ["OpalProductTest.cpp"],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    stl: "libc++_static",
+    // the suite "device-tests" is for the tests that need one particular device
+    test_suites: ["device-tests"],
+}

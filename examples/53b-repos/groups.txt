@@ -1,0 +1,43 @@
+# groups.txt - one sentence for each group of the appendix: KIND|GROUP|SENTENCE, in the order of the book
+tree|.|The runtime (`art`, `libcore`, `libnativehelper`; `dalvik` holds what remains of the first virtual machine), the C library (`bionic`), the compatibility tests (`cts`), and the SDK and platform development files.
+tree|bootable|Recovery, the generic bootloader library, and the prebuilt ramdisk parts.
+tree|build|The build system: Soong, Blueprint, the product configuration (`make`), and the release flags (`release`).
+tree|developers|The samples shipped with the SDK and the scripts that build them.
+tree|device|Board configurations: Cuttlefish and the emulator, generic targets, reference boards, and Android TV devices.
+tree|external|Projects that exist outside Android, with an `Android.bp` file and local patches. This is half of the manifest.
+tree|frameworks|The Java framework and its native services (`base`, `native`, `av`), the HAL interfaces of the framework, and the support libraries.
+tree|hardware|HAL interfaces (`interfaces`) and the HAL implementations that Google or the vendors publish.
+tree|kernel|Kernel configurations, kernel tests, and prebuilt GKI kernels. The kernel source is not in this manifest.
+tree|packages|Applications, Mainline modules, content providers, and system services written in Java or Kotlin.
+tree|prebuilts|Compilers, SDK versions, module binaries, and tools that are used without being rebuilt.
+tree|system|The native base of the system: init, adb, vold, SELinux policy, OTA, Keystore interfaces, and logging.
+tree|test|Compatibility test suites and test harnesses.
+tree|toolchain|Profiles for profile-guided optimization. The compiler sources are not in this manifest.
+tree|tools|Tools for the development computer: tests, API signatures, repository hooks, simulated radios.
+tree|trusty|The Trusty TEE: the kernel, its libraries, and its applications.
+server|kernel/common|The Android Common Kernel, with one branch per KMI.
+server|kernel/common-modules|Modules that are built outside the common kernel tree.
+server|kernel/devices|Kernel configurations and device trees of the Pixel phones and watches.
+server|kernel/google-modules|Drivers of the Tensor SoCs used in Pixel phones.
+server|kernel/msm-modules|Drivers for Qualcomm SoCs: Wi-Fi, touch screen, modem, graphics.
+server|kernel/msm-extra|Audio, camera, display, and video drivers for Qualcomm SoCs, with their device trees.
+server|kernel/prebuilts|Prebuilt kernels and tools of older versions.
+server|kernel|Manifests, build tools, tests, and the kernels of devices that are no longer maintained (for example `msm`, `tegra`, `omap`).
+server|device/google|Board files of the Nexus and Pixel devices, up to the Pixel 9 generation, and of reference devices.
+server|device|Board files of other manufacturers and of older generic targets.
+server|trusty|Trusty sources outside the platform manifest.
+server|toolchain|Sources of the compilers: LLVM, Rust, Go, JDK, and the old GCC and binutils.
+server|tools|Tools with their own release cycle, first of all `repo`.
+server|platform/frameworks|AndroidX (`support`) and libraries that left the platform.
+server|platform/hardware/bsp|Board support packages of Brillo and Android Things, two discontinued systems for connected devices.
+server|platform/hardware|HAL implementations for older SoCs and for the Pixel phones.
+server|platform/packages|Applications and modules that were removed, renamed, or merged into another repository.
+server|platform/system|Native components that were removed or moved to a module.
+server|platform/tools|Android Studio, the Gradle plugin, the emulator, and other tools for developers.
+server|platform/test|Test projects outside the platform manifest.
+server|platform/build|Experiments and tools of the build system, such as Bazel and Kati.
+server|platform/external/rust/crates|One repository per Rust crate. Nearly all of them were replaced by the single repository `platform/external/rust/android-crates-io`.
+server|platform/external|External projects used by other manifests, or no longer used.
+server|platform/prebuilts|Older or separate prebuilt files: SDKs, compilers, Gradle and AndroidX dependencies.
+server|platform|Manifests, documentation, and other repositories of the first level.
+server|other|Permission groups of the Gerrit server, and small projects outside the main hierarchy.

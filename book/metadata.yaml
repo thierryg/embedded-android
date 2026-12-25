@@ -1,0 +1,23 @@
+---
+title: "Embedded Android"
+subtitle: "AOSP and Its Middleware: Boot, Binder, HALs, Framework, Security, and Porting"
+author:
+  - "Based on a 2014 course by Thierry Gayet,\\\n  itself derived from the *Embedded Android* courseware of Karim Yaghmour (Opersys)"
+date: "December 2026"
+lang: en-US
+documentclass: book
+classoption: [oneside]
+papersize: a4
+fontsize: 10pt
+geometry: "margin=2.4cm"
+toc-depth: 2
+numbersections: true
+secnumdepth: 2
+colorlinks: true
+linkcolor: "blue!50!black"
+urlcolor: "blue!50!black"
+citecolor: "blue!50!black"
+biblio-style: plainnat
+natbiboptions: numbers
+link-citations: true
+---

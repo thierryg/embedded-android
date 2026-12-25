@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml of the applications to compare with: the same screen made with the views
+     of Android, and made with HTML in a WebView. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.example.baseline" android:versionCode="1" android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="37" />
+    <application android:label="Baseline" android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+        <activity android:name=".ViewsActivity" android:exported="true" />
+        <activity android:name=".WebActivity" android:exported="true" />
+    </application>
+</manifest>

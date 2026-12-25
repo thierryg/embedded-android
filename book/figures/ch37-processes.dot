@@ -1,0 +1,25 @@
+// Processes and interfaces of telephony.
+digraph telephony {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, nodesep=0.25, ranksep=0.28];
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=13, fillcolor="#eeeeee", margin="0.06,0.06"];
+  edge [fontname="Helvetica", fontsize=10];
+  subgraph cluster_a { label="Applications"; style=dashed; color="#888888"; labeljust=l;
+    dial [label="Dialer,\nVoIP", fillcolor="#dbe9f6"];
+    app [label="Telephony-\nManager", fillcolor="#dbe9f6"]; }
+  subgraph cluster_s { label="system_server"; style=dashed; color="#888888"; labeljust=l;
+    tc [label="Telecom", fillcolor="#e2f0d9"];
+    tr [label="Telephony-\nRegistry", fillcolor="#e2f0d9"];
+    cs [label="Connectivity-\nService", fillcolor="#e2f0d9"]; }
+  subgraph cluster_p { label="com.android.phone"; style=dashed; color="#888888"; labeljust=l;
+    cn [label="Connection-\nService", fillcolor="#fff2cc"];
+    ph [label="Phone: SIM,\nmessages", fillcolor="#fff2cc"];
+    da [label="DataNetwork-\nController", fillcolor="#fff2cc"]; }
+  ril [label="RIL.java", fillcolor="#fff2cc"];
+  ims [label="ImsService", fillcolor="#e8e0f0"];
+  hal [label="radio HAL\n(vendor)", fillcolor="#f8d7da"];
+  modem [label="modem", fillcolor="#f8d7da"];
+  dial -> tc -> cn -> ril -> hal -> modem; hal -> modem [style=invis];
+  app -> tr -> ph [dir=back, xlabel=""]; ph -> ril;
+  cs -> da [dir=back, label="agent"]; da -> ril; cn -> ims; ims -> modem [style=dashed];
+  ril -> hal [style=invis, label="AIDL"];
+}

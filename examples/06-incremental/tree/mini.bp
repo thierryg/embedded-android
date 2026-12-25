@@ -1,0 +1,11 @@
+// mini.bp - two modules for minisoong.py and minisoong.sh. One property per line.
+cc_library_shared {
+    name: "libgreet",
+    srcs: ["lib/*.c"],
+}
+
+cc_binary {
+    name: "greet",
+    srcs: ["app/*.c"],
+    shared_libs: ["libgreet"],
+}

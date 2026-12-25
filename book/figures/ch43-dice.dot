@@ -1,0 +1,13 @@
+// ch43-dice.dot - chapter 43: DICE, the identity of a virtual machine
+digraph dice {
+    rankdir=LR; nodesep=0.2; ranksep=0.32;
+    node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=10, fillcolor="#dbe9f6", color="#555555", height=0.4];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    rom [label="ROM\nUDS: secret\nof the chip", fillcolor="#f8d7da"];
+    bl [label="bootloader,\nhypervisor", fillcolor="#eeeeee"]; fw [label="pvmfw", fillcolor="#fff2cc"];
+    os [label="Microdroid\n(kernel, vbmeta)", fillcolor="#fff2cc"]; pl [label="payload\n(APK, APEX)", fillcolor="#fff2cc"];
+    rom -> bl [label="CDI"]; bl -> fw [label="CDI"]; fw -> os [label="CDI"]; os -> pl [label="CDI"];
+    c [label="chain: one certificate per stage\n(hash of the code, signer, debug mode, version)", fillcolor="#e2f0d9"];
+    s [label="secret of the instance", fillcolor="#e8e0f0"];
+    pl -> s; pl -> c;
+}

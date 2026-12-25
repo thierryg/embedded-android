@@ -1,0 +1,385 @@
+12-24 17:52:35.005   405   405 I servicemanager: Caller(pid=629,uid=1013,sid=u:r:hal_drm_clearkey_aidl:s0) Could not find android.hardware.drm.IDecryptFactory/clearkey in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:36.042   597   597 I boot_progress_start: 7772
+12-24 17:52:36.445   405   405 I servicemanager: Caller(pid=748,uid=0,sid=u:r:usbd:s0) Could not find android.hardware.usb.gadget.IUsbGadget/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:37.189   597   597 I boot_progress_preload_start: 8920
+12-24 17:52:37.978   597   597 I boot_progress_preload_end: 9708
+12-24 17:52:38.227   860   860 I boot_progress_system_run: 9957
+12-24 17:52:38.723   405   405 I servicemanager: Caller(pid=860,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:39.101   405   405 I servicemanager: Caller(pid=860,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:39.304   860   860 I boot_progress_pms_start: 11035
+12-24 17:52:40.490   860   860 I boot_progress_pms_system_scan_start: 12221
+12-24 17:52:41.772   860   860 I boot_progress_pms_data_scan_start: 13502
+12-24 17:52:41.777   860   860 I boot_progress_pms_scan_end: 13507
+12-24 17:52:42.108   860   860 I boot_progress_pms_ready: 13839
+12-24 17:52:42.939   405   405 I servicemanager: Caller(pid=860,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:42.938   860   860 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:52:42.938   860   860 E AndroidRuntime: java.lang.RuntimeException: Failed to create service com.android.server.power.hint.HintManagerService: service constructor threw an exception
+12-24 17:52:42.938   860   860 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+12-24 17:52:42.938   860   860 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.hardware.power.SupportInfo$HeadroomSupportInfo android.hardware.power.SupportInfo.headroom' on a null object reference in method 'void com.android.server.power.hint.HintManagerService.<init>(android.con
+12-24 17:52:43.068     1     1 I init    : Service 'zygote' (pid 597) received SIGKILL
+12-24 17:52:43.359   970   970 I boot_progress_start: 15089
+12-24 17:52:43.604   970   970 I boot_progress_preload_start: 15334
+12-24 17:52:44.337   970   970 I boot_progress_preload_end: 16067
+12-24 17:52:44.547  1045  1045 I boot_progress_system_run: 16277
+12-24 17:52:44.719   405   405 I servicemanager: Caller(pid=1045,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:44.799   405   405 I servicemanager: Caller(pid=1045,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:44.827  1045  1045 I boot_progress_pms_start: 16557
+12-24 17:52:44.982  1045  1045 I boot_progress_pms_system_scan_start: 16712
+12-24 17:52:45.553  1045  1045 I boot_progress_pms_data_scan_start: 17284
+12-24 17:52:45.560  1045  1045 I boot_progress_pms_scan_end: 17291
+12-24 17:52:45.662  1045  1045 I boot_progress_pms_ready: 17392
+12-24 17:52:45.993  1045  1045 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:52:45.993  1045  1045 E AndroidRuntime: java.lang.RuntimeException: Failed to create service com.android.server.power.hint.HintManagerService: service constructor threw an exception
+12-24 17:52:45.993  1045  1045 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+12-24 17:52:45.993  1045  1045 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.hardware.power.SupportInfo$HeadroomSupportInfo android.hardware.power.SupportInfo.headroom' on a null object reference in method 'void com.android.server.power.hint.HintManagerService.<init>(android.con
+12-24 17:52:46.001   405   405 I servicemanager: Caller(pid=1045,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:46.127     1     1 I init    : Service 'zygote' (pid 970) received SIGKILL
+12-24 17:52:48.367  1142  1142 I boot_progress_start: 20097
+12-24 17:52:48.643  1142  1142 I boot_progress_preload_start: 20373
+12-24 17:52:49.566  1142  1142 I boot_progress_preload_end: 21297
+12-24 17:52:49.845  1218  1218 I boot_progress_system_run: 21575
+12-24 17:52:49.994   405   405 I servicemanager: Caller(pid=1218,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:50.124   405   405 I servicemanager: Caller(pid=1218,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:50.160  1218  1218 I boot_progress_pms_start: 21890
+12-24 17:52:50.311  1218  1218 I boot_progress_pms_system_scan_start: 22042
+12-24 17:52:51.187  1218  1218 I boot_progress_pms_data_scan_start: 22918
+12-24 17:52:51.193  1218  1218 I boot_progress_pms_scan_end: 22924
+12-24 17:52:51.333  1218  1218 I boot_progress_pms_ready: 23063
+12-24 17:52:51.644   405   405 I servicemanager: Caller(pid=1218,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:51.643  1218  1218 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:52:51.643  1218  1218 E AndroidRuntime: java.lang.RuntimeException: Failed to create service com.android.server.power.hint.HintManagerService: service constructor threw an exception
+12-24 17:52:51.643  1218  1218 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+12-24 17:52:51.643  1218  1218 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.hardware.power.SupportInfo$HeadroomSupportInfo android.hardware.power.SupportInfo.headroom' on a null object reference in method 'void com.android.server.power.hint.HintManagerService.<init>(android.con
+12-24 17:52:51.946     1     1 I init    : Service 'zygote' (pid 1142) received SIGKILL
+12-24 17:52:53.369  1321  1321 I boot_progress_start: 25099
+12-24 17:52:53.682  1321  1321 I boot_progress_preload_start: 25412
+12-24 17:52:54.594  1321  1321 I boot_progress_preload_end: 26325
+12-24 17:52:54.887  1397  1397 I boot_progress_system_run: 26618
+12-24 17:52:55.118   405   405 I servicemanager: Caller(pid=1397,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:55.286   405   405 I servicemanager: Caller(pid=1397,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:55.350  1397  1397 I boot_progress_pms_start: 27080
+12-24 17:52:55.580  1397  1397 I boot_progress_pms_system_scan_start: 27310
+12-24 17:52:56.422  1397  1397 I boot_progress_pms_data_scan_start: 28153
+12-24 17:52:56.432  1397  1397 I boot_progress_pms_scan_end: 28162
+12-24 17:52:56.562  1397  1397 I boot_progress_pms_ready: 28293
+12-24 17:52:57.052  1397  1397 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:52:57.052  1397  1397 E AndroidRuntime: java.lang.RuntimeException: Failed to create service com.android.server.power.hint.HintManagerService: service constructor threw an exception
+12-24 17:52:57.052  1397  1397 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+12-24 17:52:57.052  1397  1397 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.hardware.power.SupportInfo$HeadroomSupportInfo android.hardware.power.SupportInfo.headroom' on a null object reference in method 'void com.android.server.power.hint.HintManagerService.<init>(android.con
+12-24 17:52:57.059   405   405 I servicemanager: Caller(pid=1397,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:57.265     1     1 I init    : Service 'zygote' (pid 1321) received SIGKILL
+12-24 17:52:58.403  1492  1492 I boot_progress_start: 30133
+12-24 17:52:58.581  1492  1492 I boot_progress_preload_start: 30311
+12-24 17:52:59.297  1492  1492 I boot_progress_preload_end: 31028
+12-24 17:52:59.531  1565  1565 I boot_progress_system_run: 31261
+12-24 17:52:59.710   405   405 I servicemanager: Caller(pid=1565,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:59.790   405   405 I servicemanager: Caller(pid=1565,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:59.843  1565  1565 I boot_progress_pms_start: 31574
+12-24 17:52:59.996  1565  1565 I boot_progress_pms_system_scan_start: 31727
+12-24 17:53:00.688  1565  1565 I boot_progress_pms_data_scan_start: 32418
+12-24 17:53:00.692  1565  1565 I boot_progress_pms_scan_end: 32422
+12-24 17:53:00.790  1565  1565 I boot_progress_pms_ready: 32520
+12-24 17:53:01.176  1565  1565 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:53:01.176  1565  1565 E AndroidRuntime: java.lang.RuntimeException: Failed to create service com.android.server.power.hint.HintManagerService: service constructor threw an exception
+12-24 17:53:01.176  1565  1565 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+12-24 17:53:01.176  1565  1565 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.hardware.power.SupportInfo$HeadroomSupportInfo android.hardware.power.SupportInfo.headroom' on a null object reference in method 'void com.android.server.power.hint.HintManagerService.<init>(android.con
+12-24 17:53:01.183   405   405 I servicemanager: Caller(pid=1565,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:01.377     1     1 I init    : Service 'zygote' (pid 1492) received SIGKILL
+12-24 17:53:03.393  1661  1661 I boot_progress_start: 35123
+12-24 17:53:03.729  1661  1661 I boot_progress_preload_start: 35460
+12-24 17:53:04.449  1661  1661 I boot_progress_preload_end: 36180
+12-24 17:53:04.718  1732  1732 I boot_progress_system_run: 36449
+12-24 17:53:05.008   405   405 I servicemanager: Caller(pid=1732,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:05.097   405   405 I servicemanager: Caller(pid=1732,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:05.143  1732  1732 I boot_progress_pms_start: 36873
+12-24 17:53:05.282  1732  1732 I boot_progress_pms_system_scan_start: 37013
+12-24 17:53:06.150  1732  1732 I boot_progress_pms_data_scan_start: 37880
+12-24 17:53:06.159  1732  1732 I boot_progress_pms_scan_end: 37889
+12-24 17:53:06.314  1732  1732 I boot_progress_pms_ready: 38044
+12-24 17:53:06.699   405   405 I servicemanager: Caller(pid=1732,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:06.696  1732  1732 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:53:06.696  1732  1732 E AndroidRuntime: java.lang.RuntimeException: Failed to create service com.android.server.power.hint.HintManagerService: service constructor threw an exception
+12-24 17:53:06.696  1732  1732 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+12-24 17:53:06.696  1732  1732 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.hardware.power.SupportInfo$HeadroomSupportInfo android.hardware.power.SupportInfo.headroom' on a null object reference in method 'void com.android.server.power.hint.HintManagerService.<init>(android.con
+12-24 17:53:06.905     1     1 I init    : Service 'zygote' (pid 1661) received SIGKILL
+12-24 17:53:09.368  1834  1834 I boot_progress_start: 41098
+12-24 17:53:10.195  1834  1834 I boot_progress_preload_start: 41925
+12-24 17:53:11.591  1834  1834 I boot_progress_preload_end: 43321
+12-24 17:53:11.913  1911  1911 I boot_progress_system_run: 43644
+12-24 17:53:12.083   405   405 I servicemanager: Caller(pid=1911,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:12.167   405   405 I servicemanager: Caller(pid=1911,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:12.211  1911  1911 I boot_progress_pms_start: 43941
+12-24 17:53:12.382  1911  1911 I boot_progress_pms_system_scan_start: 44112
+12-24 17:53:13.113  1911  1911 I boot_progress_pms_data_scan_start: 44843
+12-24 17:53:13.119  1911  1911 I boot_progress_pms_scan_end: 44850
+12-24 17:53:13.258  1911  1911 I boot_progress_pms_ready: 44988
+12-24 17:53:13.750  1911  1911 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:53:13.750  1911  1911 E AndroidRuntime: java.lang.RuntimeException: Failed to create service com.android.server.power.hint.HintManagerService: service constructor threw an exception
+12-24 17:53:13.750  1911  1911 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+12-24 17:53:13.750  1911  1911 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.hardware.power.SupportInfo$HeadroomSupportInfo android.hardware.power.SupportInfo.headroom' on a null object reference in method 'void com.android.server.power.hint.HintManagerService.<init>(android.con
+12-24 17:53:13.754   405   405 I servicemanager: Caller(pid=1911,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:14.162     1     1 I init    : Service 'zygote' (pid 1834) received SIGKILL
+12-24 17:53:14.589  2008  2008 I boot_progress_start: 46320
+12-24 17:53:14.799  2008  2008 I boot_progress_preload_start: 46529
+12-24 17:53:15.626  2008  2008 I boot_progress_preload_end: 47357
+12-24 17:53:15.894  2079  2079 I boot_progress_system_run: 47624
+12-24 17:53:16.115   405   405 I servicemanager: Caller(pid=2079,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:16.213   405   405 I servicemanager: Caller(pid=2079,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:16.291  2079  2079 I boot_progress_pms_start: 48022
+12-24 17:53:16.459  2079  2079 I boot_progress_pms_system_scan_start: 48190
+12-24 17:53:17.249  2079  2079 I boot_progress_pms_data_scan_start: 48979
+12-24 17:53:17.254  2079  2079 I boot_progress_pms_scan_end: 48985
+12-24 17:53:17.405  2079  2079 I boot_progress_pms_ready: 49136
+12-24 17:53:17.733   405   405 I servicemanager: Caller(pid=2079,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:17.726  2079  2079 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:53:17.726  2079  2079 E AndroidRuntime: java.lang.RuntimeException: Failed to create service com.android.server.power.hint.HintManagerService: service constructor threw an exception
+12-24 17:53:17.726  2079  2079 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+12-24 17:53:17.726  2079  2079 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.hardware.power.SupportInfo$HeadroomSupportInfo android.hardware.power.SupportInfo.headroom' on a null object reference in method 'void com.android.server.power.hint.HintManagerService.<init>(android.con
+12-24 17:53:17.905     1     1 I init    : Service 'zygote' (pid 2008) received SIGKILL
+12-24 17:53:19.563  2176  2176 I boot_progress_start: 51293
+12-24 17:53:19.756  2176  2176 I boot_progress_preload_start: 51487
+12-24 17:53:20.359  2176  2176 I boot_progress_preload_end: 52090
+12-24 17:53:20.551  2248  2248 I boot_progress_system_run: 52281
+12-24 17:53:20.672   405   405 I servicemanager: Caller(pid=2248,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:20.720   405   405 I servicemanager: Caller(pid=2248,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:20.731  2248  2248 I boot_progress_pms_start: 52461
+12-24 17:53:20.819  2248  2248 I boot_progress_pms_system_scan_start: 52550
+12-24 17:53:21.385  2248  2248 I boot_progress_pms_data_scan_start: 53116
+12-24 17:53:21.393  2248  2248 I boot_progress_pms_scan_end: 53123
+12-24 17:53:21.518  2248  2248 I boot_progress_pms_ready: 53248
+12-24 17:53:21.802  2248  2248 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:53:21.802  2248  2248 E AndroidRuntime: java.lang.RuntimeException: Failed to create service com.android.server.power.hint.HintManagerService: service constructor threw an exception
+12-24 17:53:21.802  2248  2248 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+12-24 17:53:21.802  2248  2248 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.hardware.power.SupportInfo$HeadroomSupportInfo android.hardware.power.SupportInfo.headroom' on a null object reference in method 'void com.android.server.power.hint.HintManagerService.<init>(android.con
+12-24 17:53:21.811   405   405 I servicemanager: Caller(pid=2248,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:22.005     1     1 I init    : Service 'zygote' (pid 2176) received SIGKILL
+12-24 17:53:24.396  2344  2344 I boot_progress_start: 56127
+12-24 17:53:24.475  2344  2344 I boot_progress_preload_start: 56205
+12-24 17:53:24.782  2344  2344 I boot_progress_preload_end: 56512
+12-24 17:53:24.912  2413  2413 I boot_progress_system_run: 56643
+12-24 17:53:24.997   405   405 I servicemanager: Caller(pid=2413,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:25.040   405   405 I servicemanager: Caller(pid=2413,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:25.059  2413  2413 I boot_progress_pms_start: 56789
+12-24 17:53:25.157  2413  2413 I boot_progress_pms_system_scan_start: 56887
+12-24 17:53:25.500  2413  2413 I boot_progress_pms_data_scan_start: 57231
+12-24 17:53:25.503  2413  2413 I boot_progress_pms_scan_end: 57233
+12-24 17:53:25.606  2413  2413 I boot_progress_pms_ready: 57337
+12-24 17:53:25.885   405   405 I servicemanager: Caller(pid=2413,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:25.882  2413  2413 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:53:25.882  2413  2413 E AndroidRuntime: java.lang.RuntimeException: Failed to create service com.android.server.power.hint.HintManagerService: service constructor threw an exception
+12-24 17:53:25.882  2413  2413 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+12-24 17:53:25.882  2413  2413 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.hardware.power.SupportInfo$HeadroomSupportInfo android.hardware.power.SupportInfo.headroom' on a null object reference in method 'void com.android.server.power.hint.HintManagerService.<init>(android.con
+12-24 17:53:26.064     1     1 I init    : Service 'zygote' (pid 2344) received SIGKILL
+12-24 17:53:29.414  2513  2513 I boot_progress_start: 61144
+12-24 17:53:29.506  2513  2513 I boot_progress_preload_start: 61236
+12-24 17:53:29.923  2513  2513 I boot_progress_preload_end: 61653
+12-24 17:53:30.100  2584  2584 I boot_progress_system_run: 61830
+12-24 17:53:30.225   405   405 I servicemanager: Caller(pid=2584,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:30.278   405   405 I servicemanager: Caller(pid=2584,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:30.287  2584  2584 I boot_progress_pms_start: 62017
+12-24 17:53:30.365  2584  2584 I boot_progress_pms_system_scan_start: 62096
+12-24 17:53:30.907  2584  2584 I boot_progress_pms_data_scan_start: 62638
+12-24 17:53:30.913  2584  2584 I boot_progress_pms_scan_end: 62644
+12-24 17:53:31.037  2584  2584 I boot_progress_pms_ready: 62767
+12-24 17:53:31.349  2584  2584 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:53:31.349  2584  2584 E AndroidRuntime: java.lang.RuntimeException: Failed to create service com.android.server.power.hint.HintManagerService: service constructor threw an exception
+12-24 17:53:31.349  2584  2584 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+12-24 17:53:31.349  2584  2584 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.hardware.power.SupportInfo$HeadroomSupportInfo android.hardware.power.SupportInfo.headroom' on a null object reference in method 'void com.android.server.power.hint.HintManagerService.<init>(android.con
+12-24 17:53:31.354   405   405 I servicemanager: Caller(pid=2584,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:31.499     1     1 I init    : Service 'zygote' (pid 2513) received SIGKILL
+12-24 17:53:34.502  2679  2679 I boot_progress_start: 66232
+12-24 17:53:34.700  2679  2679 I boot_progress_preload_start: 66430
+12-24 17:53:35.115  2679  2679 I boot_progress_preload_end: 66845
+12-24 17:53:35.241  2748  2748 I boot_progress_system_run: 66972
+12-24 17:53:35.376   405   405 I servicemanager: Caller(pid=2748,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:35.440   405   405 I servicemanager: Caller(pid=2748,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:35.485  2748  2748 I boot_progress_pms_start: 67216
+12-24 17:53:35.696  2748  2748 I boot_progress_pms_system_scan_start: 67427
+12-24 17:53:36.481  2748  2748 I boot_progress_pms_data_scan_start: 68212
+12-24 17:53:36.487  2748  2748 I boot_progress_pms_scan_end: 68217
+12-24 17:53:36.633  2748  2748 I boot_progress_pms_ready: 68364
+12-24 17:53:37.119  2748  2748 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:53:37.119  2748  2748 E AndroidRuntime: java.lang.RuntimeException: Failed to create service com.android.server.power.hint.HintManagerService: service constructor threw an exception
+12-24 17:53:37.119  2748  2748 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+12-24 17:53:37.119  2748  2748 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.hardware.power.SupportInfo$HeadroomSupportInfo android.hardware.power.SupportInfo.headroom' on a null object reference in method 'void com.android.server.power.hint.HintManagerService.<init>(android.con
+12-24 17:53:37.121   405   405 I servicemanager: Caller(pid=2748,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:37.348     1     1 I init    : Service 'zygote' (pid 2679) received SIGKILL
+12-24 17:53:39.958  2844  2844 I boot_progress_start: 71688
+12-24 17:53:40.332  2844  2844 I boot_progress_preload_start: 72063
+12-24 17:53:41.211  2844  2844 I boot_progress_preload_end: 72942
+12-24 17:53:41.402  2920  2920 I boot_progress_system_run: 73132
+12-24 17:53:41.520   405   405 I servicemanager: Caller(pid=2920,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:41.565   405   405 I servicemanager: Caller(pid=2920,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:41.576  2920  2920 I boot_progress_pms_start: 73307
+12-24 17:53:41.646  2920  2920 I boot_progress_pms_system_scan_start: 73377
+12-24 17:53:42.317  2920  2920 I boot_progress_pms_data_scan_start: 74048
+12-24 17:53:42.321  2920  2920 I boot_progress_pms_scan_end: 74051
+12-24 17:53:42.460  2920  2920 I boot_progress_pms_ready: 74191
+12-24 17:53:42.833  2920  2920 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:53:42.833  2920  2920 E AndroidRuntime: java.lang.RuntimeException: Failed to create service com.android.server.power.hint.HintManagerService: service constructor threw an exception
+12-24 17:53:42.833  2920  2920 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+12-24 17:53:42.833  2920  2920 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.hardware.power.SupportInfo$HeadroomSupportInfo android.hardware.power.SupportInfo.headroom' on a null object reference in method 'void com.android.server.power.hint.HintManagerService.<init>(android.con
+12-24 17:53:42.841   405   405 I servicemanager: Caller(pid=2920,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:43.046     1     1 I init    : Service 'zygote' (pid 2844) received SIGKILL
+12-24 17:53:44.520  3016  3016 I boot_progress_start: 76250
+12-24 17:53:44.784  3016  3016 I boot_progress_preload_start: 76515
+12-24 17:53:45.620  3016  3016 I boot_progress_preload_end: 77351
+12-24 17:53:45.838  3088  3088 I boot_progress_system_run: 77569
+12-24 17:53:46.056   405   405 I servicemanager: Caller(pid=3088,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:46.187   405   405 I servicemanager: Caller(pid=3088,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:46.221  3088  3088 I boot_progress_pms_start: 77951
+12-24 17:53:46.404  3088  3088 I boot_progress_pms_system_scan_start: 78134
+12-24 17:53:47.131  3088  3088 I boot_progress_pms_data_scan_start: 78862
+12-24 17:53:47.135  3088  3088 I boot_progress_pms_scan_end: 78866
+12-24 17:53:47.287  3088  3088 I boot_progress_pms_ready: 79017
+12-24 17:53:47.842   405   405 I servicemanager: Caller(pid=3088,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:47.838  3088  3088 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:53:47.838  3088  3088 E AndroidRuntime: java.lang.RuntimeException: Failed to create service com.android.server.power.hint.HintManagerService: service constructor threw an exception
+12-24 17:53:47.838  3088  3088 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+12-24 17:53:47.838  3088  3088 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.hardware.power.SupportInfo$HeadroomSupportInfo android.hardware.power.SupportInfo.headroom' on a null object reference in method 'void com.android.server.power.hint.HintManagerService.<init>(android.con
+12-24 17:53:48.150     1     1 I init    : Service 'zygote' (pid 3016) received SIGKILL
+12-24 17:53:49.457  3188  3188 I boot_progress_start: 81187
+12-24 17:53:49.651  3188  3188 I boot_progress_preload_start: 81381
+12-24 17:53:50.342  3188  3188 I boot_progress_preload_end: 82072
+12-24 17:53:50.539  3260  3260 I boot_progress_system_run: 82270
+12-24 17:53:50.689   405   405 I servicemanager: Caller(pid=3260,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:50.760   405   405 I servicemanager: Caller(pid=3260,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:50.783  3260  3260 I boot_progress_pms_start: 82514
+12-24 17:53:50.874  3260  3260 I boot_progress_pms_system_scan_start: 82605
+12-24 17:53:51.331  3260  3260 I boot_progress_pms_data_scan_start: 83062
+12-24 17:53:51.334  3260  3260 I boot_progress_pms_scan_end: 83064
+12-24 17:53:51.406  3260  3260 I boot_progress_pms_ready: 83136
+12-24 17:53:51.651  3260  3260 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:53:51.651  3260  3260 E AndroidRuntime: java.lang.RuntimeException: Failed to create service com.android.server.power.hint.HintManagerService: service constructor threw an exception
+12-24 17:53:51.651  3260  3260 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+12-24 17:53:51.651  3260  3260 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.hardware.power.SupportInfo$HeadroomSupportInfo android.hardware.power.SupportInfo.headroom' on a null object reference in method 'void com.android.server.power.hint.HintManagerService.<init>(android.con
+12-24 17:53:51.659   405   405 I servicemanager: Caller(pid=3260,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:51.809     1     1 I init    : Service 'zygote' (pid 3188) received SIGKILL
+12-24 17:53:54.485  3358  3358 I boot_progress_start: 86215
+12-24 17:53:54.590  3358  3358 I boot_progress_preload_start: 86320
+12-24 17:53:55.157  3358  3358 I boot_progress_preload_end: 86888
+12-24 17:53:55.347  3432  3432 I boot_progress_system_run: 87078
+12-24 17:53:55.458   405   405 I servicemanager: Caller(pid=3432,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:55.521   405   405 I servicemanager: Caller(pid=3432,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:55.532  3432  3432 I boot_progress_pms_start: 87263
+12-24 17:53:55.723  3432  3432 I boot_progress_pms_system_scan_start: 87453
+12-24 17:53:56.431  3432  3432 I boot_progress_pms_data_scan_start: 88162
+12-24 17:53:56.434  3432  3432 I boot_progress_pms_scan_end: 88165
+12-24 17:53:56.546  3432  3432 I boot_progress_pms_ready: 88277
+12-24 17:53:56.775  3432  3432 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:53:56.775  3432  3432 E AndroidRuntime: java.lang.RuntimeException: Failed to create service com.android.server.power.hint.HintManagerService: service constructor threw an exception
+12-24 17:53:56.775  3432  3432 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+12-24 17:53:56.775  3432  3432 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.hardware.power.SupportInfo$HeadroomSupportInfo android.hardware.power.SupportInfo.headroom' on a null object reference in method 'void com.android.server.power.hint.HintManagerService.<init>(android.con
+12-24 17:53:56.782   405   405 I servicemanager: Caller(pid=3432,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:53:56.955     1     1 I init    : Service 'zygote' (pid 3358) received SIGKILL
+12-24 17:53:59.521  3527  3527 I boot_progress_start: 91252
+12-24 17:53:59.701  3527  3527 I boot_progress_preload_start: 91432
+12-24 17:54:00.299  3527  3527 I boot_progress_preload_end: 92029
+12-24 17:54:00.440  3599  3599 I boot_progress_system_run: 92171
+12-24 17:54:00.542   405   405 I servicemanager: Caller(pid=3599,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:54:00.605   405   405 I servicemanager: Caller(pid=3599,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:54:00.613  3599  3599 I boot_progress_pms_start: 92344
+12-24 17:54:00.739  3599  3599 I boot_progress_pms_system_scan_start: 92470
+12-24 17:54:01.096  3599  3599 I boot_progress_pms_data_scan_start: 92826
+12-24 17:54:01.101  3599  3599 I boot_progress_pms_scan_end: 92831
+12-24 17:54:01.167  3599  3599 I boot_progress_pms_ready: 92898
+12-24 17:54:01.352  3599  3599 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:54:01.352  3599  3599 E AndroidRuntime: java.lang.RuntimeException: Failed to create service com.android.server.power.hint.HintManagerService: service constructor threw an exception
+12-24 17:54:01.352  3599  3599 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+12-24 17:54:01.352  3599  3599 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.hardware.power.SupportInfo$HeadroomSupportInfo android.hardware.power.SupportInfo.headroom' on a null object reference in method 'void com.android.server.power.hint.HintManagerService.<init>(android.con
+12-24 17:54:01.358   405   405 I servicemanager: Caller(pid=3599,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:54:01.560     1     1 I init    : Service 'zygote' (pid 3527) received SIGKILL
+12-24 17:54:04.465  3697  3697 I boot_progress_start: 96196
+12-24 17:54:04.586  3697  3697 I boot_progress_preload_start: 96317
+12-24 17:54:05.004  3697  3697 I boot_progress_preload_end: 96734
+12-24 17:54:05.205  3770  3770 I boot_progress_system_run: 96936
+12-24 17:54:05.333   405   405 I servicemanager: Caller(pid=3770,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:54:05.403   405   405 I servicemanager: Caller(pid=3770,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:54:05.447  3770  3770 I boot_progress_pms_start: 97177
+12-24 17:54:05.647  3770  3770 I boot_progress_pms_system_scan_start: 97378
+12-24 17:54:06.888  3770  3770 I boot_progress_pms_data_scan_start: 98618
+12-24 17:54:06.910  3770  3770 I boot_progress_pms_scan_end: 98640
+12-24 17:54:07.342  3770  3770 I boot_progress_pms_ready: 99072
+12-24 17:54:08.710  3770  3770 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:54:08.710  3770  3770 E AndroidRuntime: java.lang.RuntimeException: Failed to create service com.android.server.power.hint.HintManagerService: service constructor threw an exception
+12-24 17:54:08.710  3770  3770 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+12-24 17:54:08.710  3770  3770 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.hardware.power.SupportInfo$HeadroomSupportInfo android.hardware.power.SupportInfo.headroom' on a null object reference in method 'void com.android.server.power.hint.HintManagerService.<init>(android.con
+12-24 17:54:08.716   405   405 I servicemanager: Caller(pid=3770,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:54:08.979     1     1 I init    : Service 'zygote' (pid 3697) received SIGKILL
+12-24 17:54:09.616  3867  3867 I boot_progress_start: 101346
+12-24 17:54:10.020  3867  3867 I boot_progress_preload_start: 101751
+12-24 17:54:10.688  3867  3867 I boot_progress_preload_end: 102418
+12-24 17:54:10.842  3943  3943 I boot_progress_system_run: 102572
+12-24 17:54:10.958   405   405 I servicemanager: Caller(pid=3943,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:54:11.018   405   405 I servicemanager: Caller(pid=3943,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:54:11.043  3943  3943 I boot_progress_pms_start: 102773
+12-24 17:54:11.119  3943  3943 I boot_progress_pms_system_scan_start: 102849
+12-24 17:54:11.549  3943  3943 I boot_progress_pms_data_scan_start: 103280
+12-24 17:54:11.552  3943  3943 I boot_progress_pms_scan_end: 103282
+12-24 17:54:11.624  3943  3943 I boot_progress_pms_ready: 103354
+12-24 17:54:11.844  3943  3943 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:54:11.844  3943  3943 E AndroidRuntime: java.lang.RuntimeException: Failed to create service com.android.server.power.hint.HintManagerService: service constructor threw an exception
+12-24 17:54:11.844  3943  3943 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+12-24 17:54:11.844  3943  3943 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.hardware.power.SupportInfo$HeadroomSupportInfo android.hardware.power.SupportInfo.headroom' on a null object reference in method 'void com.android.server.power.hint.HintManagerService.<init>(android.con
+12-24 17:54:11.852   405   405 I servicemanager: Caller(pid=3943,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:54:12.021     1     1 I init    : Service 'zygote' (pid 3867) received SIGKILL
+12-24 17:54:14.507  4039  4039 I boot_progress_start: 106237
+12-24 17:54:14.659  4039  4039 I boot_progress_preload_start: 106389
+12-24 17:54:15.567  4039  4039 I boot_progress_preload_end: 107298
+12-24 17:54:15.780  4110  4110 I boot_progress_system_run: 107510
+12-24 17:54:15.948   405   405 I servicemanager: Caller(pid=4110,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:54:16.058  4040  4040 W libbinder.ServiceManagerCppClient: Waited one second for activity (is service started? Number of threads started in the threadpool: 16. Are binder threads started and available?)
+12-24 17:54:16.073   405   405 I servicemanager: Caller(pid=4110,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:54:16.138  4110  4110 I boot_progress_pms_start: 107868
+12-24 17:54:16.464  4110  4110 I boot_progress_pms_system_scan_start: 108194
+12-24 17:54:17.065  4040  4040 W libbinder.ServiceManagerCppClient: Waited one second for activity (is service started? Number of threads started in the threadpool: 16. Are binder threads started and available?)
+12-24 17:54:17.664  4110  4110 I boot_progress_pms_data_scan_start: 109395
+12-24 17:54:17.680  4110  4110 I boot_progress_pms_scan_end: 109410
+12-24 17:54:17.858  4110  4110 I boot_progress_pms_ready: 109588
+12-24 17:54:18.483   405   405 I servicemanager: Caller(pid=4110,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:54:18.478  4110  4110 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:54:18.478  4110  4110 E AndroidRuntime: java.lang.RuntimeException: Failed to create service com.android.server.power.hint.HintManagerService: service constructor threw an exception
+12-24 17:54:18.478  4110  4110 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+12-24 17:54:18.478  4110  4110 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.hardware.power.SupportInfo$HeadroomSupportInfo android.hardware.power.SupportInfo.headroom' on a null object reference in method 'void com.android.server.power.hint.HintManagerService.<init>(android.con
+12-24 17:54:18.669     1     1 I init    : Service 'zygote' (pid 4039) received SIGKILL
+12-24 17:54:19.491  4207  4207 I boot_progress_start: 111221
+12-24 17:54:19.700  4207  4207 I boot_progress_preload_start: 111430
+12-24 17:54:20.243  4207  4207 I boot_progress_preload_end: 111973
+12-24 17:54:20.481  4282  4282 I boot_progress_system_run: 112212
+12-24 17:54:20.662   405   405 I servicemanager: Caller(pid=4282,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:54:20.755   405   405 I servicemanager: Caller(pid=4282,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:54:20.777  4282  4282 I boot_progress_pms_start: 112507
+12-24 17:54:20.823  4208  4208 W libbinder.ServiceManagerCppClient: Waited one second for activity (is service started? Number of threads started in the threadpool: 16. Are binder threads started and available?)
+12-24 17:54:20.933  4282  4282 I boot_progress_pms_system_scan_start: 112663
+12-24 17:54:21.459  4282  4282 I boot_progress_pms_data_scan_start: 113189
+12-24 17:54:21.466  4282  4282 I boot_progress_pms_scan_end: 113196
+12-24 17:54:21.567  4282  4282 I boot_progress_pms_ready: 113298
+12-24 17:54:21.800  4282  4282 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:54:21.800  4282  4282 E AndroidRuntime: java.lang.RuntimeException: Failed to create service com.android.server.power.hint.HintManagerService: service constructor threw an exception
+12-24 17:54:21.800  4282  4282 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+12-24 17:54:21.800  4282  4282 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.hardware.power.SupportInfo$HeadroomSupportInfo android.hardware.power.SupportInfo.headroom' on a null object reference in method 'void com.android.server.power.hint.HintManagerService.<init>(android.con
+12-24 17:54:21.809   405   405 I servicemanager: Caller(pid=4282,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:54:22.011     1     1 I init    : Service 'zygote' (pid 4207) received SIGKILL
+12-24 17:54:24.634  4377  4377 I boot_progress_start: 116364
+12-24 17:54:24.895  4377  4377 I boot_progress_preload_start: 116626
+12-24 17:54:25.783  4377  4377 I boot_progress_preload_end: 117514
+12-24 17:54:26.033  4447  4447 I boot_progress_system_run: 117763
+12-24 17:54:26.249   405   405 I servicemanager: Caller(pid=4447,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.stats.IPowerStats/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:54:26.280  4378  4378 W libbinder.ServiceManagerCppClient: Waited one second for activity (is service started? Number of threads started in the threadpool: 16. Are binder threads started and available?)
+12-24 17:54:26.368   405   405 I servicemanager: Caller(pid=4447,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:54:26.413  4447  4447 I boot_progress_pms_start: 118144
+12-24 17:54:26.650  4447  4447 I boot_progress_pms_system_scan_start: 118380
+12-24 17:54:27.289  4378  4378 W libbinder.ServiceManagerCppClient: Waited one second for activity (is service started? Number of threads started in the threadpool: 16. Are binder threads started and available?)
+12-24 17:54:27.294  4447  4447 I boot_progress_pms_data_scan_start: 119024
+12-24 17:54:27.297  4447  4447 I boot_progress_pms_scan_end: 119027
+12-24 17:54:27.370  4447  4447 I boot_progress_pms_ready: 119100
+12-24 17:54:27.706   405   405 I servicemanager: Caller(pid=4447,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.power.IPower/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:54:27.698  4447  4447 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:54:27.698  4447  4447 E AndroidRuntime: java.lang.RuntimeException: Failed to create service com.android.server.power.hint.HintManagerService: service constructor threw an exception
+12-24 17:54:27.698  4447  4447 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+12-24 17:54:27.698  4447  4447 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.hardware.power.SupportInfo$HeadroomSupportInfo android.hardware.power.SupportInfo.headroom' on a null object reference in method 'void com.android.server.power.hint.HintManagerService.<init>(android.con
+12-24 17:54:27.881     1     1 I init    : Service 'zygote' (pid 4377) received SIGKILL
+12-24 17:54:29.545  4545  4545 I boot_progress_start: 121275
+12-24 17:54:29.725  4545  4545 I boot_progress_preload_start: 121455
+12-24 17:54:30.416  4545  4545 I boot_progress_preload_end: 122146
+12-24 17:54:30.611  4619  4619 I boot_progress_system_run: 122341

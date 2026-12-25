@@ -1,0 +1,18 @@
+# device/example/opal/config/init.opal.rc - the part of init that depends on the board
+# Read because androidboot.hardware=opal; the services are in the .rc files of their modules.
+on fs
+    # The entries of /vendor/etc/fstab.opal that the first stage did not mount
+    mount_all --early
+
+on late-fs
+    mount_all --late
+
+on post-fs-data
+    mkdir /data/vendor/opal 0770 system system
+
+on boot
+    # Let the HAL, which is not root, drive the LED controller
+    chown system system /sys/class/leds/opal:rgb/brightness
+    setprop sys.usb.controller 11200000.usb
+    # The swap entries of the fstab
+    swapon_all

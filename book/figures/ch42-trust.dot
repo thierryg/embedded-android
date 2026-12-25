@@ -1,0 +1,21 @@
+// ch42-trust.dot - chapter 42: the keys that sign a product, and what verifies them
+digraph trust {
+    rankdir=LR; nodesep=0.14; ranksep=0.6;
+    node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=10, fillcolor="#dbe9f6", color="#555555", height=0.3];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    subgraph cluster_f { label="kept by the manufacturer: private keys"; fontname="Helvetica"; fontsize=10; color="#999999"; style=rounded;
+        soc [label="key of the SoC\n(boot ROM)", fillcolor="#f8d7da"];
+        avb [label="AVB: vbmeta", fillcolor="#f8d7da"];
+        sub [label="AVB: boot, vbmeta_system", fillcolor="#f8d7da"];
+        rel [label="releasekey: OTA packages", fillcolor="#f8d7da"];
+        plat [label="platform, media,\nnetworkstack... : APK", fillcolor="#f8d7da"];
+        apx [label="one AVB key + one\ncertificate per APEX", fillcolor="#f8d7da"]; }
+    rom [label="fuses of the SoC", fillcolor="#eeeeee"];
+    bl [label="bootloader", fillcolor="#eeeeee"];
+    vbm [label="vbmeta\n(chain descriptors)", fillcolor="#eeeeee"];
+    ota [label="/system/etc/security/\notacerts.zip", fillcolor="#eeeeee"];
+    pm [label="PackageManager:\nsigners of the installed APK", fillcolor="#eeeeee"];
+    apd [label="apexd: key inside the\npreinstalled module", fillcolor="#eeeeee"];
+    soc -> rom [label="hash of the public key"]; avb -> bl [label="public key"]; sub -> vbm [label="public key"];
+    rel -> ota [label="certificate"]; plat -> pm [label="certificate"]; apx -> apd [label="public key"];
+}

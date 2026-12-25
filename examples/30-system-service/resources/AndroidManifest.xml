@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml of OpalResources: a package without code that declares the permission.
+     In a full tree the declaration goes to frameworks/base/core/res/AndroidManifest.xml. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+        package="org.example.opal.resources"
+        android:versionCode="1" android:versionName="1">
+    <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="37"/>
+    <permission android:name="org.example.opal.permission.CONTROL"
+            android:label="@string/permission_label"
+            android:description="@string/permission_description"
+            android:protectionLevel="signature|privileged"/>
+    <application android:hasCode="false" android:label="Opal resources"/>
+</manifest>

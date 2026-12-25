@@ -1,0 +1,25 @@
+// Objects of the camera: application, camera service, HAL.
+digraph camera {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, nodesep=0.3, ranksep=0.55];
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=11.5, fillcolor="#eeeeee", margin="0.1,0.07"];
+  edge [fontname="Helvetica", fontsize=10];
+  subgraph cluster_a { label="Application"; style=dashed; color="#888888"; labeljust=l;
+    cm [label="CameraManager", fillcolor="#dbe9f6"];
+    cd [label="CameraDevice", fillcolor="#dbe9f6"];
+    cs [label="CameraCaptureSession", fillcolor="#dbe9f6"];
+    ir [label="Surface: preview,\nImageReader, encoder", fillcolor="#dbe9f6"]; }
+  subgraph cluster_s { label="cameraserver"; style=dashed; color="#888888"; labeljust=l;
+    sv [label="CameraService", fillcolor="#e2f0d9"];
+    cl [label="CameraDeviceClient", fillcolor="#e2f0d9"];
+    c3 [label="Camera3Device,\nRequestThread", fillcolor="#e2f0d9"];
+    st [label="Camera3OutputStream", fillcolor="#e2f0d9"]; }
+  subgraph cluster_h { label="camera provider"; style=dashed; color="#888888"; labeljust=l;
+    pr [label="ICameraProvider", fillcolor="#fff2cc"];
+    dv [label="ICameraDevice", fillcolor="#fff2cc"];
+    se [label="ICameraDeviceSession", fillcolor="#fff2cc"]; }
+  { rank=same; cm -> cd -> cs; cs -> ir [style=dotted, arrowhead=none]; }
+  { rank=same; sv -> cl -> c3 -> st; }
+  { rank=same; pr -> dv -> se; }
+  cm -> sv; cd -> cl; cs -> c3 [label="requests"]; st -> ir [label="pictures", constraint=false];
+  sv -> pr; cl -> dv [label="open"]; c3 -> se [label="requests"];
+}

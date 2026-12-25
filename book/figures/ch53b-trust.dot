@@ -1,0 +1,21 @@
+// ch53b-trust.dot - the ways of an APK from its developer to the device, and who signs it
+digraph trust {
+  rankdir=TB; nodesep=0.25; ranksep=0.42;
+  node [fontname="Helvetica", fontsize=11, shape=box, style=filled, color="#555555", fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=10, color="#555555"];
+  dev [label="Developer\nsource code and private key", fillcolor="#fff2cc"];
+  { rank=same; play; build; copy; direct; }
+  play [label="Store that holds the key\nGoogle Play, AppGallery,\nAmazon Appstore"];
+  build [label="Repository that compiles\nF-Droid", fillcolor="#e2f0d9"];
+  copy [label="Store or mirror that copies\nIzzyOnDroid, Aptoide,\nAPKMirror"];
+  direct [label="Release page\nGitHub, web site"];
+  dev -> play [label=" bundle "]; dev -> build [label=" source "];
+  dev -> copy [label=" signed APK "]; dev -> direct [label=" signed APK "];
+  { rank=same; k1; k2; k3; }
+  k1 [label="Signature made\nby the store", fillcolor="#f8d7da"];
+  k2 [label="Signature of F-Droid, or of the\ndeveloper if the build is reproducible", fillcolor="#e2f0d9"];
+  k3 [label="Signature of the developer", fillcolor="#e2f0d9"];
+  play -> k1; build -> k2; copy -> k3; direct -> k3;
+  pm [label="PackageManager\nupdate accepted only with the same certificate", fillcolor="#e8e0f0", penwidth=2];
+  k1 -> pm; k2 -> pm; k3 -> pm;
+}

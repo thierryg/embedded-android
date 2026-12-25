@@ -1,0 +1,21 @@
+// ch28-jobs.dot - JobSchedulerService and its controllers
+digraph jobs {
+  rankdir=TB; nodesep=0.22; ranksep=0.42;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style=filled, fillcolor="#eeeeee"];
+  edge [fontname="Helvetica", fontsize=9.5];
+  app [label="Application: JobScheduler.schedule(JobInfo)", fillcolor="#dbe9f6"];
+  store [label="JobStore\none JobStatus per job,\nsaved in /data/system/job"];
+  subgraph cluster_c {
+    label="StateController: each one sets or clears bits of JobStatus"; fontname="Helvetica"; fontsize=10; color="#999999";
+    node [fillcolor="#e2f0d9"];
+    c1 [label="Battery\nIdle\nStorage"]; c2 [label="Connectivity\nPrefetch"]; c3 [label="Time\nContentObserver"];
+    c4 [label="DeviceIdleJobs\nBackgroundJobs"]; c5 [label="Quota\n(standby bucket)"]; c6 [label="Flexibility\nComponent"];
+  }
+  ready [label="PendingJobQueue\nall the required bits are set", fillcolor="#fff2cc"];
+  conc [label="JobConcurrencyManager\nhow many jobs of each kind at a time", fillcolor="#fff2cc"];
+  ctx [label="JobServiceContext (one per running job)\nbindService(), wake lock, timeout", fillcolor="#fff2cc"];
+  app2 [label="JobService.onStartJob()", fillcolor="#dbe9f6"];
+  therm [label="JobRestriction\nthermal status", fillcolor="#f8d7da"];
+  app -> store; store -> c3 [lhead=cluster_c]; c3 -> ready; ready -> conc -> ctx -> app2;
+  therm -> conc; {rank=same; therm; conc}
+}

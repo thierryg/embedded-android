@@ -1,0 +1,5 @@
+# device/example/opal/config/ueventd.rc - owner and mode of the nodes that ueventd creates
+# node            mode user   group
+/dev/i2c-3        0660 system system
+/dev/ttyS1        0660 bluetooth bluetooth
+/sys/class/leds/opal:* brightness 0664 system system

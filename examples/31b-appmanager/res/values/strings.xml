@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- strings.xml - texts of the application manager. -->
+<resources>
+    <string name="app">Opal Apps</string>
+    <string name="open">Open</string>
+    <string name="stop">Force stop</string>
+    <string name="disable">Disable</string>
+    <string name="enable">Enable</string>
+    <string name="uninstall">Uninstall</string>
+    <string name="apply">Apply the policy</string>
+</resources>

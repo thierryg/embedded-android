@@ -1,0 +1,19 @@
+// ch47-ftl.dot - who manages the flash cells: Linux, or the controller of the chip
+digraph g {
+  rankdir=TB; nodesep=0.45; ranksep=0.3;
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=10.5, margin="0.12,0.06"];
+  edge [fontname="Helvetica", fontsize=9.5, arrowsize=0.7];
+  subgraph cluster_a { label="Raw flash: Linux does everything"; fontname="Helvetica"; fontsize=10.5; style=dashed; color=gray50;
+    ubifs [label="UBIFS: files, compression, journal", fillcolor="#dbe9f6"];
+    ubi [label="UBI: wear leveling, bad blocks, volumes", fillcolor="#dbe9f6"];
+    mtd [label="MTD: read, write a page, erase a block; ECC", fillcolor="#dbe9f6"];
+    nand [label="NAND chip", fillcolor="#eeeeee"];
+    ubifs -> ubi -> mtd -> nand; }
+  subgraph cluster_b { label="Managed flash: eMMC, UFS, NVMe"; fontname="Helvetica"; fontsize=10.5; style=dashed; color=gray50;
+    fs [label="ext4, f2fs, EROFS: files", fillcolor="#e2f0d9"];
+    blk [label="Block layer, device mapper", fillcolor="#e2f0d9"];
+    drv [label="MMC or SCSI/UFS driver: commands, queues", fillcolor="#e2f0d9"];
+    ftl [label="Controller in the chip: FTL,\nwear leveling, ECC, bad blocks, cache", fillcolor="#fff2cc"];
+    nand2 [label="NAND dies", fillcolor="#eeeeee"];
+    fs -> blk -> drv -> ftl -> nand2; }
+}

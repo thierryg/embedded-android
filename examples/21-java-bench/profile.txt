@@ -1,0 +1,3 @@
+HSPLorg/example/bench/Main;->arith()J
+HSPLorg/example/bench/Main;->calls()J
+Lorg/example/bench/Main;

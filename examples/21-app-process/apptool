@@ -1,0 +1,4 @@
+#!/system/bin/sh
+# apptool - start the tool, as /system/bin/svc or /system/bin/content do for theirs.
+export CLASSPATH=${0%/*}/apptool.apk
+exec app_process /system/bin --nice-name=apptool org.example.apptool.Main "$@"

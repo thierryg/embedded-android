@@ -1,0 +1,17 @@
+digraph g {
+  rankdir=LR; nodesep=0.3; ranksep=0.55;
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=10.5, fillcolor="#dbe9f6", margin="0.12,0.07"];
+  edge [fontname="Helvetica", fontsize=9.5];
+  sw [label="switch interpreter\n(debugger, tracing)", fillcolor="#eeeeee"];
+  n [label="nterp\nassembly interpreter"];
+  b [label="baseline JIT code\ncounts, inline caches", fillcolor="#fff2cc"];
+  o [label="optimized JIT code", fillcolor="#e2f0d9"];
+  a [label="precompiled code\n(.odex, boot image)", fillcolor="#e2f0d9"];
+  sw -> n [dir=both, style=dashed];
+  n -> b [label=" warm: 65535\ncalls or loops"];
+  b -> o [label=" hot: 65535"];
+  o -> n [label=" deoptimization ", constraint=false];
+  n -> o [label=" loop that never returns: OSR ", constraint=false];
+  a -> n [label=" class changed,\nbreakpoint", style=dashed];
+  {rank=same; sw; a;}
+}

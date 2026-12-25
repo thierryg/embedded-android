@@ -1,0 +1,20 @@
+// ch44a-status.dot - the status that update_engine gives to its client
+digraph status {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.35, ranksep=0.3];
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=11, fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=10];
+  idle [label="IDLE (0)", fillcolor="#eeeeee"];
+  avail [label="UPDATE_AVAILABLE (2)"];
+  clean [label="CLEANUP_PREVIOUS_UPDATE (11)"];
+  down [label="DOWNLOADING (3)\ndownload + write"];
+  ver [label="VERIFYING (4)\nhash of each partition"];
+  fin [label="FINALIZING (5)\npost-install, slot"];
+  boot [label="UPDATED_NEED_REBOOT (6)", fillcolor="#e2f0d9"];
+  err [label="error code\n(slot stays unbootable)", fillcolor="#f8d7da"];
+  idle -> avail [label="  applyPayload()"]; avail -> clean -> down -> ver -> fin -> boot;
+  idle -> clean [label="at each start:\nmerge  ", style=dashed];
+  down -> down [label=" suspend() / resume()"];
+  down -> idle [label="cancel(), error,\nrestart: position kept", constraint=false];
+  clean -> err [style=invis]; down -> err [constraint=false]; ver -> err; fin -> err;
+  boot -> idle [label="resetStatus()", constraint=false];
+}

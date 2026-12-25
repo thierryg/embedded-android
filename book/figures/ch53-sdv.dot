@@ -1,0 +1,14 @@
+// ch53-sdv.dot - several Android systems on one processor of a car.
+digraph g {
+  rankdir=TB; nodesep=0.35; ranksep=0.5; compound=true;
+  node [shape=box, style=filled, fontname="Helvetica", fontsize=11, fillcolor="#eeeeee"];
+  edge [fontname="Helvetica", fontsize=10];
+  ivi [label="SDV IVI (virtual machine)\nAndroid Automotive with its\nframework and applications", fillcolor="#dbe9f6"];
+  media [label="SDV Media (virtual machine)\ninstrument cluster, renderer,\nsafety monitor", fillcolor="#fff2cc"];
+  core [label="SDV Core (virtual machine)\nno Java: services in Rust or C++,\ndelivered as APEX", fillcolor="#e2f0d9"];
+  hv [label="Hypervisor with VirtIO devices", fillcolor="#e8e0f0", width=7];
+  soc [label="Processor of the car", width=7];
+  ecu [label="Other controllers\n(SOME/IP on Ethernet)"];
+  ivi -> hv; media -> hv; core -> hv; hv -> soc [dir=none];
+  ivi -> core [dir=both, constraint=false, label="VSIDL"]; core -> ecu [dir=both, constraint=false];
+}

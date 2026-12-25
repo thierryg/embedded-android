@@ -1,0 +1,20 @@
+// Signature format: 2.0
+// hidden.txt - members of android.os that no public SDK shows, written by hand from
+// frameworks/base/core/java/android/os/: SystemProperties.java (system API) and
+// ServiceManager.java (hidden). mksdk.sh turns this text into stubs. Nothing checks it: a wrong
+// line gives a program that compiles, then fails on the device with NoSuchMethodError.
+package android.os {
+
+  public final class ServiceManager {
+    method public static android.os.IBinder getService(String);
+    method public static String[] listServices();
+  }
+
+  public class SystemProperties {
+    method public static String get(String);
+    method public static String get(String, String);
+    method public static int getInt(String, int);
+  }
+
+}
+

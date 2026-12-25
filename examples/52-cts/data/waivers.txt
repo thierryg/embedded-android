@@ -1,0 +1,4 @@
+# MODULE CLASS#TEST LAST_DAY REASON
+OpalProductTest OpalBuild#IsForUsers 2027-03-31 the build for users starts with the third prototype
+OpalProductTest OpalBuild#IsSignedWithOurKeys 2026-11-30 the key server is not ready
+OpalProductTest OpalStorage#DataIsNotFull 2027-03-31 the first boards have an eMMC of 8 GB

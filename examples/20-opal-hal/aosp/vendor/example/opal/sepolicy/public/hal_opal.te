@@ -1,0 +1,2 @@
+# hal_opal.te - the type of the service, visible from the policy of the vendor
+type hal_opal_service, protected_service, hal_service_type, service_manager_type;

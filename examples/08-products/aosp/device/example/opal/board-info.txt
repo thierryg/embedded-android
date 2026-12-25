@@ -1,0 +1,2 @@
+require board=opal
+require version-bootloader=OPAL-1.4

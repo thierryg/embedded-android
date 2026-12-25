@@ -1,0 +1,41 @@
+// Android.bp - the library opal in the tree of Android. Not compiled here: it needs the full tree.
+//
+// Modelled on device/sample/frameworks/PlatformLibrary. One module gives the library, its stubs
+// (org.example.opal.stubs), the signature files that "m checkapi" compares, and the XML file of
+// /product/etc/permissions that declares the shared library to the package manager.
+
+// [snippet:library]
+java_sdk_library {
+    name: "org.example.opal",
+    srcs: ["src/lib/**/*.java"],
+    api_packages: ["org.example.opal"],
+
+    // The library itself uses the system API; its own interface is public only.
+    sdk_version: "system_current",
+    public: {
+        enabled: true,
+    },
+    system: {
+        enabled: false,
+    },
+    test: {
+        enabled: false,
+    },
+    product_specific: true,
+
+    // Remove this line after the first release, when prebuilts/sdk or a filegroup
+    // "org.example.opal.api.public.latest" holds the released signature files.
+    unsafe_ignore_missing_latest_api: true,
+}
+
+// [/snippet]
+// The program of a partner inside the tree: it sees the stubs, not the implementation.
+android_app {
+    name: "OpalClient",
+    srcs: ["src/client/**/*.java"],
+    manifest: "AndroidManifest.xml",
+    sdk_version: "system_current",
+    libs: ["org.example.opal.stubs"],
+    uses_libs: ["org.example.opal"],
+    product_specific: true,
+}

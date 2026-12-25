@@ -1,0 +1,21 @@
+// ch04b-table.dot - the chunks of resources.arsc and the search of one identifier
+digraph table {
+    rankdir=TB; nodesep=0.25; ranksep=0.38;
+    node [fontname="Helvetica", fontsize=10, shape=box, style=filled, color="#555555", fillcolor="#dbe9f6", margin="0.09,0.05"];
+    edge [fontname="Helvetica", fontsize=10, color="#555555"];
+    id [label=<<b>0x7f 05 0000</b>>, fillcolor="#f8d7da"];
+    pkg [label="package 0x7f\norg.example.sample", fillcolor="#fff2cc"];
+    types [label="pool of the types\n..., 5: dimen, ..., 12: string", fillcolor="#e2f0d9"];
+    keys [label="pool of the names\n..., 4: margin, ..., 16: app_name", fillcolor="#e2f0d9"];
+    spec [label="type 5, specification\nentry 0 varies with:\nwidth, orientation"];
+    d [label="type 5, default\noffsets: 0, 16, 32"];
+    l [label="type 5, sw600dp-land\noffsets: 0, none, none"];
+    s [label="type 12, fr\noffsets: 0, none"];
+    v1 [label="name 4, dimension\n16dp", fillcolor="#eeeeee"]; v2 [label="name 4, dimension\n32dp", fillcolor="#eeeeee"];
+    v3 [label="name 16, string\n7", fillcolor="#eeeeee"];
+    pool [label="pool of the values\n..., 7: \"Exemple\"", fillcolor="#e2f0d9"];
+    {rank=same; types; pkg; keys;} {rank=same; spec; d; l; s;} {rank=same; v1; v2; v3; pool;}
+    id -> pkg [label=" 7f"]; types -> pkg [dir=back, style=dashed]; pkg -> keys [style=dashed];
+    pkg -> spec; pkg -> d [label=" 05"]; pkg -> l [label=" 05"]; pkg -> s;
+    d -> v1 [label=" 0000"]; l -> v2 [label=" 0000"]; s -> v3; v3 -> pool [style=dashed];
+}

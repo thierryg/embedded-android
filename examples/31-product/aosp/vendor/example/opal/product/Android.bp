@@ -1,0 +1,58 @@
+// Android.bp - the modules of the product partition of opal.
+
+runtime_resource_overlay {
+    name: "OpalFrameworkOverlay",
+    manifest: "framework-overlay/AndroidManifest.xml",
+    resource_dirs: ["framework-overlay/res"],
+    sdk_version: "current",
+    product_specific: true,
+}
+
+runtime_resource_overlay {
+    name: "OpalSettingsOverlay",
+    manifest: "settings-overlay/AndroidManifest.xml",
+    resource_dirs: ["settings-overlay/res"],
+    sdk_version: "current",
+    product_specific: true,
+}
+
+// [snippet:kiosk]
+android_app {
+    name: "OpalKiosk",
+    manifest: "kiosk/AndroidManifest.xml",
+    srcs: ["kiosk/src/**/*.java"],
+    resource_dirs: ["kiosk/res"],
+    sdk_version: "current",
+    product_specific: true,
+    // These packages are not installed when this one is.
+    overrides: [
+        "Launcher3",
+        "Launcher3QuickStep",
+    ],
+}
+
+// [/snippet]
+
+prebuilt_etc {
+    name: "opal-product-features",
+    src: "product/etc/permissions/opal-product.xml",
+    sub_dir: "permissions",
+    filename_from_src: true,
+    product_specific: true,
+}
+
+prebuilt_etc {
+    name: "opal-product-sysconfig",
+    src: "product/etc/sysconfig/opal-product.xml",
+    sub_dir: "sysconfig",
+    filename_from_src: true,
+    product_specific: true,
+}
+
+prebuilt_etc {
+    name: "opal-product-permissions",
+    src: "product/etc/default-permissions/opal-product.xml",
+    sub_dir: "default-permissions",
+    filename_from_src: true,
+    product_specific: true,
+}

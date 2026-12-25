@@ -1,0 +1,20 @@
+// ch31-overlay.dot - from the overlay package to the value that a program reads
+digraph overlay {
+  rankdir=TB; nodesep=0.3; ranksep=0.36;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style=filled, fillcolor="#eeeeee"];
+  edge [fontname="Helvetica", fontsize=9.5];
+  subgraph cluster_disk { label="Partitions"; fontname="Helvetica"; fontsize=10; color="#888888";
+    {rank=same; target; stat; mut}
+    target [label="framework-res.apk\nbool/config_x = false\nid 0x01110195"];
+    stat [label="/vendor/overlay, /product/overlay\nstatic overlays (isStatic)", fillcolor="#fff2cc"];
+    mut [label="mutable or fabricated overlays\n/data/system/overlays.xml: state", fillcolor="#fff2cc"]; }
+  idmap [label="idmap2: table of correspondence\n/data/resource-cache/...@idmap\n0x01110195 -> true", fillcolor="#e8e0f0"];
+  oms [label="OverlayManagerService\nin system_server", fillcolor="#e2f0d9"];
+  zygote [label="Zygote: AssetManager of the framework\nshared by all the processes", fillcolor="#dbe9f6"];
+  proc [label="A process\ngetResources().getBoolean(R.bool.config_x)", fillcolor="#dbe9f6"];
+  target -> idmap; stat -> idmap; mut -> idmap;
+  mut -> oms [style=dashed, label=" enable, order"];
+  idmap -> zygote [label=" static ones, at boot"];
+  zygote -> proc [label="fork"];
+  oms -> proc [label=" others: new list of paths,\nconfiguration change", style=dashed];
+}

@@ -1,0 +1,66 @@
+// Android.bp - the opal HAL: interface, two implementations, tests.
+
+aidl_interface {
+    name: "org.example.hardware.opal",
+    local_include_dir: "aidl",
+    srcs: ["aidl/org/example/hardware/opal/*.aidl"],
+    api_dir: "aidl/aidl_api/org.example.hardware.opal",
+    stability: "vintf",
+    vendor_available: true,
+    backend: {
+        cpp: { enabled: false },
+        java: { sdk_version: "module_current" },
+        rust: { enabled: true },
+    },
+    // Version 2 is in development. "m org.example.hardware.opal-freeze-api" freezes it.
+    versions_with_info: [{ version: "1", imports: [] }],
+}
+
+vintf_fragment {
+    name: "opal-default.xml",
+    src: ":opal-vintf-fragment",
+    vendor: true,
+}
+
+cc_defaults {
+    name: "opal_hal_defaults",
+    vendor: true,
+    relative_install_path: "hw",
+    init_rc: ["default/opal-default.rc"],
+    vintf_fragment_modules: ["opal-default.xml"],
+}
+
+cc_binary {
+    name: "org.example.hardware.opal-service",
+    defaults: ["opal_hal_defaults"],
+    srcs: ["default/service.cpp"],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    shared_libs: [
+        "libbinder_ndk", // never libbinder in the vendor partition
+        "org.example.hardware.opal-V2-ndk",
+    ],
+}
+
+// The same service in Rust. The product installs one of the two.
+rust_binary {
+    name: "org.example.hardware.opal-service.rust",
+    vendor: true,
+    relative_install_path: "hw",
+    stem: "org.example.hardware.opal-service",
+    init_rc: ["default/opal-default.rc"],
+    vintf_fragment_modules: ["opal-default.xml"],
+    srcs: ["rust/main.rs"],
+    rustlibs: [
+        "libbinder_rs",
+        "org.example.hardware.opal-V2-rust",
+    ],
+}
+
+cc_test {
+    name: "VtsHalOpalTargetTest",
+    srcs: ["vts/VtsHalOpalTargetTest.cpp"],
+    shared_libs: ["libbinder_ndk"],
+    static_libs: ["org.example.hardware.opal-V2-ndk"],
+    require_root: true,
+    test_suites: ["vts", "device-tests"],
+}

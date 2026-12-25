@@ -1,0 +1,20 @@
+// ch44a-chain.dot - from the build to the devices
+digraph chain {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.3, ranksep=0.33];
+  node [shape=box, style=filled, fontname="Helvetica", fontsize=11, fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=10];
+  build [label="m dist\nPRODUCT-target_files.zip\nimages + META/ (test keys)"];
+  sign [label="sign_target_files_apks\nsigned target_files", fillcolor="#fff2cc"];
+  keys [label="keys: platform, releasekey,\nAPEX, AVB (offline machine)", fillcolor="#f8d7da"];
+  arch [label="archive: keep it as long as\na device runs this build", shape=folder, fillcolor="#eeeeee"];
+  old [label="signed target_files\nof older builds", shape=folder, fillcolor="#eeeeee"];
+  img [label="img_from_target_files\nimages for the factory"];
+  full [label="ota_from_target_files\nfull package"];
+  inc [label="ota_from_target_files -i\nincremental packages"];
+  check [label="verification:\nsignature, laboratory devices", fillcolor="#e2f0d9"];
+  server [label="server, CDN\npackage + release description", fillcolor="#e8e0f0"];
+  dev [label="updater -> update_engine\non the device", fillcolor="#e8e0f0"];
+  build -> sign; keys -> sign [dir=back, style=dashed]; {rank=same; keys; sign}
+  sign -> arch; sign -> img; sign -> full; sign -> inc; old -> inc;
+  full -> check; inc -> check; check -> server [label="  1%, 10%, 100%"]; server -> dev;
+}

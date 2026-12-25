@@ -1,0 +1,31 @@
+/*
+ * opal.dts - how a board describes the opal device to Linux.
+ *
+ * On a product this node is an overlay in the dtbo partition, or a part of the device tree
+ * of the board. Here it is a complete tree, so that dtc can check it.
+ */
+/dts-v1/;
+
+/ {
+	#address-cells = <1>;
+	#size-cells = <1>;
+	compatible = "example,board";
+
+	intc: interrupt-controller@8000000 {
+		compatible = "arm,gic-v3";
+		reg = <0x08000000 0x10000>, <0x080a0000 0x100000>;
+		interrupt-controller;
+		#address-cells = <0>;
+		#interrupt-cells = <3>;
+	};
+
+	/* [snippet:node] */
+	opal@a000000 {
+		compatible = "example,opal";		/* chooses the driver */
+		reg = <0x0a000000 0x1000>;		/* its registers */
+		interrupt-parent = <&intc>;
+		interrupts = <0 42 4>;			/* SPI 42, active high */
+		example,period-us = <2000>;		/* read by opal_probe() */
+	};
+	/* [/snippet] */
+};

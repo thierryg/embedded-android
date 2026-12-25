@@ -1,0 +1,13 @@
+{
+  // Run by "atest" in this directory, and by the CI before each submission that changes a file here.
+  "presubmit": [
+    {
+      "name": "OpalProductTest",
+      "options": [ { "exclude-filter": "OpalBuild.*" } ]
+    }
+  ],
+  // Run after the submission, on the build for users.
+  "postsubmit": [
+    { "name": "OpalProductTest" }
+  ]
+}

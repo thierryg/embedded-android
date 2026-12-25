@@ -1,0 +1,39 @@
+// Android.bp - the same library in the tree of Android. Not compiled here: it needs the full tree.
+//
+// Modelled on system/logging/liblog/Android.bp. The file libopal.map.txt has three uses:
+// version script of the real library, stubs for other partitions, and stub for the NDK.
+
+cc_library_shared {
+    name: "libopal",
+    srcs: ["libopal.c"],
+    export_include_dirs: ["include"],
+    version_script: "libopal.map.txt",
+    // Code of the vendor partition links with a stub too (tag llndk of the map).
+    llndk: {
+        symbol_file: "libopal.map.txt",
+    },
+    // Stubs for the modules (APEX) that use the library from outside of its own module.
+    stubs: {
+        symbol_file: "libopal.map.txt",
+        versions: ["35"],
+    },
+}
+
+// [snippet:ndk]
+// Installed in the sysroot: usr/include/opal/opal.h
+ndk_headers {
+    name: "libopal_ndk_headers",
+    from: "include",
+    to: "opal",
+    srcs: ["include/opal.h"],
+    license: "NOTICE",
+}
+
+// One stub per API level and architecture: usr/lib/<triple>/<level>/libopal.so
+ndk_library {
+    name: "libopal",
+    symbol_file: "libopal.map.txt",
+    first_version: "33",
+    unversioned_until: "current",
+}
+// [/snippet]

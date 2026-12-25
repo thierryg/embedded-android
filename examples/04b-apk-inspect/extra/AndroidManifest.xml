@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml of a feature module: bundletool makes a split of it, which the store
+     delivers later, on demand. It has the package name of the base and its own code. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:dist="http://schemas.android.com/apk/distribution"
+    package="org.example.sample" split="extra" android:versionCode="7" android:isFeatureSplit="true">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="37" />
+    <dist:module dist:instant="false" dist:title="@string/app_name">
+        <dist:delivery>
+            <dist:on-demand />
+        </dist:delivery>
+        <dist:fusing dist:include="true" />
+    </dist:module>
+    <application>
+        <activity android:name="org.example.sample.extra.ExtraActivity" android:exported="true" />
+    </application>
+</manifest>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- strings.xml - the default texts, used when no better match exists. -->
+<resources>
+    <string name="app_name">Journal</string>
+    <string name="count">Touches: %1$d</string>
+    <string name="button">Touch me</string>
+</resources>

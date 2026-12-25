@@ -1,0 +1,2 @@
+# Kbuild - one module, meminfo_hook.o
+obj-m := meminfo_hook.o

@@ -1,0 +1,13 @@
+// ch14-users.dot - states of a user (UserController) and broadcasts sent at each step
+digraph users {
+    rankdir=LR; nodesep=0.35; ranksep=0.9;
+    node [fontname="Helvetica", fontsize=10, shape=box, style="filled,rounded", color="#555555", fillcolor="#dbe9f6"];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    boot [label="BOOTING", fillcolor="#eeeeee"];
+    locked [label="RUNNING_LOCKED\nonly DE storage", fillcolor="#fff2cc"];
+    unlocking [label="RUNNING_UNLOCKING\nCE key installed"];
+    unlocked [label="RUNNING_UNLOCKED\nall applications", fillcolor="#e2f0d9"];
+    boot -> locked [label="LOCKED_BOOT_\nCOMPLETED"];
+    locked -> unlocking [label="PIN, or no\nscreen lock"];
+    unlocking -> unlocked [label="USER_UNLOCKED,\nBOOT_COMPLETED"];
+}

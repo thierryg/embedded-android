@@ -1,0 +1,25 @@
+// ch06-pipeline.dot - the stages of a build and the files between them
+digraph pipeline {
+  rankdir=TB; nodesep=0.3; ranksep=0.32;
+  node [fontname="Helvetica", fontsize=11, shape=box, style="filled", fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=10];
+  m [label="m droid\nsoong_ui: locks out/, filters the environment", fillcolor="#fff2cc"];
+  mk [label="makefiles of the product\nbuild/release: flags", fillcolor="#eeeeee"];
+  pc [label="Product configuration (Kati)"];
+  vars [label="soong.PRODUCT.variables", shape=note, fillcolor="#e2f0d9"];
+  bp [label="Android.bp files\nglobs, environment", fillcolor="#eeeeee"];
+  soong [label="Analysis\nsoong_build"];
+  bnin [label="build.PRODUCT.ninja", shape=note, fillcolor="#e2f0d9"];
+  amk [label="Android.mk of vendors", fillcolor="#eeeeee"];
+  kati [label="Kati, only if the product\nis not \"Soong only\"", style="filled,dashed"];
+  knin [label="build-PRODUCT.ninja\npackage ninja file", shape=note, fillcolor="#e2f0d9"];
+  comb [label="combined-PRODUCT.ninja", shape=note, fillcolor="#e2f0d9"];
+  src [label="sources, prebuilts", fillcolor="#eeeeee"];
+  siso [label="Execution in a sandbox\nSiso (or Ninja, n2)"];
+  out [label="out/target/product/DEVICE\nstaging directories, images", shape=note, fillcolor="#e2f0d9"];
+  dist [label="dist: copies for the release\ntarget files, OTA, zips", style="filled,dashed"];
+  m -> pc; mk -> pc; pc -> vars; vars -> soong; bp -> soong; soong -> bnin;
+  soong -> kati [style=dashed, label=" Android-PRODUCT.mk"]; amk -> kati [style=dashed]; kati -> knin [style=dashed];
+  bnin -> comb; knin -> comb [style=dashed]; comb -> siso; src -> siso; siso -> out; out -> dist [style=dashed];
+  {rank=same; m; mk} {rank=same; vars; bp} {rank=same; bnin; kati; amk} {rank=same; comb; src}
+}

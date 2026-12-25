@@ -1,0 +1,6 @@
+// device/example/opal/overlay/Android.bp - settings of the framework for the board
+runtime_resource_overlay {
+    name: "OpalFrameworkOverlay",
+    product_specific: true, // /product/overlay/OpalFrameworkOverlay.apk
+    sdk_version: "current",
+}

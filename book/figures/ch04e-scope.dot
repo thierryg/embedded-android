@@ -1,0 +1,17 @@
+// ch04e-scope.dot - structured concurrency: cancellation goes down, failure goes up.
+digraph g {
+  rankdir=TB; nodesep=0.5; ranksep=0.5;
+  node [shape=box, style=filled, fontname="Helvetica", fontsize=11, fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=10];
+  caller [label="caller\nreceives the exception", fillcolor="#eeeeee"];
+  scope [label="coroutineScope\nwaits for all its children"];
+  slow [label="child \"slow\"\nawaitCancellation()", fillcolor="#fff2cc"];
+  broken [label="child \"broken\"\nthrows", fillcolor="#f8d7da"];
+  fin [label="finally:\nresources closed", fillcolor="#e2f0d9"];
+  caller -> scope [dir=none];
+  scope -> slow [label="2. cancel"];
+  scope -> broken [dir=none];
+  broken -> scope [label="1. failure", constraint=false];
+  slow -> fin [label="3."];
+  scope -> caller [label="4. rethrow", constraint=false];
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- values.xml - the values of the application itself -->
+<resources>
+    <string name="title">Opal</string>
+    <color name="default_led">#00aa55</color>
+    <integer name="led_count">1</integer>
+    <string name="server">https://opal.example.org</string>
+</resources>

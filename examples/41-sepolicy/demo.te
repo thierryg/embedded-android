@@ -1,0 +1,5 @@
+# demo.te - only for live.sh: the domain opald is started by runcon, with the shell as program.
+allow opald { shell_exec toolbox_exec }:file { entrypoint rx_file_perms };
+allow opald su:fd use;
+allow opald su:process sigchld;
+allow opald su:{ fifo_file unix_stream_socket } { getattr ioctl read write };

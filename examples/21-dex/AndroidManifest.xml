@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml - the package is only a container for classes.dex, it has no component. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.example.dex">
+    <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="37" />
+    <application android:label="dex" />
+</manifest>

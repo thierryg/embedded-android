@@ -1,0 +1,53 @@
+// vendor/example/opal/apex/Android.bp - the daemon and its files as one package that can be updated
+
+// [snippet:apex]
+apex {
+    name: "org.example.opal.hal",
+    manifest: "apex_manifest.json", // name and version
+    file_contexts: "file_contexts", // SELinux labels of the files inside
+    key: "org.example.opal.hal.key", // signs the file system image
+    certificate: ":org.example.opal.certificate", // signs the package, as for an APK
+    soc_specific: true, // /vendor/apex
+    updatable: false, // true for a module that is delivered outside of system updates
+    binaries: ["opald-apex"],
+    prebuilts: [
+        "opald.apex.rc",
+        "opald.apex.xml",
+    ],
+}
+
+apex_key {
+    name: "org.example.opal.hal.key",
+    public_key: "org.example.opal.hal.avbpubkey",
+    private_key: "org.example.opal.hal.pem",
+}
+
+// The same program as opald. Only the APEX contains it: installable is false.
+cc_binary {
+    name: "opald-apex",
+    stem: "opald",
+    srcs: ["//vendor/example/opal/native:opald-srcs"],
+    shared_libs: [
+        "libbinder_ndk",
+        "liblog",
+        "libopal",
+        "org.example.opal-V1-ndk",
+    ],
+    soc_specific: true,
+    installable: false,
+}
+
+prebuilt_etc {
+    name: "opald.apex.rc",
+    src: "opald.rc",
+    installable: false,
+}
+
+prebuilt_etc {
+    name: "opald.apex.xml",
+    src: "//vendor/example/opal/native:opald-manifest",
+    sub_dir: "vintf",
+    installable: false,
+}
+
+// [/snippet]

@@ -1,0 +1,30 @@
+# metalava.lock - metalava and the libraries that it loads: SHA-256, then group:artifact:version.
+# fetch-metalava.sh reads this list. All are open source, and come from
+# https://dl.google.com/dl/android/maven2 or https://repo1.maven.org/maven2.
+2e7d22aa79d10b870742d6d1c4bf30fe2e3dcd33375aecd3636a68d662558e86 com.android.tools.metalava:metalava:1.0.0-alpha16
+0c1f3f67f511b7949939f88c3abf5fc04ed48c22715aaa40e405fa7f2a4a0d19 com.android.tools.metalava:metalava-model:1.0.0-alpha16
+41566a13950df4213fdfbe488fad9f67c5b65a24712dac23df0e48fe8e16ae5a com.android.tools.metalava:metalava-model-psi:1.0.0-alpha16
+856620c0d2d12a2edc08a1ec5174d329801834403a184d65830df35c1cb9142f com.android.tools.metalava:metalava-model-source:1.0.0-alpha16
+df46deec777ea28ab5a46e85653d6b292597783a62be37470505b83f7cd69395 com.android.tools.metalava:metalava-model-text:1.0.0-alpha16
+5d30cce459be543ab1efe2d25d747ef61503608d3b3394e0f111f31b736b03a1 com.android.tools.metalava:metalava-model-turbine:1.0.0-alpha16
+6193c9ee7d9069b9375341dc2c7849b8da792b3fcab0b8573b85f609782f4f38 com.android.tools.metalava:metalava-reporter:1.0.0-alpha16
+4ec6a9163036699a296c8ae5a838c774eaa5b91fdc8f97cecbdf8f6d3ce14155 com.android.tools.external.com-intellij:intellij-core:32.4.0-alpha02
+f7605ecd8e5157f1df689951e0f200ff7ccb0b1443e8c4ab35a595cb1ccdc886 com.android.tools.external.com-intellij:kotlin-compiler:32.4.0-alpha02
+2dbfb703e0ddabe5fc1c963cdefeada39ebc73f293689e646358a949da60230f com.android.tools.external.org-jetbrains:uast:32.4.0-alpha02
+841c54451556d1eb60a7b4af2b9bf9b7f010f94bee270a48b26d43b6e9033396 com.android.tools:common:32.4.0-alpha02
+bb19a073144919e0ea01661fa06293d1ba2fbdcd38c5b4f0da91fea3ba8c5f42 com.android.tools.lint:lint:32.4.0-alpha02
+6a955b64f037d838ac433c4527d388f1cca5dbda04b73bd72f66483e8087b4c4 com.android.tools.lint:lint-api:32.4.0-alpha02
+e0dc185b81b923ad95a0c1a227a0154461116ceb3dbd60ab1310cc57a04a4e28 com.android.tools.lint:lint-checks:32.4.0-alpha02
+9e457a5bdb3e59428eab1e8b745db2362b4395131e31a346c7a1b74ccaf77a23 com.android.tools.lint:lint-gradle:32.4.0-alpha02
+e35ff7aa0a4b29660d58b0a667df7b543aa85f7f1dd462a1dd2b021a3a175a30 com.android.tools.build:manifest-merger:32.4.0-alpha02
+839fcec147704611a222159fa84e3e062f68eee80caa549ddd1222d5210a13df androidx.collection:collection-jvm:1.6.0
+a05edda10780764b0b9e88906cd35ab44feabbb159c51052cf32b633d129728b androidx.tracing:tracing-desktop:2.0.0-alpha08
+d76393b51268532ad120ed7a5f0cf7bf6877ee99a5b29905d26828f34d6a6197 androidx.tracing:tracing-wire-desktop:2.0.0-alpha08
+e003327a491671d612d787a5269188a7fb84c2f419f08f590a35a18e87c30817 com.github.ajalt.clikt:clikt-jvm:3.5.3
+b918c98a7e44dbe94ebd9fe3e40cddaadb5a93e6a78eb6008b42df237241e538 com.google.guava:guava:33.4.0-jre
+91adcd3dcf5fd9a16499934e7536a23d456692a0093e3d4fd52f138c3936348c com.fasterxml.jackson.core:jackson-annotations:2.15.0
+5b483f68fa9dd6aa37da37d1f79dd5c4b9464238f4f0660a242cb6b5c724950c com.fasterxml.jackson.core:jackson-core:2.15.0
+00c5a5d5ae71ac8e8d5b8da606841e2251c806355939cb5d51c4cdc6b644a0dc com.fasterxml.jackson.core:jackson-databind:2.15.0
+e3137c89b08d0c3d9f7dfeae11d5b941b310f5f7bfdea90063f29c0b3b1f6807 com.fasterxml.jackson.dataformat:jackson-dataformat-xml:2.15.0
+a8f728e2b8da5cd679ed940138a684891a165c7fdd95aede85e95aa0a004cb1e com.fasterxml.jackson.module:jackson-module-kotlin:2.15.0
+c48db4f8cd1bfd67f72d59255065fb41bfda43ca2942dac4d9deb897aa126ba4 org.jetbrains.kotlin:kotlin-reflect:2.2.10

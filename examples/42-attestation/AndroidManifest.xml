@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml - no component and no permission: a program started by "am instrument". -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.example.opal.attest">
+    <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="37" />
+    <application android:label="opal attest" />
+    <instrumentation android:name=".Main" android:targetPackage="org.example.opal.attest" />
+</manifest>

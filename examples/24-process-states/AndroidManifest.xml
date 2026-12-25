@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml - one component of each kind, all in one process. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.example.states">
+    <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="37" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <application android:label="States" android:name=".Life$App">
+        <activity android:name=".Life$Screen" android:exported="true" />
+        <service android:name=".Life$Work" android:exported="true"
+            android:foregroundServiceType="shortService" />
+        <receiver android:name=".Life$Beacon" android:exported="true" />
+        <provider android:name=".Life$Data" android:exported="true"
+            android:authorities="org.example.states" />
+    </application>
+</manifest>

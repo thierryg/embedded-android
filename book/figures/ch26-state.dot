@@ -1,0 +1,17 @@
+// ch26-state.dot - where the state of the packages is on the disk.
+digraph state {
+  rankdir=TB; nodesep=0.3; ranksep=0.4;
+  node [shape=box, style=filled, fontname="Helvetica", fontsize=10, margin="0.12,0.06"];
+  edge [fontname="Helvetica", fontsize=9];
+  images [label="/system, /vendor, /product...\napplications of the image", fillcolor="#e2f0d9"];
+  apex   [label="/apex/*/priv-app\napplications of modules", fillcolor="#e2f0d9"];
+  data   [label="/data/app\ninstalled applications", fillcolor="#fff2cc"];
+  pms [label="PackageManagerService\nmaps in memory, rebuilt at each boot", fillcolor="#dbe9f6"];
+  perm [label="permission service", fillcolor="#dbe9f6"];
+  packages [label="packages.xml\nUID, paths, signatures", fillcolor="#e8e0f0"];
+  restr [label="users/N/package-restrictions.xml\ndisabled, stopped, hidden", fillcolor="#e8e0f0"];
+  list [label="packages.list\nfor native programs", fillcolor="#e8e0f0"];
+  access [label="access.abx\npermissions, app ops", fillcolor="#e8e0f0"];
+  images -> pms; apex -> pms; data -> pms [label="scan"];
+  pms -> packages; pms -> restr; pms -> list; pms -> perm [dir=both]; perm -> access;
+}

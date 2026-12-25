@@ -1,0 +1,22 @@
+// ch40-checks.dot - the checks between an application and a resource
+digraph checks {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.35, ranksep=0.35];
+  node [shape=box, style=filled, fontname="Helvetica", fontsize=11, fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=10];
+  app [label="Application process\nUID 10126, no capability", fillcolor="#fff2cc"];
+  subgraph cluster_k { label="Kernel: every system call"; fontsize=11; style="rounded"; color="#888888";
+    sec [label="seccomp\nis the call in the list?"];
+    ns [label="mount namespace\ndoes the path exist here?"];
+    dac [label="UID, GID, mode, capability"];
+    mac [label="SELinux\nmay this domain do this\nto this type?"];
+  }
+  subgraph cluster_s { label="Framework: every Binder call"; fontsize=11; style="rounded"; color="#888888";
+    bnd [label="SELinux\nbinder call, service_manager find", fillcolor="#e2f0d9"];
+    perm [label="permission of the caller's UID", fillcolor="#e2f0d9"];
+    op [label="application operation\n(app op), user, role", fillcolor="#e2f0d9"];
+  }
+  file [label="file, device, socket", fillcolor="#eeeeee"];
+  svc [label="camera, location, contacts...", fillcolor="#eeeeee"];
+  app -> sec; sec -> ns -> dac -> mac -> file;
+  app -> bnd; bnd -> perm -> op -> svc;
+}

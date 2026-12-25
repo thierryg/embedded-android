@@ -1,0 +1,14 @@
+// vendor/example/opal/Android.bp - what applies to the whole project: license and visibility
+package {
+    // Every module of this directory and of its subdirectories is under this license ...
+    default_applicable_licenses: ["vendor_example_opal_license"],
+    // ... and can only be used from this project, unless it says otherwise.
+    default_visibility: ["//vendor/example/opal:__subpackages__"],
+}
+
+license {
+    name: "vendor_example_opal_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-Apache-2.0"],
+    license_text: ["LICENSE"],
+}

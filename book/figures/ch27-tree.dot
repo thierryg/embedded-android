@@ -1,0 +1,27 @@
+// ch27-tree.dot - the containers of the running device, from top to bottom
+digraph tree {
+  rankdir=TB; nodesep=0.2; ranksep=0.4;
+  node [fontname="Helvetica", fontsize=10, shape=box, style=filled, fillcolor="#eeeeee"];
+  dc [label="DisplayContent, display 0, 720x1348", fillcolor="#dbe9f6"];
+  {rank=same; wall; tda; ime; sys; mag}
+  wall [label="Wallpaper token\nlayer 1"];
+  tda [label="DefaultTaskDisplayArea\nlayer 2", fillcolor="#e2f0d9"];
+  ime [label="ImePlaceholder,\nImeContainer\nlayers 13, 14"];
+  sys [label="Leaves: status bar 15,\nshade 17, Taskbar 24"];
+  mag [label="Leaves above the\nmagnification\nlayers 32 to 36"];
+  dc -> wall; dc -> tda; dc -> ime; dc -> sys; dc -> mag;
+  {rank=same; home; t1; w1; w2; w3}
+  home [label="Task 1: home", fillcolor="#e2f0d9"];
+  t1 [label="Task: Settings", fillcolor="#e2f0d9"];
+  w1 [label="WindowState\nInputMethod", fillcolor="#f8d7da"];
+  w2 [label="WindowState\nStatusBar", fillcolor="#f8d7da"];
+  w3 [label="WindowState\nScreenDecorOverlay", fillcolor="#f8d7da"];
+  tda -> home; tda -> t1; ime -> w1; sys -> w2; mag -> w3;
+  {rank=same; a1; a2}
+  a1 [label="ActivityRecord\nQuickstepLauncher", fillcolor="#e2f0d9"];
+  a2 [label="ActivityRecord\nSettings", fillcolor="#e2f0d9"];
+  home -> a1; t1 -> a2;
+  {rank=same; v1; v2}
+  v1 [label="WindowState", fillcolor="#f8d7da"]; v2 [label="WindowState", fillcolor="#f8d7da"];
+  a1 -> v1; a2 -> v2;
+}

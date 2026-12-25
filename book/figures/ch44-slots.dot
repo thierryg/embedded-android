@@ -1,0 +1,19 @@
+// ch44-slots.dot - the life of the slot that receives an update
+digraph slots {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.45, ranksep=0.42];
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=11, fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=10];
+  old [label="successful\nthe slot that ran before", fillcolor="#eeeeee"];
+  unboot [label="unbootable\npriority 0: being written", fillcolor="#f8d7da"];
+  active [label="active, not successful\npriority 15, tries left > 0", fillcolor="#fff2cc"];
+  good [label="active, successful", fillcolor="#e2f0d9"];
+  merged [label="active, successful, merged\nthe other slot is unbootable", fillcolor="#e2f0d9"];
+  back [label="the bootloader starts\nthe old slot", fillcolor="#f8d7da"];
+  old -> unboot [label="  DownloadAction:\l  setSlotAsUnbootable()\l"];
+  unboot -> active [label="  PostinstallRunnerAction:\l  setActiveBootSlot()\l"];
+  active -> active [label="  a start that fails:\l  tries left - 1\l"];
+  active -> good [label="  /data is committed:\l  markBootSuccessful()\l"];
+  active -> back [label="  no try left\l"];
+  good -> merged [label="  the merge ends\l"];
+  merged -> old [label="  next update, seen from the other slot  ", style=dashed, constraint=false];
+}

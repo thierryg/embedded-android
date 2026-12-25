@@ -1,0 +1,23 @@
+// ch15-repair.dot - where to look when a device does not start
+digraph repair {
+    rankdir=TB; nodesep=0.3; ranksep=0.28;
+    node [fontname="Helvetica", fontsize=10, shape=diamond, style=filled, fillcolor="#fff2cc", color="#555555"];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    usb [label="Does fastboot\nanswer?"];
+    kern [label="Kernel messages on\nthe console or in pstore?"];
+    second [label="\"init second\nstage started\"?"];
+    adb [label="Does adb\nanswer?"];
+    zyg [label="boot_progress_start\nin the log?"];
+    node [shape=box, style="filled,rounded", fillcolor="#dbe9f6"];
+    a [label="Boot ROM, power, first loader:\nrecovery mode of the chip", fillcolor="#f8d7da"];
+    b [label="Bootloader: slot, vbmeta,\nkernel or DTB format"];
+    c [label="First stage: modules, fstab,\nsuper, verity, SELinux policy"];
+    d [label="init scripts, USB, keystore,\n/data, APEXes"];
+    e [label="odsign, HALs,\nwait_for_prop"];
+    f [label="system_server, SystemUI,\nfirst window", fillcolor="#e2f0d9"];
+    usb -> a [label="no"]; usb -> kern [label="yes"];
+    kern -> b [label="no"]; kern -> second [label="yes"];
+    second -> c [label="no"]; second -> adb [label="yes"];
+    adb -> d [label="no"]; adb -> zyg [label="yes"];
+    zyg -> e [label="no"]; zyg -> f [label="yes"];
+}

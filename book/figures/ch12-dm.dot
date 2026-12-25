@@ -1,0 +1,17 @@
+// ch12-dm.dot - from the partition super to a mounted /system
+digraph dm {
+    rankdir=BT; nodesep=0.3; ranksep=0.28;
+    node [fontname="Helvetica", fontsize=10, shape=box, style="filled,rounded", color="#555555"];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    super [label="/dev/block/by-name/super\n(one physical partition)", fillcolor="#eeeeee"];
+    meta [label="LP metadata: list of\nlogical partitions and extents", fillcolor="#fff2cc"];
+    vbmeta [label="vbmeta_system: root hash, salt,\nsigned", fillcolor="#fff2cc"];
+    cow [label="Copy-on-write data of an update\n(only after an OTA)", fillcolor="#e8e0f0", style="filled,rounded,dashed"];
+    lin [label="dm-1  system_a\ndm-linear: maps extents of super", fillcolor="#dbe9f6"];
+    snap [label="snapshot served by snapuserd\n(only during an update)", fillcolor="#e8e0f0", style="filled,rounded,dashed"];
+    ver [label="dm-9  system-verity\ndm-verity: checks each 4 KB block", fillcolor="#dbe9f6"];
+    fs [label="EROFS mounted on /system,\nwhich then becomes /", fillcolor="#e2f0d9"];
+    super -> lin; meta -> lin [style=dashed]; lin -> ver -> fs; vbmeta -> ver [style=dashed];
+    lin -> snap [style=dashed]; cow -> snap [style=dashed]; snap -> ver [style=dashed];
+    { rank=same; super; meta; }
+}

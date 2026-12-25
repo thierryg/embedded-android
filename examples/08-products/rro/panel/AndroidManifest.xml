@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml - the target: a package whose resources may be replaced -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.example.opal.panel">
+    <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="37" />
+    <application android:hasCode="false" android:label="@string/title" />
+</manifest>

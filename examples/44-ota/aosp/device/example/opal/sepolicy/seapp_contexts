@@ -1,0 +1,2 @@
+# seapp_contexts - the updater, signed by the platform certificate, runs in its own domain
+user=_app seinfo=platform isPrivApp=true name=org.example.opal.updater domain=opal_updater type=privapp_data_file levelFrom=user

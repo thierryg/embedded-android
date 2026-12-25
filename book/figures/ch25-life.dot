@@ -1,0 +1,23 @@
+// ch25-life.dot - what the system does as free memory goes down.
+digraph life {
+  rankdir=TB; nodesep=0.3; ranksep=0.32;
+  node [shape=box, style=filled, fontname="Helvetica", fontsize=10, margin="0.12,0.06"];
+  edge [fontname="Helvetica", fontsize=9];
+  app   [label="malloc(), new, mmap()\nreserves addresses only", fillcolor="#dbe9f6"];
+  fault [label="first write: page fault\nthe kernel gives a page", fillcolor="#dbe9f6"];
+  free  [label="free memory", fillcolor="#e2f0d9"];
+  kswapd [label="kswapd: clean file pages are dropped,\nanonymous pages are compressed (zram)", fillcolor="#fff2cc"];
+  direct [label="direct reclaim: the program\nthat asks must clean by itself", fillcolor="#fff2cc"];
+  lmkd  [label="lmkd kills the process with\nthe highest oom_score_adj", fillcolor="#f8d7da"];
+  oom   [label="OOM killer of the kernel", fillcolor="#f8d7da"];
+  ams   [label="activity manager: cached processes\nare compacted, then frozen", fillcolor="#e8e0f0"];
+  limit [label="memory limiter: this\napplication is over its limit", fillcolor="#e8e0f0"];
+  app -> fault -> free;
+  free -> kswapd [label="below the watermark \"low\""];
+  kswapd -> direct [label="below \"min\""];
+  kswapd -> lmkd [label="stalls measured by PSI"];
+  direct -> lmkd;
+  direct -> oom [label="nothing left"];
+  ams -> kswapd [style=dashed, label="less work for"];
+  limit -> direct [style=dashed, label="only in its cgroup"];
+}

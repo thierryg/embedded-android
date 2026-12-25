@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- defaults.xml - read once, when a user is created. -->
+<resources>
+    <!-- The screen stays on for 10 minutes. -->
+    <integer name="def_screen_off_timeout">600000</integer>
+</resources>

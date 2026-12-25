@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- org.example.opal.led.xml - declares a feature: PackageManager.hasSystemFeature("org.example.opal.led") -->
+<permissions>
+    <feature name="org.example.opal.led" version="1" />
+</permissions>

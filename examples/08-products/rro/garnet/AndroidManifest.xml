@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml - the overlay: no code, only a target and values -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.example.opal.panel.garnet">
+    <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="37" />
+    <application android:hasCode="false" android:label="Garnet theme" />
+    <overlay
+        android:targetPackage="org.example.opal.panel"
+        android:targetName="PanelTheme"
+        android:category="org.example.opal.theme" />
+</manifest>

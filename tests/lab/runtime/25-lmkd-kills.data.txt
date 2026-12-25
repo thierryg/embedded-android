@@ -1,0 +1,50 @@
+19:03:19.191 995 126764 com.android.provision | low watermark is breached
+19:03:19.206 995 94816 com.android.photopicker | low watermark is breached
+19:03:19.431 995 94272 com.android.keychain | low watermark is breached and swap is low (214224kB < 224744kB)
+19:03:19.437 985 94920 com.android.localtransport | low watermark is breached and swap is low (216424kB < 224744kB)
+19:03:19.572 985 92900 com.android.carrierconfig | low watermark is breached and swap is low (207264kB < 224744kB)
+19:03:20.021 985 88284 com.android.quicksearchbox | low watermark is breached and swap is low (177724kB < 224744kB)
+19:03:20.032 975 91120 com.android.printspooler | low watermark is breached and swap is low (180328kB < 224744kB)
+19:03:20.042 975 93752 com.android.managedprovisioning | low watermark is breached and swap is low (182028kB < 224744kB)
+19:03:20.088 975 89352 com.android.traceur | low watermark is breached and swap is low (178788kB < 224744kB)
+19:03:20.292 965 79928 .adservices | low watermark is breached
+19:03:20.907 965 78716 com.android.camera2 | low watermark is breached and swap is low (212168kB < 224744kB)
+19:03:20.913 965 76384 com.android.devicediagnostics | low watermark is breached and swap is low (213768kB < 224744kB)
+19:03:21.103 955 74108 com.android.dynsystem | low watermark is breached and swap is low (200688kB < 224744kB)
+19:03:21.120 955 75556 com.android.dynsystem:dynsystem | low watermark is breached and swap is low (204088kB < 224744kB)
+19:03:21.273 955 75652 com.android.federatedcompute.services | low watermark is breached and swap is low (195920kB < 224744kB)
+19:03:21.401 950 142120 com.android.settings | low watermark is breached and swap is low (193408kB < 224744kB)
+19:03:21.414 945 87960 com.android.statementservice | low watermark is breached and swap is low (194208kB < 224744kB)
+19:03:21.444 945 77224 com.android.healthconnect.controller | low watermark is breached and swap is low (186444kB < 224744kB)
+19:03:21.459 945 78068 com.android.carrierdefaultapp | device is not responding
+19:03:21.772 940 129752 com.android.dialer | low watermark is breached
+19:03:22.088 935 75068 com.android.ondevicepersonalization.services | low watermark is breached
+19:03:22.321 935 77576 com.android.imsserviceentitlement | low watermark is breached
+19:03:22.467 935 74464 com.android.packageinstaller | device is not responding
+19:03:22.781 930 119876 com.android.contacts | low watermark is breached
+19:03:23.225 925 65740 com.android.cellbroadcastreceiver | low watermark is breached
+19:03:23.508 925 72276 com.android.cellbroadcastreceiver.module | device is not responding
+19:03:23.680 925 67444 com.android.externalstorage | low watermark is breached and swap is low (200332kB < 224744kB)
+19:03:23.953 920 95828 com.android.calendar | low watermark is breached and swap is low (192308kB < 224744kB)
+19:03:23.964 915 65140 com.android.shell | low watermark is breached and swap is low (195916kB < 224744kB)
+19:03:24.268 915 64240 com.android.rkpdapp | low watermark is breached and swap is low (216552kB < 224744kB)
+19:03:24.276 915 63652 android.process.media | low watermark is breached and swap is low (219252kB < 224744kB)
+19:03:24.744 910 85188 com.android.messaging | low watermark is breached and swap is low (213164kB < 224744kB)
+19:03:25.171 905 55572 com.android.documentsui | low watermark is breached and swap is low (203368kB < 224744kB)
+19:03:25.309 905 50788 com.android.providers.calendar | low watermark is breached and swap is low (183216kB < 224744kB)
+19:03:25.341 905 54128 android.process.acore | low watermark is breached and swap is low (180816kB < 224744kB)
+19:03:25.364 900 75400 com.android.gallery3d | low watermark is breached and swap is low (176828kB < 224744kB)
+19:03:25.378 900 100496 com.android.permissioncontroller | low watermark is breached and swap is low (185028kB < 224744kB)
+19:03:26.203 700 78044 com.android.deskclock | low watermark is breached and swap is low (134376kB < 224744kB)
+19:03:26.252 201 55532 com.android.inputmethod.latin | low watermark is breached and swap is low (133684kB < 224744kB)
+19:03:26.283 200 49088 com.android.google.gce.gceservice | device is not responding
+19:03:26.308 100 42124 android.ext.services | min watermark is breached and swap is low (185664kB < 224744kB)
+19:03:26.330 100 40892 com.google.android.telephony.satellite | min watermark is breached even after kill
+19:03:26.382 0 102928 com.android.launcher3 | min watermark is breached even after kill
+19:03:26.620 0 76036 com.android.launcher3 | min watermark is breached and swap is low (219296kB < 224744kB)
+19:03:26.745 0 99960 com.android.launcher3 | min watermark is breached and swap is low (223668kB < 224744kB)
+19:03:26.855 0 107580 com.android.launcher3 | min watermark is breached and swap is low (218564kB < 224744kB)
+19:03:27.283 0 161020 com.android.launcher3 | device is not responding
+19:03:28.296 0 190372 com.android.launcher3 | device is not responding
+19:03:29.299 0 98944 com.android.launcher3 | device is not responding
+19:03:30.192 0 38476 com.android.launcher3 | device is low on swap (132kB < 224744kB) and thrashing (308%)

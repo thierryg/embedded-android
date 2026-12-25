@@ -1,0 +1,18 @@
+// ch10c-ndk.dot - two trees make one NDK
+digraph ndk {
+  rankdir=TB; nodesep=0.3; ranksep=0.4; compound=true;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style="filled", fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=9.5];
+  subgraph cluster_p { label="Platform tree"; fontname="Helvetica"; fontsize=11; color="#888888";
+    map [label="libfoo.map.txt\nndk_library"]; hdr [label="headers\nndk_headers"];
+    gen [label="ndkstubgen:\nfoo.c + version script", fillcolor="#fff2cc"];
+    tar [label="ndk_platform.tar.bz2\nstubs for each level, headers", fillcolor="#e2f0d9"];
+    map -> gen -> tar; hdr -> tar; }
+  subgraph cluster_n { label="NDK tree (branch master-ndk)"; fontname="Helvetica"; fontsize=11; color="#888888";
+    clang [label="clang, lld, lldb\nprebuilt binaries"]; sys [label="prebuilts/ndk/platform\nthe sysroot"];
+    more [label="libc++, simpleperf, shader tools,\nndk-build, CMake toolchain file"];
+    chk [label="checkbuild.py", fillcolor="#fff2cc"];
+    out [label="android-ndk-rNN\none toolchain for all levels and ABIs", fillcolor="#e2f0d9"];
+    clang -> chk; sys -> chk; more -> chk; chk -> out; }
+  tar -> sys [label=" update-sysroot"];
+}

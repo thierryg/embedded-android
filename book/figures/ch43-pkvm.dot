@@ -1,0 +1,19 @@
+// ch43-pkvm.dot - chapter 43: the three levels of an arm64 device with pKVM and a protected VM
+digraph pkvm {
+    rankdir=TB; nodesep=0.18; ranksep=0.35; compound=true; newrank=true;
+    node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=10, fillcolor="#dbe9f6", color="#555555", height=0.3];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    subgraph cluster_host { label="Android (the host)"; fontname="Helvetica"; fontsize=10; color="#999999"; style=rounded;
+        app [label="application,\nsystem_server..."]; cros [label="crosvm:\nvirtual disks, vsock"]; hk [label="kernel of Android, KVM", fillcolor="#e2f0d9"]; }
+    subgraph cluster_vm { label="protected virtual machine"; fontname="Helvetica"; fontsize=10; color="#999999"; style=rounded;
+        pay [label="payload of the application", fillcolor="#fff2cc"]; mgr [label="microdroid_manager", fillcolor="#fff2cc"];
+        gk [label="kernel of the guest", fillcolor="#fff2cc"]; fw [label="pvmfw: verifies the kernel", fillcolor="#fff2cc"]; }
+    subgraph cluster_tee { label="secure world"; fontname="Helvetica"; fontsize=10; color="#999999"; style=rounded;
+        ta [label="KeyMint, Secretkeeper", fillcolor="#e8e0f0"]; tk [label="TEE kernel", fillcolor="#e8e0f0"]; }
+    hyp [label="pKVM (EL2): gives each page of memory to one owner", fillcolor="#f8d7da", width=5];
+    mon [label="secure monitor (EL3)", fillcolor="#eeeeee", width=2];
+    { rank=same; app; pay; ta; }
+    app -> cros; cros -> hk; pay -> mgr [dir=none]; mgr -> gk; gk -> fw [dir=none];
+    cros -> pay [dir=both, label="vsock", constraint=false, style=dashed];
+    hk -> hyp; fw -> hyp; ta -> tk; tk -> mon; hyp -> mon;
+}

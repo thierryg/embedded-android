@@ -1,0 +1,3 @@
+# file_contexts - labels of the opal driver, in a directory of BOARD_VENDOR_SEPOLICY_DIRS.
+/dev/opal                                           u:object_r:opal_device:s0
+/sys/devices/platform/opal\.0(/.*)?                 u:object_r:sysfs_opal:s0

@@ -1,0 +1,22 @@
+// ch54-decision.dot - the questions that decide, in the order in which they eliminate.
+digraph g {
+  rankdir=TB; nodesep=0.35; ranksep=0.38;
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=11, fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=10];
+  q1 [label="Must it run applications that others publish?"];
+  q2 [label="Less than 64 MB of memory, or a battery for years?"];
+  q3 [label="Does the supplier of the processor maintain\nAndroid, or Linux, for the life of the product?"];
+  q4 [label="Several applications, media, users,\nor a team that knows Android?"];
+  q5 [label="Hard deadlines or a safety function too?"];
+  gms [label="Android, certified\nif Google applications", fillcolor="#e2f0d9"];
+  rtos [label="RTOS", fillcolor="#fff2cc"];
+  one [label="Take the one that\nis maintained", fillcolor="#eeeeee"];
+  aosp [label="AOSP", fillcolor="#e2f0d9"];
+  lin [label="Yocto, Buildroot,\nor Debian", fillcolor="#e8e0f0"];
+  hyb [label="Add a second system:\nRTOS on another core,\nor a hypervisor", fillcolor="#f8d7da"];
+  q1 -> gms [label="yes"]; q1 -> q2 [label="no"];
+  q2 -> rtos [label="yes"]; q2 -> q3 [label="no"];
+  q3 -> one [label="only one"]; q3 -> q4 [label="both"];
+  q4 -> aosp [label="yes"]; q4 -> lin [label="no"];
+  aosp -> q5 [style=dashed]; lin -> q5 [style=dashed]; q5 -> hyb [label="yes"];
+}

@@ -1,0 +1,333 @@
+12-24 17:40:59.669   403   403 I servicemanager: Caller(pid=622,uid=1013,sid=u:r:hal_drm_clearkey_aidl:s0) Could not find android.hardware.drm.IDecryptFactory/clearkey in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:41:00.073   592   592 I boot_progress_start: 6694
+12-24 17:41:00.548   403   403 I servicemanager: Caller(pid=739,uid=0,sid=u:r:storaged:s0) Could not find android.hardware.health.IHealth/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:41:00.657   403   403 I servicemanager: Caller(pid=760,uid=0,sid=u:r:usbd:s0) Could not find android.hardware.usb.gadget.IUsbGadget/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:41:01.357   592   592 I boot_progress_preload_start: 7978
+12-24 17:41:02.701   592   592 I boot_progress_preload_end: 9321
+12-24 17:41:02.942   856   856 I boot_progress_system_run: 9562
+12-24 17:41:03.353   856   856 I boot_progress_pms_start: 9974
+12-24 17:41:03.518   856   856 I boot_progress_pms_system_scan_start: 10139
+12-24 17:41:04.373   856   856 I boot_progress_pms_data_scan_start: 10994
+12-24 17:41:04.377   856   856 I boot_progress_pms_scan_end: 10998
+12-24 17:41:04.553   856   856 I boot_progress_pms_ready: 11173
+12-24 17:41:04.736   403   403 I servicemanager: Caller(pid=856,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.health.IHealth/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:41:04.719   856   856 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:41:04.719   856   856 E AndroidRuntime: java.lang.RuntimeException: Failed to start service com.android.server.BatteryService: onStart threw an exception
+12-24 17:41:04.719   856   856 E AndroidRuntime: Caused by: java.util.NoSuchElementException: IHealth service instance default isn't available. Perhaps no permission?
+12-24 17:41:04.855     1     1 I init    : Service 'zygote' (pid 592) received SIGKILL
+12-24 17:41:05.174   946   946 I boot_progress_start: 11795
+12-24 17:41:05.445   946   946 I boot_progress_preload_start: 12066
+12-24 17:41:06.110   946   946 I boot_progress_preload_end: 12731
+12-24 17:41:06.334  1023  1023 I boot_progress_system_run: 12955
+12-24 17:41:06.624  1023  1023 I boot_progress_pms_start: 13244
+12-24 17:41:06.747  1023  1023 I boot_progress_pms_system_scan_start: 13367
+12-24 17:41:08.062  1023  1023 I boot_progress_pms_data_scan_start: 14682
+12-24 17:41:08.091  1023  1023 I boot_progress_pms_scan_end: 14712
+12-24 17:41:08.387  1023  1023 I boot_progress_pms_ready: 15007
+12-24 17:41:08.595   403   403 I servicemanager: Caller(pid=1023,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.health.IHealth/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:41:08.584  1023  1023 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:41:08.584  1023  1023 E AndroidRuntime: java.lang.RuntimeException: Failed to start service com.android.server.BatteryService: onStart threw an exception
+12-24 17:41:08.584  1023  1023 E AndroidRuntime: Caused by: java.util.NoSuchElementException: IHealth service instance default isn't available. Perhaps no permission?
+12-24 17:41:08.784     1     1 I init    : Service 'zygote' (pid 946) received SIGKILL
+12-24 17:41:10.779  1112  1112 I boot_progress_start: 17399
+12-24 17:41:11.220  1112  1112 I boot_progress_preload_start: 17841
+12-24 17:41:12.086  1112  1112 I boot_progress_preload_end: 18707
+12-24 17:41:12.303  1183  1183 I boot_progress_system_run: 18924
+12-24 17:41:12.590  1183  1183 I boot_progress_pms_start: 19211
+12-24 17:41:12.711  1183  1183 I boot_progress_pms_system_scan_start: 19331
+12-24 17:41:13.554  1183  1183 I boot_progress_pms_data_scan_start: 20175
+12-24 17:41:13.558  1183  1183 I boot_progress_pms_scan_end: 20179
+12-24 17:41:13.641  1183  1183 I boot_progress_pms_ready: 20262
+12-24 17:41:13.702  1183  1183 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:41:13.702  1183  1183 E AndroidRuntime: java.lang.RuntimeException: Failed to start service com.android.server.BatteryService: onStart threw an exception
+12-24 17:41:13.702  1183  1183 E AndroidRuntime: Caused by: java.util.NoSuchElementException: IHealth service instance default isn't available. Perhaps no permission?
+12-24 17:41:13.725   403   403 I servicemanager: Caller(pid=1183,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.health.IHealth/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:41:13.810     1     1 I init    : Service 'zygote' (pid 1112) received SIGKILL
+12-24 17:41:15.632  1268  1268 I boot_progress_start: 22252
+12-24 17:41:15.984  1268  1268 I boot_progress_preload_start: 22605
+12-24 17:41:16.506  1268  1268 I boot_progress_preload_end: 23126
+12-24 17:41:16.685  1342  1342 I boot_progress_system_run: 23306
+12-24 17:41:16.964  1342  1342 I boot_progress_pms_start: 23585
+12-24 17:41:17.187  1342  1342 I boot_progress_pms_system_scan_start: 23808
+12-24 17:41:18.671  1342  1342 I boot_progress_pms_data_scan_start: 25292
+12-24 17:41:18.681  1342  1342 I boot_progress_pms_scan_end: 25301
+12-24 17:41:18.869  1342  1342 I boot_progress_pms_ready: 25490
+12-24 17:41:19.072   403   403 I servicemanager: Caller(pid=1342,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.health.IHealth/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:41:19.053  1342  1342 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:41:19.053  1342  1342 E AndroidRuntime: java.lang.RuntimeException: Failed to start service com.android.server.BatteryService: onStart threw an exception
+12-24 17:41:19.053  1342  1342 E AndroidRuntime: Caused by: java.util.NoSuchElementException: IHealth service instance default isn't available. Perhaps no permission?
+12-24 17:41:19.308     1     1 I init    : Service 'zygote' (pid 1268) received SIGKILL
+12-24 17:41:20.845  1425  1425 I boot_progress_start: 27465
+12-24 17:41:21.105  1425  1425 I boot_progress_preload_start: 27726
+12-24 17:41:21.972  1425  1425 I boot_progress_preload_end: 28592
+12-24 17:41:22.266  1495  1495 I boot_progress_system_run: 28886
+12-24 17:41:22.689  1495  1495 I boot_progress_pms_start: 29309
+12-24 17:41:22.977  1495  1495 I boot_progress_pms_system_scan_start: 29597
+12-24 17:41:24.310  1495  1495 I boot_progress_pms_data_scan_start: 30930
+12-24 17:41:24.324  1495  1495 I boot_progress_pms_scan_end: 30945
+12-24 17:41:24.619  1495  1495 I boot_progress_pms_ready: 31240
+12-24 17:41:24.881   403   403 I servicemanager: Caller(pid=1495,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.health.IHealth/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:41:24.861  1495  1495 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:41:24.861  1495  1495 E AndroidRuntime: java.lang.RuntimeException: Failed to start service com.android.server.BatteryService: onStart threw an exception
+12-24 17:41:24.861  1495  1495 E AndroidRuntime: Caused by: java.util.NoSuchElementException: IHealth service instance default isn't available. Perhaps no permission?
+12-24 17:41:25.067     1     1 I init    : Service 'zygote' (pid 1425) received SIGKILL
+12-24 17:41:25.581  1582  1582 I boot_progress_start: 32202
+12-24 17:41:25.912  1582  1582 I boot_progress_preload_start: 32532
+12-24 17:41:27.144  1582  1582 I boot_progress_preload_end: 33765
+12-24 17:41:27.501  1653  1653 I boot_progress_system_run: 34122
+12-24 17:41:28.119  1653  1653 I boot_progress_pms_start: 34740
+12-24 17:41:28.391  1653  1653 I boot_progress_pms_system_scan_start: 35012
+12-24 17:41:29.481  1653  1653 I boot_progress_pms_data_scan_start: 36102
+12-24 17:41:29.512  1653  1653 I boot_progress_pms_scan_end: 36133
+12-24 17:41:29.709  1653  1653 I boot_progress_pms_ready: 36330
+12-24 17:41:29.991   403   403 I servicemanager: Caller(pid=1653,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.health.IHealth/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:41:29.977  1653  1653 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:41:29.977  1653  1653 E AndroidRuntime: java.lang.RuntimeException: Failed to start service com.android.server.BatteryService: onStart threw an exception
+12-24 17:41:29.977  1653  1653 E AndroidRuntime: Caused by: java.util.NoSuchElementException: IHealth service instance default isn't available. Perhaps no permission?
+12-24 17:41:30.231     1     1 I init    : Service 'zygote' (pid 1582) received SIGKILL
+12-24 17:41:30.581  1741  1741 I boot_progress_start: 37201
+12-24 17:41:30.824  1741  1741 I boot_progress_preload_start: 37445
+12-24 17:41:31.765  1741  1741 I boot_progress_preload_end: 38386
+12-24 17:41:32.075  1811  1811 I boot_progress_system_run: 38696
+12-24 17:41:32.629  1811  1811 I boot_progress_pms_start: 39250
+12-24 17:41:32.951  1811  1811 I boot_progress_pms_system_scan_start: 39572
+12-24 17:41:34.295  1811  1811 I boot_progress_pms_data_scan_start: 40916
+12-24 17:41:34.308  1811  1811 I boot_progress_pms_scan_end: 40929
+12-24 17:41:34.547  1811  1811 I boot_progress_pms_ready: 41168
+12-24 17:41:34.768  1811  1811 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:41:34.768  1811  1811 E AndroidRuntime: java.lang.RuntimeException: Failed to start service com.android.server.BatteryService: onStart threw an exception
+12-24 17:41:34.768  1811  1811 E AndroidRuntime: Caused by: java.util.NoSuchElementException: IHealth service instance default isn't available. Perhaps no permission?
+12-24 17:41:34.789   403   403 I servicemanager: Caller(pid=1811,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.health.IHealth/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:41:34.971     1     1 I init    : Service 'zygote' (pid 1741) received SIGKILL
+12-24 17:41:35.921  1900  1900 I boot_progress_start: 42542
+12-24 17:41:36.329  1900  1900 I boot_progress_preload_start: 42950
+12-24 17:41:39.254  1900  1900 I boot_progress_preload_end: 45874
+12-24 17:41:39.849  1978  1978 I boot_progress_system_run: 46467
+12-24 17:41:40.537  1978  1978 I boot_progress_pms_start: 47158
+12-24 17:41:40.825  1978  1978 I boot_progress_pms_system_scan_start: 47445
+12-24 17:41:42.160  1978  1978 I boot_progress_pms_data_scan_start: 48781
+12-24 17:41:42.176  1978  1978 I boot_progress_pms_scan_end: 48796
+12-24 17:41:42.396  1978  1978 I boot_progress_pms_ready: 49017
+12-24 17:41:42.649   403   403 I servicemanager: Caller(pid=1978,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.health.IHealth/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:41:42.632  1978  1978 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:41:42.632  1978  1978 E AndroidRuntime: java.lang.RuntimeException: Failed to start service com.android.server.BatteryService: onStart threw an exception
+12-24 17:41:42.632  1978  1978 E AndroidRuntime: Caused by: java.util.NoSuchElementException: IHealth service instance default isn't available. Perhaps no permission?
+12-24 17:41:42.827     1     1 I init    : Service 'zygote' (pid 1900) received SIGKILL
+12-24 17:41:43.458  2066  2066 I boot_progress_start: 50079
+12-24 17:41:43.743  2066  2066 I boot_progress_preload_start: 50364
+12-24 17:41:44.775  2066  2066 I boot_progress_preload_end: 51395
+12-24 17:41:45.047  2140  2140 I boot_progress_system_run: 51668
+12-24 17:41:45.500  2140  2140 I boot_progress_pms_start: 52121
+12-24 17:41:45.705  2140  2140 I boot_progress_pms_system_scan_start: 52326
+12-24 17:41:46.736  2140  2140 I boot_progress_pms_data_scan_start: 53356
+12-24 17:41:46.740  2140  2140 I boot_progress_pms_scan_end: 53360
+12-24 17:41:46.853  2140  2140 I boot_progress_pms_ready: 53473
+12-24 17:41:47.009   403   403 I servicemanager: Caller(pid=2140,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.health.IHealth/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:41:46.988  2140  2140 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:41:46.988  2140  2140 E AndroidRuntime: java.lang.RuntimeException: Failed to start service com.android.server.BatteryService: onStart threw an exception
+12-24 17:41:46.988  2140  2140 E AndroidRuntime: Caused by: java.util.NoSuchElementException: IHealth service instance default isn't available. Perhaps no permission?
+12-24 17:41:47.249     1     1 I init    : Service 'zygote' (pid 2066) received SIGKILL
+12-24 17:41:48.222  2223  2223 I boot_progress_start: 54843
+12-24 17:41:48.743  2223  2223 I boot_progress_preload_start: 55364
+12-24 17:41:49.983  2223  2223 I boot_progress_preload_end: 56603
+12-24 17:41:50.312  2297  2297 I boot_progress_system_run: 56933
+12-24 17:41:50.768  2297  2297 I boot_progress_pms_start: 57388
+12-24 17:41:50.977  2297  2297 I boot_progress_pms_system_scan_start: 57598
+12-24 17:41:51.845  2297  2297 I boot_progress_pms_data_scan_start: 58466
+12-24 17:41:51.857  2297  2297 I boot_progress_pms_scan_end: 58478
+12-24 17:41:52.006  2297  2297 I boot_progress_pms_ready: 58626
+12-24 17:41:52.187   403   403 I servicemanager: Caller(pid=2297,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.health.IHealth/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:41:52.188  2297  2297 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:41:52.188  2297  2297 E AndroidRuntime: java.lang.RuntimeException: Failed to start service com.android.server.BatteryService: onStart threw an exception
+12-24 17:41:52.188  2297  2297 E AndroidRuntime: Caused by: java.util.NoSuchElementException: IHealth service instance default isn't available. Perhaps no permission?
+12-24 17:41:52.403     1     1 I init    : Service 'zygote' (pid 2223) received SIGKILL
+12-24 17:41:53.281  2384  2384 I boot_progress_start: 59902
+12-24 17:41:53.669  2384  2384 I boot_progress_preload_start: 60289
+12-24 17:41:54.653  2384  2384 I boot_progress_preload_end: 61273
+12-24 17:41:54.933  2456  2456 I boot_progress_system_run: 61553
+12-24 17:41:55.255  2456  2456 I boot_progress_pms_start: 61876
+12-24 17:41:55.435  2456  2456 I boot_progress_pms_system_scan_start: 62055
+12-24 17:41:56.430  2456  2456 I boot_progress_pms_data_scan_start: 63050
+12-24 17:41:56.440  2456  2456 I boot_progress_pms_scan_end: 63060
+12-24 17:41:56.566  2456  2456 I boot_progress_pms_ready: 63187
+12-24 17:41:56.747  2456  2456 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:41:56.747  2456  2456 E AndroidRuntime: java.lang.RuntimeException: Failed to start service com.android.server.BatteryService: onStart threw an exception
+12-24 17:41:56.747  2456  2456 E AndroidRuntime: Caused by: java.util.NoSuchElementException: IHealth service instance default isn't available. Perhaps no permission?
+12-24 17:41:56.769   403   403 I servicemanager: Caller(pid=2456,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.health.IHealth/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:41:57.004     1     1 I init    : Service 'zygote' (pid 2384) received SIGKILL
+12-24 17:41:58.241  2543  2543 I boot_progress_start: 64862
+12-24 17:41:58.451  2543  2543 I boot_progress_preload_start: 65072
+12-24 17:41:59.353  2543  2543 I boot_progress_preload_end: 65974
+12-24 17:41:59.658  2613  2613 I boot_progress_system_run: 66278
+12-24 17:42:00.164  2613  2613 I boot_progress_pms_start: 66785
+12-24 17:42:00.472  2613  2613 I boot_progress_pms_system_scan_start: 67092
+12-24 17:42:01.915  2613  2613 I boot_progress_pms_data_scan_start: 68536
+12-24 17:42:01.923  2613  2613 I boot_progress_pms_scan_end: 68544
+12-24 17:42:02.089  2613  2613 I boot_progress_pms_ready: 68709
+12-24 17:42:02.407   403   403 I servicemanager: Caller(pid=2613,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.health.IHealth/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:42:02.398  2613  2613 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:42:02.398  2613  2613 E AndroidRuntime: java.lang.RuntimeException: Failed to start service com.android.server.BatteryService: onStart threw an exception
+12-24 17:42:02.398  2613  2613 E AndroidRuntime: Caused by: java.util.NoSuchElementException: IHealth service instance default isn't available. Perhaps no permission?
+12-24 17:42:02.640     1     1 I init    : Service 'zygote' (pid 2543) received SIGKILL
+12-24 17:42:03.224  2698  2698 I boot_progress_start: 69845
+12-24 17:42:03.575  2698  2698 I boot_progress_preload_start: 70195
+12-24 17:42:04.552  2698  2698 I boot_progress_preload_end: 71173
+12-24 17:42:04.799  2770  2770 I boot_progress_system_run: 71420
+12-24 17:42:05.276  2770  2770 I boot_progress_pms_start: 71896
+12-24 17:42:05.507  2770  2770 I boot_progress_pms_system_scan_start: 72128
+12-24 17:42:06.508  2770  2770 I boot_progress_pms_data_scan_start: 73128
+12-24 17:42:06.518  2770  2770 I boot_progress_pms_scan_end: 73139
+12-24 17:42:06.683  2770  2770 I boot_progress_pms_ready: 73304
+12-24 17:42:06.858   403   403 I servicemanager: Caller(pid=2770,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.health.IHealth/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:42:06.842  2770  2770 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:42:06.842  2770  2770 E AndroidRuntime: java.lang.RuntimeException: Failed to start service com.android.server.BatteryService: onStart threw an exception
+12-24 17:42:06.842  2770  2770 E AndroidRuntime: Caused by: java.util.NoSuchElementException: IHealth service instance default isn't available. Perhaps no permission?
+12-24 17:42:07.071     1     1 I init    : Service 'zygote' (pid 2698) received SIGKILL
+12-24 17:42:08.443  2858  2858 I boot_progress_start: 75063
+12-24 17:42:08.873  2858  2858 I boot_progress_preload_start: 75493
+12-24 17:42:10.033  2858  2858 I boot_progress_preload_end: 76654
+12-24 17:42:10.287  2931  2931 I boot_progress_system_run: 76908
+12-24 17:42:10.708  2931  2931 I boot_progress_pms_start: 77328
+12-24 17:42:11.071  2931  2931 I boot_progress_pms_system_scan_start: 77692
+12-24 17:42:13.925  2931  2931 I boot_progress_pms_data_scan_start: 80545
+12-24 17:42:13.930  2931  2931 I boot_progress_pms_scan_end: 80551
+12-24 17:42:14.133  2931  2931 I boot_progress_pms_ready: 80753
+12-24 17:42:14.299   403   403 I servicemanager: Caller(pid=2931,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.health.IHealth/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:42:14.277  2931  2931 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:42:14.277  2931  2931 E AndroidRuntime: java.lang.RuntimeException: Failed to start service com.android.server.BatteryService: onStart threw an exception
+12-24 17:42:14.277  2931  2931 E AndroidRuntime: Caused by: java.util.NoSuchElementException: IHealth service instance default isn't available. Perhaps no permission?
+12-24 17:42:14.477     1     1 I init    : Service 'zygote' (pid 2858) received SIGKILL
+12-24 17:42:14.855  3017  3017 I boot_progress_start: 81476
+12-24 17:42:15.148  3017  3017 I boot_progress_preload_start: 81769
+12-24 17:42:15.888  3017  3017 I boot_progress_preload_end: 82509
+12-24 17:42:16.147  3089  3089 I boot_progress_system_run: 82768
+12-24 17:42:16.484  3089  3089 I boot_progress_pms_start: 83105
+12-24 17:42:16.636  3089  3089 I boot_progress_pms_system_scan_start: 83256
+12-24 17:42:17.402  3089  3089 I boot_progress_pms_data_scan_start: 84023
+12-24 17:42:17.411  3089  3089 I boot_progress_pms_scan_end: 84032
+12-24 17:42:17.558  3089  3089 I boot_progress_pms_ready: 84178
+12-24 17:42:17.811   403   403 I servicemanager: Caller(pid=3089,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.health.IHealth/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:42:17.801  3089  3089 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:42:17.801  3089  3089 E AndroidRuntime: java.lang.RuntimeException: Failed to start service com.android.server.BatteryService: onStart threw an exception
+12-24 17:42:17.801  3089  3089 E AndroidRuntime: Caused by: java.util.NoSuchElementException: IHealth service instance default isn't available. Perhaps no permission?
+12-24 17:42:18.025     1     1 I init    : Service 'zygote' (pid 3017) received SIGKILL
+12-24 17:42:20.213  3175  3175 I boot_progress_start: 86834
+12-24 17:42:20.638  3175  3175 I boot_progress_preload_start: 87258
+12-24 17:42:21.786  3175  3175 I boot_progress_preload_end: 88407
+12-24 17:42:22.034  3249  3249 I boot_progress_system_run: 88654
+12-24 17:42:22.383  3249  3249 I boot_progress_pms_start: 89004
+12-24 17:42:22.686  3249  3249 I boot_progress_pms_system_scan_start: 89307
+12-24 17:42:23.878  3249  3249 I boot_progress_pms_data_scan_start: 90498
+12-24 17:42:23.885  3249  3249 I boot_progress_pms_scan_end: 90506
+12-24 17:42:24.038  3249  3249 I boot_progress_pms_ready: 90659
+12-24 17:42:24.267   403   403 I servicemanager: Caller(pid=3249,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.health.IHealth/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:42:24.251  3249  3249 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:42:24.251  3249  3249 E AndroidRuntime: java.lang.RuntimeException: Failed to start service com.android.server.BatteryService: onStart threw an exception
+12-24 17:42:24.251  3249  3249 E AndroidRuntime: Caused by: java.util.NoSuchElementException: IHealth service instance default isn't available. Perhaps no permission?
+12-24 17:42:24.455     1     1 I init    : Service 'zygote' (pid 3175) received SIGKILL
+12-24 17:42:24.892  3333  3333 I boot_progress_start: 91512
+12-24 17:42:25.229  3333  3333 I boot_progress_preload_start: 91849
+12-24 17:42:26.309  3333  3333 I boot_progress_preload_end: 92930
+12-24 17:42:26.604  3403  3403 I boot_progress_system_run: 93224
+12-24 17:42:27.083  3403  3403 I boot_progress_pms_start: 93703
+12-24 17:42:27.235  3403  3403 I boot_progress_pms_system_scan_start: 93856
+12-24 17:42:28.361  3403  3403 I boot_progress_pms_data_scan_start: 94982
+12-24 17:42:28.369  3403  3403 I boot_progress_pms_scan_end: 94989
+12-24 17:42:28.526  3403  3403 I boot_progress_pms_ready: 95147
+12-24 17:42:28.786   403   403 I servicemanager: Caller(pid=3403,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.health.IHealth/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:42:28.776  3403  3403 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:42:28.776  3403  3403 E AndroidRuntime: java.lang.RuntimeException: Failed to start service com.android.server.BatteryService: onStart threw an exception
+12-24 17:42:28.776  3403  3403 E AndroidRuntime: Caused by: java.util.NoSuchElementException: IHealth service instance default isn't available. Perhaps no permission?
+12-24 17:42:29.004     1     1 I init    : Service 'zygote' (pid 3333) received SIGKILL
+12-24 17:42:29.835  3491  3491 I boot_progress_start: 96455
+12-24 17:42:30.359  3491  3491 I boot_progress_preload_start: 96980
+12-24 17:42:30.991  3491  3491 I boot_progress_preload_end: 97612
+12-24 17:42:31.225  3564  3564 I boot_progress_system_run: 97846
+12-24 17:42:31.451  3564  3564 I boot_progress_pms_start: 98071
+12-24 17:42:31.588  3564  3564 I boot_progress_pms_system_scan_start: 98209
+12-24 17:42:32.282  3564  3564 I boot_progress_pms_data_scan_start: 98903
+12-24 17:42:32.290  3564  3564 I boot_progress_pms_scan_end: 98910
+12-24 17:42:32.443  3564  3564 I boot_progress_pms_ready: 99064
+12-24 17:42:32.602   403   403 I servicemanager: Caller(pid=3564,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.health.IHealth/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:42:32.584  3564  3564 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:42:32.584  3564  3564 E AndroidRuntime: java.lang.RuntimeException: Failed to start service com.android.server.BatteryService: onStart threw an exception
+12-24 17:42:32.584  3564  3564 E AndroidRuntime: Caused by: java.util.NoSuchElementException: IHealth service instance default isn't available. Perhaps no permission?
+12-24 17:42:32.777     1     1 I init    : Service 'zygote' (pid 3491) received SIGKILL
+12-24 17:42:34.844  3647  3647 I boot_progress_start: 101465
+12-24 17:42:35.162  3647  3647 I boot_progress_preload_start: 101783
+12-24 17:42:36.096  3647  3647 I boot_progress_preload_end: 102717
+12-24 17:42:36.355  3717  3717 I boot_progress_system_run: 102975
+12-24 17:42:36.636  3717  3717 I boot_progress_pms_start: 103257
+12-24 17:42:36.829  3717  3717 I boot_progress_pms_system_scan_start: 103450
+12-24 17:42:37.342  3648  3648 W libbinder.ServiceManagerCppClient: Waited one second for activity (is service started? Number of threads started in the threadpool: 16. Are binder threads started and available?)
+12-24 17:42:37.847  3717  3717 I boot_progress_pms_data_scan_start: 104468
+12-24 17:42:37.853  3717  3717 I boot_progress_pms_scan_end: 104474
+12-24 17:42:37.999  3717  3717 I boot_progress_pms_ready: 104620
+12-24 17:42:38.127  3717  3717 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:42:38.127  3717  3717 E AndroidRuntime: java.lang.RuntimeException: Failed to start service com.android.server.BatteryService: onStart threw an exception
+12-24 17:42:38.127  3717  3717 E AndroidRuntime: Caused by: java.util.NoSuchElementException: IHealth service instance default isn't available. Perhaps no permission?
+12-24 17:42:38.151   403   403 I servicemanager: Caller(pid=3717,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.health.IHealth/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:42:38.343     1     1 I init    : Service 'zygote' (pid 3647) received SIGKILL
+12-24 17:42:39.812  3802  3802 I boot_progress_start: 106432
+12-24 17:42:40.038  3802  3802 I boot_progress_preload_start: 106659
+12-24 17:42:41.113  3803  3803 W libbinder.ServiceManagerCppClient: Waited one second for activity (is service started? Number of threads started in the threadpool: 16. Are binder threads started and available?)
+12-24 17:42:41.263  3802  3802 I boot_progress_preload_end: 107883
+12-24 17:42:42.120  3803  3803 W libbinder.ServiceManagerCppClient: Waited one second for activity (is service started? Number of threads started in the threadpool: 16. Are binder threads started and available?)
+12-24 17:42:42.240  3875  3875 I boot_progress_system_run: 108861
+12-24 17:42:43.134  3803  3803 W libbinder.ServiceManagerCppClient: Waited one second for activity (is service started? Number of threads started in the threadpool: 16. Are binder threads started and available?)
+12-24 17:42:43.215  3875  3875 I boot_progress_pms_start: 109835
+12-24 17:42:43.515  3875  3875 I boot_progress_pms_system_scan_start: 110135
+12-24 17:42:44.137  3803  3803 W libbinder.ServiceManagerCppClient: Waited one second for activity (is service started? Number of threads started in the threadpool: 16. Are binder threads started and available?)
+12-24 17:42:44.237  3875  3875 I boot_progress_pms_data_scan_start: 110858
+12-24 17:42:44.241  3875  3875 I boot_progress_pms_scan_end: 110861
+12-24 17:42:44.400  3875  3875 I boot_progress_pms_ready: 111021
+12-24 17:42:44.561   403   403 I servicemanager: Caller(pid=3875,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.health.IHealth/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:42:44.542  3875  3875 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:42:44.542  3875  3875 E AndroidRuntime: java.lang.RuntimeException: Failed to start service com.android.server.BatteryService: onStart threw an exception
+12-24 17:42:44.542  3875  3875 E AndroidRuntime: Caused by: java.util.NoSuchElementException: IHealth service instance default isn't available. Perhaps no permission?
+12-24 17:42:44.726     1     1 I init    : Service 'zygote' (pid 3802) received SIGKILL
+12-24 17:42:45.037  3965  3965 I boot_progress_start: 111658
+12-24 17:42:45.184  3965  3965 I boot_progress_preload_start: 111805
+12-24 17:42:45.878  3965  3965 I boot_progress_preload_end: 112499
+12-24 17:42:46.056  4035  4035 I boot_progress_system_run: 112677
+12-24 17:42:46.310  4035  4035 I boot_progress_pms_start: 112930
+12-24 17:42:46.370  3966  3966 W libbinder.ServiceManagerCppClient: Waited one second for activity (is service started? Number of threads started in the threadpool: 16. Are binder threads started and available?)
+12-24 17:42:46.440  4035  4035 I boot_progress_pms_system_scan_start: 113060
+12-24 17:42:47.002  4035  4035 I boot_progress_pms_data_scan_start: 113623
+12-24 17:42:47.010  4035  4035 I boot_progress_pms_scan_end: 113630
+12-24 17:42:47.153  4035  4035 I boot_progress_pms_ready: 113774
+12-24 17:42:47.306   403   403 I servicemanager: Caller(pid=4035,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.health.IHealth/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:42:47.283  4035  4035 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:42:47.283  4035  4035 E AndroidRuntime: java.lang.RuntimeException: Failed to start service com.android.server.BatteryService: onStart threw an exception
+12-24 17:42:47.283  4035  4035 E AndroidRuntime: Caused by: java.util.NoSuchElementException: IHealth service instance default isn't available. Perhaps no permission?
+12-24 17:42:47.436     1     1 I init    : Service 'zygote' (pid 3965) received SIGKILL
+12-24 17:42:49.948  4117  4117 I boot_progress_start: 116569
+12-24 17:42:50.138  4117  4117 I boot_progress_preload_start: 116759
+12-24 17:42:51.041  4117  4117 I boot_progress_preload_end: 117661
+12-24 17:42:51.245  4193  4193 I boot_progress_system_run: 117866
+12-24 17:42:51.499  4118  4118 W libbinder.ServiceManagerCppClient: Waited one second for activity (is service started? Number of threads started in the threadpool: 16. Are binder threads started and available?)
+12-24 17:42:51.532  4193  4193 I boot_progress_pms_start: 118152
+12-24 17:42:51.637  4193  4193 I boot_progress_pms_system_scan_start: 118258
+12-24 17:42:52.249  4193  4193 I boot_progress_pms_data_scan_start: 118869
+12-24 17:42:52.253  4193  4193 I boot_progress_pms_scan_end: 118874
+12-24 17:42:52.354  4193  4193 I boot_progress_pms_ready: 118974
+12-24 17:42:52.505   403   403 I servicemanager: Caller(pid=4193,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.health.IHealth/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:42:52.494  4193  4193 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:42:52.494  4193  4193 E AndroidRuntime: java.lang.RuntimeException: Failed to start service com.android.server.BatteryService: onStart threw an exception
+12-24 17:42:52.494  4193  4193 E AndroidRuntime: Caused by: java.util.NoSuchElementException: IHealth service instance default isn't available. Perhaps no permission?
+12-24 17:42:52.701     1     1 I init    : Service 'zygote' (pid 4117) received SIGKILL
+12-24 17:42:55.032  4279  4279 I boot_progress_start: 121652
+12-24 17:42:55.356  4279  4279 I boot_progress_preload_start: 121977
+12-24 17:42:56.171  4279  4279 I boot_progress_preload_end: 122791
+12-24 17:42:56.429  4354  4354 I boot_progress_system_run: 123050
+12-24 17:42:56.590  4280  4280 W libbinder.ServiceManagerCppClient: Waited one second for activity (is service started? Number of threads started in the threadpool: 16. Are binder threads started and available?)
+12-24 17:42:56.632  4354  4354 I boot_progress_pms_start: 123253
+12-24 17:42:56.739  4354  4354 I boot_progress_pms_system_scan_start: 123359
+12-24 17:42:57.469  4354  4354 I boot_progress_pms_data_scan_start: 124089
+12-24 17:42:57.473  4354  4354 I boot_progress_pms_scan_end: 124094
+12-24 17:42:57.555  4354  4354 I boot_progress_pms_ready: 124176
+12-24 17:42:57.654  4354  4354 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-24 17:42:57.654  4354  4354 E AndroidRuntime: java.lang.RuntimeException: Failed to start service com.android.server.BatteryService: onStart threw an exception
+12-24 17:42:57.654  4354  4354 E AndroidRuntime: Caused by: java.util.NoSuchElementException: IHealth service instance default isn't available. Perhaps no permission?
+12-24 17:42:57.678   403   403 I servicemanager: Caller(pid=4354,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.health.IHealth/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:42:57.832     1     1 I init    : Service 'zygote' (pid 4279) received SIGKILL

@@ -1,0 +1,26 @@
+// ch41-build.dot - chapter 41: from the source files to the policy in the kernel
+digraph build {
+    rankdir=TB; nodesep=0.18; ranksep=0.38;
+    node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=10, fillcolor="#dbe9f6", color="#555555", height=0.3];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    pub [label="system/sepolicy/public\ntypes and attributes for the vendor"];
+    pri [label="system/sepolicy/private\nall the rules of the platform"];
+    ext [label="SYSTEM_EXT_..., PRODUCT_...\nSEPOLICY_DIRS"];
+    ven [label="BOARD_VENDOR_SEPOLICY_DIRS\n+ system/sepolicy/vendor", fillcolor="#fff2cc"];
+    m4 [label="m4: macros and flags -> policy.conf\ncheckpolicy: TE -> CIL", shape=box, style=filled, fillcolor="#eeeeee"];
+    m5 [label="m4, checkpolicy, version_policy\n(names of public types get the number of the API)", shape=box, style=filled, fillcolor="#eeeeee"];
+    { rank=same; pub; pri; ext; ven; }
+    { rank=same; m4; m5; }
+    pub -> m4; pri -> m4; ext -> m4; pub -> m5; ven -> m5;
+    sys [label="/system\nplat_sepolicy.cil\nmapping/202604.cil ..."];
+    se [label="/system_ext, /product\n..._sepolicy.cil"];
+    vf [label="/vendor\nplat_pub_versioned.cil\nvendor_sepolicy.cil", fillcolor="#fff2cc"];
+    { rank=same; sys; se; vf; }
+    m4 -> sys; m4 -> se; m5 -> vf;
+    sc [label="secilc: resolve, check every neverallow, compile", style=filled, fillcolor="#eeeeee"];
+    sys -> sc; se -> sc; vf -> sc;
+    pre [label="/odm/etc/selinux/precompiled_sepolicy", fillcolor="#e2f0d9"];
+    ker [label="kernel: /sys/fs/selinux/policy", fillcolor="#e2f0d9"];
+    sc -> pre [label="at the build"]; pre -> ker [label="init, if the digests match"];
+    sc -> ker [label="init, otherwise (secilc on the device)", style=dashed];
+}

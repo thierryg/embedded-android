@@ -1,0 +1,92 @@
+// Android.bp - the same library, shared in every way that the build system of Android knows.
+//
+// Copy this file into a directory of the tree, for example vendor/example/greeting, with the
+// directories library, ui, app, and system of this example. check-aosp.sh analyzes it with Soong.
+
+// [snippet:static]
+// 1. Compiled into each user (static_libs): no file on the device.
+java_library {
+    name: "greeting",
+    srcs: ["library/*.java"],
+    sdk_version: "current",
+    min_sdk_version: "35",
+}
+
+// 2. The same with resources: the users get the classes and the resources.
+android_library {
+    name: "greeting-ui",
+    srcs: ["ui/*.java"],
+    resource_dirs: ["ui/res"],
+    manifest: "ui/AndroidManifest.xml",
+    static_libs: ["greeting"],
+    sdk_version: "current",
+    min_sdk_version: "35",
+}
+
+// [/snippet]
+
+// [snippet:import]
+// 3. Files compiled elsewhere, for example by Gradle, or found in a Maven repository.
+java_import {
+    name: "greeting-prebuilt",
+    jars: ["bin/greeting-1.jar"],
+    sdk_version: "current",
+}
+
+android_library_import {
+    name: "greeting-ui-prebuilt",
+    aars: ["bin/greeting-ui-1.aar"],
+    sdk_version: "current",
+}
+
+// [/snippet]
+
+// [snippet:sdk]
+// 4. One copy on the device, that applications name in <uses-library>. Soong creates the JAR, the
+// XML file that declares it, the stubs that applications compile against, and the text files of
+// the API, which "m checkapi" compares.
+java_sdk_library {
+    name: "org.example.greeting",
+    srcs: ["library/*.java"],
+    api_packages: ["org.example.greeting"],
+    sdk_version: "current",
+    product_specific: true,
+    public: {
+        enabled: true,
+    },
+    // Until a first version is released and recorded in prebuilts/sdk.
+    unsafe_ignore_missing_latest_api: true,
+}
+
+android_app {
+    name: "GreetingClient",
+    srcs: ["app/Direct.java"],
+    manifest: "app/AndroidManifest.xml",
+    sdk_version: "current",
+    libs: ["org.example.greeting.stubs"],
+    uses_libs: ["org.example.greeting"],
+    optional_uses_libs: ["androidx.window.extensions"],
+    product_specific: true,
+}
+
+// [/snippet]
+
+// [snippet:native]
+// 5. A native library that applications name in <uses-native-library>.
+cc_library_shared {
+    name: "libgreeting.example",
+    srcs: ["system/public.c"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+    product_specific: true,
+}
+
+prebuilt_etc {
+    name: "public.libraries-example.txt",
+    src: "system/public.libraries-example.txt",
+    product_specific: true,
+}
+
+// [/snippet]

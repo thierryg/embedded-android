@@ -1,0 +1,20 @@
+# BUILD.bazel - the opal driver, built with the Driver Development Kit of the Android kernel.
+# Copy the directory into a kernel tree or a DDK workspace. Not compiled for the book.
+
+# [snippet:ddk]
+load("//build/kernel/kleaf:kernel.bzl", "ddk_module", "kernel_modules_install")
+
+ddk_module(
+    name = "opal",
+    srcs = ["opal.c", "opal_ioctl.h"],
+    out = "opal.ko",
+    kernel_build = "//common:kernel_aarch64",
+    deps = ["//common:all_headers_aarch64"],   # the headers that a module may include
+)
+
+kernel_modules_install(                        # runs depmod on all the modules
+    name = "opal_install",
+    kernel_build = "//common:kernel_aarch64",
+    kernel_modules = [":opal"],
+)
+# [/snippet]

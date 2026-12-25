@@ -1,0 +1,13 @@
+// Android.bp - the VINTF files of opal, one for each side of the interface.
+
+filegroup {
+    name: "opal-vintf-fragment",
+    srcs: ["vintf/opal-default.xml"],
+}
+
+vintf_compatibility_matrix {
+    name: "framework_compatibility_matrix.opal.xml",
+    stem: "compatibility_matrix.opal.xml",
+    srcs: ["vintf/framework_matrix.xml"],
+    system_ext_specific: true,
+}

@@ -1,0 +1,11 @@
+// Signature format: 2.0
+package org.example.opal {
+
+  public final class OpalInfo {
+    method public static String getProduct(String);
+    method public static String getSdkVersion();
+    field public static final int LEVEL = 2; // 0x2
+  }
+
+}
+

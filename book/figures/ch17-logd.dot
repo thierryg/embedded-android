@@ -1,0 +1,16 @@
+// ch17-logd.dot - what enters logd, what leaves it
+digraph logd {
+    rankdir=TB; nodesep=0.3; ranksep=0.5;
+    node [fontname="Helvetica", fontsize=10, shape=box, style=filled, fillcolor="#dbe9f6", color="#555555"];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    java [label="Java programs\nandroid.util.Log"]; native [label="native programs\n__android_log_print()"];
+    kernel [label="kernel\nprintk, SELinux audit", fillcolor="#eeeeee"];
+    liblog [label="liblog.so", fillcolor="#e2f0d9"];
+    logd [label="logd\nbuffers: main, system, radio, events, stats,\nsecurity, crash, kernel", fillcolor="#fff2cc", width=4.2];
+    pmsg [label="/dev/pmsg0\nmemory kept by a restart", fillcolor="#eeeeee"];
+    logcat [label="logcat, Android Studio"]; bug [label="dumpstate\n(bug report)"]; drop [label="logcat -g, -G, -c, -S"];
+    java -> liblog; native -> liblog;
+    liblog -> logd [label="logdw (datagrams)"]; liblog -> pmsg [label="copy"];
+    kernel -> logd [label="/proc/kmsg,\nnetlink"];
+    logd -> logcat [label="logdr"]; logd -> bug [label="logdr"]; logd -> drop [label="logd (text)", dir=both];
+}

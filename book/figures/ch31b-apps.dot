@@ -1,0 +1,15 @@
+// ch31b-apps.dot - the objects of the application manager
+digraph apps {
+    rankdir=TB; nodesep=0.35; ranksep=0.32;
+    node [fontname="Helvetica", fontsize=10, shape=box, style="filled,rounded", color="#555555", fillcolor="#dbe9f6"];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    boot [label="BootReceiver"]; act [label="MainActivity"]; cmd [label="CommandReceiver"]; watch [label="package watcher"];
+    job [label="ReconcileJob"];
+    rec [label="Reconciler\nworker thread", fillcolor="#fff2cc"];
+    policy [label="Policy\npolicy.json", fillcolor="#e2f0d9"]; inv [label="Inventory\nPackageManager", fillcolor="#e2f0d9"];
+    plan [label="Plan.build()\npure function", fillcolor="#fff2cc"];
+    actions [label="Actions"]; pi [label="PackageInstaller", fillcolor="#eeeeee"]; pkg [label="PackageManager", fillcolor="#eeeeee"];
+    boot -> job [label="schedule"]; job -> rec; act -> rec; cmd -> rec; watch -> rec;
+    rec -> policy; rec -> inv; policy -> plan [label="wanted"]; inv -> plan [label="present"];
+    plan -> actions [label="steps"]; actions -> pi [label="install,\nuninstall"]; actions -> pkg [label="disable,\nsuspend"];
+}

@@ -1,0 +1,20 @@
+// Android.bp - declaration of the application manager in the source tree of Android (the Makefile does
+// not use it), with the list of its privileged permissions.
+android_app {
+    name: "OpalApps",
+    srcs: ["src/**/*.java"],
+    resource_dirs: ["res"],
+    asset_dirs: ["assets"],
+    sdk_version: "system_current",
+    certificate: "platform",
+    privileged: true,
+    product_specific: true,
+    required: ["privapp-permissions-opal.xml"],
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-opal.xml",
+    src: "privapp-permissions-opal.xml",
+    sub_dir: "permissions",
+    product_specific: true,
+}

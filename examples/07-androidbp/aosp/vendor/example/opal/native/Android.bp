@@ -1,0 +1,107 @@
+// vendor/example/opal/native/Android.bp - a C++ library, a daemon that uses it, a test, a prebuilt
+
+// [snippet:library]
+// Options shared by several modules. A cc_defaults is copied into the modules that name it.
+cc_defaults {
+    name: "opal_defaults",
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wextra",
+    ],
+    shared_libs: ["liblog"],
+    soc_specific: true, // installed in /vendor
+}
+
+// cc_library gives two variants, a static one and a shared one. The user chooses:
+// static_libs: ["libopal"] or shared_libs: ["libopal"].
+cc_library {
+    name: "libopal",
+    defaults: ["opal_defaults"],
+    srcs: ["opal.cpp"],
+    export_include_dirs: ["include"], // for this module and for those that use it
+    shared_libs: ["libbase"],
+    arch: {
+        arm64: {
+            cflags: ["-DOPAL_CACHE_LINE=128"],
+        },
+    },
+    target: {
+        host: {
+            cflags: ["-DOPAL_SIMULATION"],
+        },
+    },
+    host_supported: true, // so that the tests run on the build machine too
+}
+
+// [/snippet]
+
+// [snippet:binary]
+// The daemon is installed as /vendor/bin/hw/opald, and opald.rc as /vendor/etc/init/opald.rc.
+cc_binary {
+    name: "opald",
+    defaults: ["opal_defaults"],
+    relative_install_path: "hw",
+    srcs: [":opald-srcs"],
+    shared_libs: [
+        "libbinder_ndk",
+        "libopal",
+        "org.example.opal-V1-ndk", // generated from aidl/Android.bp
+    ],
+    init_rc: ["opald.rc"],
+    vintf_fragment_modules: ["opald.xml"],
+    required: ["opal.conf"], // not linked, but installed with it
+}
+
+// The names below let apex/Android.bp use the same files.
+filegroup {
+    name: "opald-srcs",
+    srcs: ["opald.cpp"],
+}
+
+filegroup {
+    name: "opald-manifest",
+    srcs: ["opald.xml"],
+}
+
+vintf_fragment {
+    name: "opald.xml",
+    src: "opald.xml",
+    soc_specific: true,
+}
+
+// [/snippet]
+
+// [snippet:test]
+// A gtest program. test_suites adds it to a suite that Tradefed knows; atest finds it by its name.
+cc_test {
+    name: "libopal_test",
+    defaults: ["opal_defaults"],
+    srcs: ["tests/opal_test.cpp"],
+    static_libs: ["libopal"],
+    shared_libs: ["libbase"],
+    test_suites: ["general-tests"],
+}
+
+// [/snippet]
+
+// [snippet:prebuilt]
+// A library delivered in binary form. check_elf_files verifies that shared_libs is complete.
+cc_prebuilt_library_shared {
+    name: "libopal_calibration",
+    soc_specific: true,
+    arch: {
+        arm64: {
+            srcs: ["prebuilt/arm64/libopal_calibration.so"],
+        },
+        x86_64: {
+            srcs: ["prebuilt/x86_64/libopal_calibration.so"],
+        },
+    },
+    shared_libs: ["libc"],
+    strip: {
+        none: true,
+    },
+}
+
+// [/snippet]

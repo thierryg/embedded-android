@@ -1,0 +1,21 @@
+// ch07-opal.dot - the modules of the example, their dependencies, and their partitions
+digraph opal {
+  rankdir=TB; nodesep=0.25; ranksep=0.5; compound=true;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style=filled, fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=9.5];
+  subgraph cluster_ext { label="/system_ext"; fontname="Helvetica"; fontsize=11; style=filled; color="#eeeeee";
+    app [label="OpalSettings\nandroid_app"]; ctl [label="opalctl\nrust_binary"]; client [label="org.example.opal.client\njava_sdk_library"]; }
+  subgraph cluster_product { label="/product"; fontname="Helvetica"; fontsize=11; style=filled; color="#eeeeee";
+    rro [label="OpalSettingsOverlay\nruntime_resource_overlay"]; }
+  aidl [label="org.example.opal\naidl_interface", fillcolor="#fff2cc"];
+  colors [label="opal-colors\njava_library", fillcolor="#e2f0d9"];
+  color [label="libopal_color\nrust_library", fillcolor="#e2f0d9"];
+  subgraph cluster_vendor { label="/vendor"; fontname="Helvetica"; fontsize=11; style=filled; color="#eeeeee";
+    d [label="opald\ncc_binary"]; lib [label="libopal\ncc_library"]; conf [label="opal.conf\nprebuilt_etc"];
+    rep [label="opal-report\nsh_binary"]; }
+  rro -> app [label=" target", style=dashed];
+  app -> client [label=" stubs"]; app -> colors [label=" static"];
+  ctl -> color [label=" rustlibs"]; ctl -> aidl [label=" -V1-rust"]; client -> aidl [label=" -V1-java"];
+  d -> aidl [label=" -V1-ndk", constraint=false]; aidl -> d [style=invis];
+  d -> lib [label=" shared"]; d -> conf [label=" required", style=dashed]; conf -> rep [style=invis, constraint=false];
+}

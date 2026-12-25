@@ -1,0 +1,16 @@
+// ch16-namespaces.dot - the linker namespaces of a system process and of a vendor process
+digraph namespaces {
+    rankdir=TB; nodesep=0.35; ranksep=0.55;
+    node [fontname="Helvetica", fontsize=10, shape=box, style=filled, fillcolor="#dbe9f6", color="#555555"];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    subgraph cluster_s { label="process of /system/bin: section [system]"; fontname="Helvetica"; fontsize=10; color="#999999";
+        sd [label="default\n/system/lib64\n/system_ext/lib64"];
+        sa [label="com_android_art\ncom_android_i18n\n(one per APEX)", fillcolor="#e8e0f0"];
+        sp [label="sphal\n/odm/lib64, /vendor/lib64\n(GPU libraries)", fillcolor="#fff2cc"];
+        sd -> sa [label="libnativehelper.so\nlibicu.so"]; sd -> sp [label="on request"]; }
+    subgraph cluster_v { label="process of /vendor/bin: section [vendor]"; fontname="Helvetica"; fontsize=10; color="#999999";
+        vd [label="default\n/odm/lib64\n/vendor/lib64", fillcolor="#fff2cc"];
+        vs [label="system\n/system/lib64"];
+        va [label="com_android_virt\ncom_android_tethering\n...", fillcolor="#e8e0f0"];
+        vd -> vs [label="LLNDK only:\nlibc.so, liblog.so,\nlibbinder_ndk.so"]; vd -> va [label="public\nlibraries"]; }
+}

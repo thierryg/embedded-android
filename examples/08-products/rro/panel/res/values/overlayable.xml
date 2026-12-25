@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- overlayable.xml - the contract: which resources may be replaced, and by whom. Everything
+     that is not listed (here, "server") is private to the application. -->
+<resources>
+    <overlayable name="PanelTheme">
+        <policy type="public"> <!-- any overlay, even one that is installed by the user -->
+            <item type="string" name="title" />
+            <item type="color" name="default_led" />
+        </policy>
+        <policy type="product|vendor"> <!-- only overlays that are part of the system image -->
+            <item type="integer" name="led_count" />
+        </policy>
+    </overlayable>
+</resources>

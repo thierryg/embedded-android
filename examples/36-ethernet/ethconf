@@ -1,0 +1,5 @@
+#!/system/bin/sh
+# ethconf - start the Java tool. EthernetService accepts a new configuration from the system
+# only, so this script must run as root, and it takes the identity of the user "system".
+export CLASSPATH=${0%/*}/ethconf.apk
+exec su system app_process /system/bin --nice-name=ethconf org.example.ethconf.Main "$@"

@@ -1,0 +1,21 @@
+// ch04d-flutter.dot - the pieces of a Flutter application inside one Android process
+digraph flutter {
+    rankdir=TB; nodesep=0.3; ranksep=0.36;
+    node [fontname="Helvetica", fontsize=10, shape=box, style=filled, color="#555555", fillcolor="#dbe9f6"];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    subgraph cluster_app {
+        label="Process of the application, forked from the zygote"; fontname="Helvetica"; fontsize=10;
+        style=filled; fillcolor="#f7f7f7"; color="#999999";
+        dart [label="libapp.so: your Dart code, the widgets,\nthe framework, compiled to machine code"];
+        engine [label="libflutter.so: dart:ui, Dart runtime, text layout,\nImpeller, channels", fillcolor="#e2f0d9"];
+        java [label="classes.dex: FlutterActivity, FlutterView,\naccessibility bridge, plugins", fillcolor="#fff2cc"];
+        c [label="A C, C++ or Rust library", fillcolor="#e2f0d9"];
+        art [label="ART and the framework", fillcolor="#eeeeee"];
+    }
+    sf [label="SurfaceFlinger", fillcolor="#e8e0f0"];
+    ss [label="system_server and other services", fillcolor="#e8e0f0"];
+    dart -> engine [label=" scenes, messages"]; dart -> c [label=" dart:ffi"];
+    engine -> java [label=" JNI: messages, semantics", dir=both];
+    engine -> sf [label=" buffers of a SurfaceView"];
+    java -> art; art -> ss [label=" Binder"];
+}

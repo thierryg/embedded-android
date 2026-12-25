@@ -1,0 +1,13 @@
+// ch03-compat.dot - what must be done to obtain each name
+digraph compat {
+    rankdir=TB; nodesep=0.3; ranksep=0.42;
+    node [fontname="Helvetica", fontsize=11, shape=box, style=filled, color="#555555", fillcolor="#dbe9f6"];
+    edge [fontname="Helvetica", fontsize=10, color="#555555"];
+    src [label="AOSP source\nlicenses: Apache 2.0 and others", fillcolor="#eeeeee"];
+    own [label="A device based on AOSP\nRight to modify and sell.\nNo right to the name Android", fillcolor="#fff2cc"];
+    comp [label="An Android-compatible device\nFollows the CDD and passes CTS;\nmay ask to use the trademark", fillcolor="#e2f0d9"];
+    gms [label="A device with Google Mobile Services\nContract with Google, more tests:\nVTS, CTS on GSI, GTS, STS", fillcolor="#f8d7da"];
+    src -> own [label="  respect the licenses"];
+    own -> comp [label="  CDD, CTS: free of charge"];
+    comp -> gms [label="  agreement, decided by Google"];
+}

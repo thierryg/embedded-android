@@ -1,0 +1,318 @@
+12-24 17:47:45.558   402   402 I servicemanager: Caller(pid=629,uid=1013,sid=u:r:hal_drm_clearkey_aidl:s0) Could not find android.hardware.drm.IDecryptFactory/clearkey in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:47:48.246   602   602 I boot_progress_start: 11611
+12-24 17:47:48.644   710   710 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:47:48.644   710   710 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:47:48.644   710   710 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE
+12-24 17:47:48.644   710   710 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:47:48.644   710   710 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:47:48.644   710   710 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:47:48.644   710   710 F DEBUG   :       #03 pc 00000000006555ea  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::chooseEglConfig(void*, int, bool)+634)
+12-24 17:47:48.644   710   710 F DEBUG   :       #04 pc 0000000000654f94  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::create(android::renderengine::RenderEngineCreationArgs const&)+164)
+12-24 17:47:48.716     1     1 I init    : Service 'zygote' (pid 602) received SIGKILL
+12-24 17:47:49.476   402   402 I servicemanager: Caller(pid=786,uid=0,sid=u:r:usbd:s0) Could not find android.hardware.usb.gadget.IUsbGadget/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:47:49.745   763   763 I boot_progress_start: 13110
+12-24 17:47:50.654   763   763 I boot_progress_preload_start: 14019
+12-24 17:47:51.898   763   763 I boot_progress_preload_end: 15263
+12-24 17:47:52.239   830   830 I boot_progress_system_run: 15604
+12-24 17:47:53.357   905   905 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:47:53.357   905   905 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:47:53.357   905   905 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE
+12-24 17:47:53.357   905   905 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:47:53.357   905   905 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:47:53.357   905   905 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:47:53.357   905   905 F DEBUG   :       #03 pc 00000000006555ea  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::chooseEglConfig(void*, int, bool)+634)
+12-24 17:47:53.357   905   905 F DEBUG   :       #04 pc 0000000000654f94  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::create(android::renderengine::RenderEngineCreationArgs const&)+164)
+12-24 17:47:53.430     1     1 I init    : Service 'zygote' (pid 763) received SIGKILL
+12-24 17:47:54.374   938   938 I boot_progress_start: 17739
+12-24 17:47:54.575   938   938 I boot_progress_preload_start: 17940
+12-24 17:47:55.227   938   938 I boot_progress_preload_end: 18592
+12-24 17:47:55.470   969   969 I boot_progress_system_run: 18835
+12-24 17:47:58.258  1052  1052 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:47:58.258  1052  1052 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:47:58.258  1052  1052 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE
+12-24 17:47:58.258  1052  1052 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:47:58.258  1052  1052 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:47:58.258  1052  1052 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:47:58.258  1052  1052 F DEBUG   :       #03 pc 00000000006555ea  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::chooseEglConfig(void*, int, bool)+634)
+12-24 17:47:58.258  1052  1052 F DEBUG   :       #04 pc 0000000000654f94  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::create(android::renderengine::RenderEngineCreationArgs const&)+164)
+12-24 17:47:58.306     1     1 I init    : Service 'zygote' (pid 938) received SIGKILL
+12-24 17:47:59.351  1093  1093 I boot_progress_start: 22717
+12-24 17:47:59.558  1093  1093 I boot_progress_preload_start: 22923
+12-24 17:48:00.418  1093  1093 I boot_progress_preload_end: 23784
+12-24 17:48:00.701  1120  1120 I boot_progress_system_run: 24066
+12-24 17:48:03.321  1199  1199 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:48:03.321  1199  1199 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:48:03.321  1199  1199 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE
+12-24 17:48:03.321  1199  1199 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:48:03.321  1199  1199 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:48:03.321  1199  1199 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:48:03.321  1199  1199 F DEBUG   :       #03 pc 00000000006555ea  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::chooseEglConfig(void*, int, bool)+634)
+12-24 17:48:03.321  1199  1199 F DEBUG   :       #04 pc 0000000000654f94  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::create(android::renderengine::RenderEngineCreationArgs const&)+164)
+12-24 17:48:03.369     1     1 I init    : Service 'zygote' (pid 1093) received SIGKILL
+12-24 17:48:04.385  1232  1232 I boot_progress_start: 27751
+12-24 17:48:04.642  1232  1232 I boot_progress_preload_start: 28007
+12-24 17:48:05.261  1232  1232 I boot_progress_preload_end: 28626
+12-24 17:48:05.481  1260  1260 I boot_progress_system_run: 28846
+12-24 17:48:08.351  1340  1340 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:48:08.351  1340  1340 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:48:08.351  1340  1340 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE
+12-24 17:48:08.351  1340  1340 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:48:08.351  1340  1340 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:48:08.351  1340  1340 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:48:08.351  1340  1340 F DEBUG   :       #03 pc 00000000006555ea  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::chooseEglConfig(void*, int, bool)+634)
+12-24 17:48:08.351  1340  1340 F DEBUG   :       #04 pc 0000000000654f94  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::create(android::renderengine::RenderEngineCreationArgs const&)+164)
+12-24 17:48:08.405     1     1 I init    : Service 'zygote' (pid 1232) received SIGKILL
+12-24 17:48:09.476  1367  1367 I boot_progress_start: 32842
+12-24 17:48:09.801  1367  1367 I boot_progress_preload_start: 33166
+12-24 17:48:10.680  1367  1367 I boot_progress_preload_end: 34045
+12-24 17:48:11.014  1399  1399 I boot_progress_system_run: 34379
+12-24 17:48:13.331  1476  1476 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:48:13.331  1476  1476 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:48:13.331  1476  1476 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE
+12-24 17:48:13.331  1476  1476 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:48:13.331  1476  1476 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:48:13.331  1476  1476 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:48:13.331  1476  1476 F DEBUG   :       #03 pc 00000000006555ea  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::chooseEglConfig(void*, int, bool)+634)
+12-24 17:48:13.331  1476  1476 F DEBUG   :       #04 pc 0000000000654f94  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::create(android::renderengine::RenderEngineCreationArgs const&)+164)
+12-24 17:48:13.432     1     1 I init    : Service 'zygote' (pid 1367) received SIGKILL
+12-24 17:48:14.864  1511  1511 I boot_progress_start: 38229
+12-24 17:48:16.190  1511  1511 I boot_progress_preload_start: 39555
+12-24 17:48:17.506  1511  1511 I boot_progress_preload_end: 40871
+12-24 17:48:17.711  1542  1542 I boot_progress_system_run: 41077
+12-24 17:48:18.268  1617  1617 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:48:18.268  1617  1617 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:48:18.268  1617  1617 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE
+12-24 17:48:18.268  1617  1617 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:48:18.268  1617  1617 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:48:18.268  1617  1617 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:48:18.268  1617  1617 F DEBUG   :       #03 pc 00000000006555ea  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::chooseEglConfig(void*, int, bool)+634)
+12-24 17:48:18.268  1617  1617 F DEBUG   :       #04 pc 0000000000654f94  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::create(android::renderengine::RenderEngineCreationArgs const&)+164)
+12-24 17:48:18.313     1     1 I init    : Service 'zygote' (pid 1511) received SIGKILL
+12-24 17:48:19.453  1646  1646 I boot_progress_start: 42818
+12-24 17:48:19.702  1646  1646 I boot_progress_preload_start: 43067
+12-24 17:48:20.544  1646  1646 I boot_progress_preload_end: 43909
+12-24 17:48:20.802  1673  1673 I boot_progress_system_run: 44167
+12-24 17:48:23.391  1750  1750 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:48:23.391  1750  1750 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:48:23.391  1750  1750 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE
+12-24 17:48:23.391  1750  1750 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:48:23.391  1750  1750 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:48:23.391  1750  1750 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:48:23.391  1750  1750 F DEBUG   :       #03 pc 00000000006555ea  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::chooseEglConfig(void*, int, bool)+634)
+12-24 17:48:23.391  1750  1750 F DEBUG   :       #04 pc 0000000000654f94  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::create(android::renderengine::RenderEngineCreationArgs const&)+164)
+12-24 17:48:23.461     1     1 I init    : Service 'zygote' (pid 1646) received SIGKILL
+12-24 17:48:24.502  1784  1784 I boot_progress_start: 47867
+12-24 17:48:24.665  1784  1784 I boot_progress_preload_start: 48030
+12-24 17:48:25.257  1784  1784 I boot_progress_preload_end: 48622
+12-24 17:48:25.542  1811  1811 I boot_progress_system_run: 48907
+12-24 17:48:28.304  1895  1895 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:48:28.304  1895  1895 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:48:28.304  1895  1895 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE
+12-24 17:48:28.304  1895  1895 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:48:28.304  1895  1895 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:48:28.304  1895  1895 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:48:28.304  1895  1895 F DEBUG   :       #03 pc 00000000006555ea  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::chooseEglConfig(void*, int, bool)+634)
+12-24 17:48:28.304  1895  1895 F DEBUG   :       #04 pc 0000000000654f94  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::create(android::renderengine::RenderEngineCreationArgs const&)+164)
+12-24 17:48:28.354     1     1 I init    : Service 'zygote' (pid 1784) received SIGKILL
+12-24 17:48:29.515  1935  1935 I boot_progress_start: 52880
+12-24 17:48:29.837  1935  1935 I boot_progress_preload_start: 53202
+12-24 17:48:30.870  1935  1935 I boot_progress_preload_end: 54235
+12-24 17:48:31.207  1963  1963 I boot_progress_system_run: 54572
+12-24 17:48:33.327  2045  2045 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:48:33.327  2045  2045 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:48:33.327  2045  2045 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE
+12-24 17:48:33.327  2045  2045 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:48:33.327  2045  2045 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:48:33.327  2045  2045 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:48:33.327  2045  2045 F DEBUG   :       #03 pc 00000000006555ea  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::chooseEglConfig(void*, int, bool)+634)
+12-24 17:48:33.327  2045  2045 F DEBUG   :       #04 pc 0000000000654f94  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::create(android::renderengine::RenderEngineCreationArgs const&)+164)
+12-24 17:48:33.399     1     1 I init    : Service 'zygote' (pid 1935) received SIGKILL
+12-24 17:48:34.429  2078  2078 I boot_progress_start: 57794
+12-24 17:48:34.660  2078  2078 I boot_progress_preload_start: 58025
+12-24 17:48:35.445  2078  2078 I boot_progress_preload_end: 58810
+12-24 17:48:35.725  2105  2105 I boot_progress_system_run: 59090
+12-24 17:48:38.347  2179  2179 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:48:38.347  2179  2179 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:48:38.347  2179  2179 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE
+12-24 17:48:38.347  2179  2179 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:48:38.347  2179  2179 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:48:38.347  2179  2179 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:48:38.347  2179  2179 F DEBUG   :       #03 pc 00000000006555ea  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::chooseEglConfig(void*, int, bool)+634)
+12-24 17:48:38.347  2179  2179 F DEBUG   :       #04 pc 0000000000654f94  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::create(android::renderengine::RenderEngineCreationArgs const&)+164)
+12-24 17:48:38.421     1     1 I init    : Service 'zygote' (pid 2078) received SIGKILL
+12-24 17:48:39.776  2204  2204 I boot_progress_start: 63141
+12-24 17:48:40.047  2204  2204 I boot_progress_preload_start: 63412
+12-24 17:48:40.976  2204  2204 I boot_progress_preload_end: 64342
+12-24 17:48:41.321  2234  2234 I boot_progress_system_run: 64686
+12-24 17:48:43.297  2311  2311 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:48:43.297  2311  2311 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:48:43.297  2311  2311 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE
+12-24 17:48:43.297  2311  2311 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:48:43.297  2311  2311 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:48:43.297  2311  2311 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:48:43.297  2311  2311 F DEBUG   :       #03 pc 00000000006555ea  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::chooseEglConfig(void*, int, bool)+634)
+12-24 17:48:43.297  2311  2311 F DEBUG   :       #04 pc 0000000000654f94  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::create(android::renderengine::RenderEngineCreationArgs const&)+164)
+12-24 17:48:43.378     1     1 I init    : Service 'zygote' (pid 2204) received SIGKILL
+12-24 17:48:44.614  2341  2341 I boot_progress_start: 67979
+12-24 17:48:44.832  2341  2341 I boot_progress_preload_start: 68197
+12-24 17:48:45.996  2341  2341 I boot_progress_preload_end: 69362
+12-24 17:48:47.293  2368  2368 I boot_progress_system_run: 70658
+12-24 17:48:48.909  2419  2419 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:48:48.909  2419  2419 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:48:48.909  2419  2419 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE
+12-24 17:48:48.909  2419  2419 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:48:48.909  2419  2419 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:48:48.909  2419  2419 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:48:48.909  2419  2419 F DEBUG   :       #03 pc 00000000006555ea  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::chooseEglConfig(void*, int, bool)+634)
+12-24 17:48:48.909  2419  2419 F DEBUG   :       #04 pc 0000000000654f94  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::create(android::renderengine::RenderEngineCreationArgs const&)+164)
+12-24 17:48:48.999     1     1 I init    : Service 'zygote' (pid 2341) received SIGKILL
+12-24 17:48:49.608  2468  2468 I boot_progress_start: 72973
+12-24 17:48:50.049  2468  2468 I boot_progress_preload_start: 73415
+12-24 17:48:51.146  2468  2468 I boot_progress_preload_end: 74511
+12-24 17:48:51.432  2504  2504 I boot_progress_system_run: 74797
+12-24 17:48:53.353  2574  2574 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:48:53.353  2574  2574 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:48:53.353  2574  2574 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE
+12-24 17:48:53.353  2574  2574 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:48:53.353  2574  2574 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:48:53.353  2574  2574 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:48:53.353  2574  2574 F DEBUG   :       #03 pc 00000000006555ea  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::chooseEglConfig(void*, int, bool)+634)
+12-24 17:48:53.353  2574  2574 F DEBUG   :       #04 pc 0000000000654f94  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::create(android::renderengine::RenderEngineCreationArgs const&)+164)
+12-24 17:48:53.430     1     1 I init    : Service 'zygote' (pid 2468) received SIGKILL
+12-24 17:48:54.696  2595  2595 I boot_progress_start: 78061
+12-24 17:48:54.932  2595  2595 I boot_progress_preload_start: 78297
+12-24 17:48:55.635  2595  2595 I boot_progress_preload_end: 79000
+12-24 17:48:55.863  2629  2629 I boot_progress_system_run: 79228
+12-24 17:48:58.395  2711  2711 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:48:58.395  2711  2711 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:48:58.395  2711  2711 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE
+12-24 17:48:58.395  2711  2711 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:48:58.395  2711  2711 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:48:58.395  2711  2711 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:48:58.395  2711  2711 F DEBUG   :       #03 pc 00000000006555ea  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::chooseEglConfig(void*, int, bool)+634)
+12-24 17:48:58.395  2711  2711 F DEBUG   :       #04 pc 0000000000654f94  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::create(android::renderengine::RenderEngineCreationArgs const&)+164)
+12-24 17:48:58.461     1     1 I init    : Service 'zygote' (pid 2595) received SIGKILL
+12-24 17:48:59.767  2745  2745 I boot_progress_start: 83132
+12-24 17:49:00.134  2745  2745 I boot_progress_preload_start: 83499
+12-24 17:49:01.121  2745  2745 I boot_progress_preload_end: 84486
+12-24 17:49:01.446  2779  2779 I boot_progress_system_run: 84811
+12-24 17:49:03.487  2852  2852 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:49:03.487  2852  2852 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:49:03.487  2852  2852 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE
+12-24 17:49:03.487  2852  2852 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:49:03.487  2852  2852 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:49:03.487  2852  2852 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:49:03.487  2852  2852 F DEBUG   :       #03 pc 00000000006555ea  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::chooseEglConfig(void*, int, bool)+634)
+12-24 17:49:03.487  2852  2852 F DEBUG   :       #04 pc 0000000000654f94  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::create(android::renderengine::RenderEngineCreationArgs const&)+164)
+12-24 17:49:03.619     1     1 I init    : Service 'zygote' (pid 2745) received SIGKILL
+12-24 17:49:04.876  2892  2892 I boot_progress_start: 88242
+12-24 17:49:05.232  2892  2892 I boot_progress_preload_start: 88597
+12-24 17:49:06.229  2892  2892 I boot_progress_preload_end: 89594
+12-24 17:49:06.498  2926  2926 I boot_progress_system_run: 89863
+12-24 17:49:08.471  3005  3005 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:49:08.471  3005  3005 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:49:08.471  3005  3005 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE
+12-24 17:49:08.471  3005  3005 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:49:08.471  3005  3005 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:49:08.471  3005  3005 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:49:08.471  3005  3005 F DEBUG   :       #03 pc 00000000006555ea  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::chooseEglConfig(void*, int, bool)+634)
+12-24 17:49:08.471  3005  3005 F DEBUG   :       #04 pc 0000000000654f94  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::create(android::renderengine::RenderEngineCreationArgs const&)+164)
+12-24 17:49:08.540     1     1 I init    : Service 'zygote' (pid 2892) received SIGKILL
+12-24 17:49:09.702  3027  3027 I boot_progress_start: 93068
+12-24 17:49:09.971  3027  3027 I boot_progress_preload_start: 93336
+12-24 17:49:10.831  3027  3027 I boot_progress_preload_end: 94196
+12-24 17:49:11.103  3060  3060 I boot_progress_system_run: 94468
+12-24 17:49:13.488  3138  3138 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:49:13.488  3138  3138 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:49:13.488  3138  3138 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE
+12-24 17:49:13.488  3138  3138 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:49:13.488  3138  3138 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:49:13.488  3138  3138 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:49:13.488  3138  3138 F DEBUG   :       #03 pc 00000000006555ea  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::chooseEglConfig(void*, int, bool)+634)
+12-24 17:49:13.488  3138  3138 F DEBUG   :       #04 pc 0000000000654f94  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::create(android::renderengine::RenderEngineCreationArgs const&)+164)
+12-24 17:49:13.550     1     1 I init    : Service 'zygote' (pid 3027) received SIGKILL
+12-24 17:49:15.733  3164  3164 I boot_progress_start: 99099
+12-24 17:49:16.620  3164  3164 I boot_progress_preload_start: 99985
+12-24 17:49:17.494  3164  3164 I boot_progress_preload_end: 100859
+12-24 17:49:17.750  3200  3200 I boot_progress_system_run: 101115
+12-24 17:49:18.383  3276  3276 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:49:18.383  3276  3276 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:49:18.383  3276  3276 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE
+12-24 17:49:18.383  3276  3276 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:49:18.383  3276  3276 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:49:18.383  3276  3276 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:49:18.383  3276  3276 F DEBUG   :       #03 pc 00000000006555ea  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::chooseEglConfig(void*, int, bool)+634)
+12-24 17:49:18.383  3276  3276 F DEBUG   :       #04 pc 0000000000654f94  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::create(android::renderengine::RenderEngineCreationArgs const&)+164)
+12-24 17:49:18.449     1     1 I init    : Service 'zygote' (pid 3164) received SIGKILL
+12-24 17:49:19.801  3295  3295 I boot_progress_start: 103166
+12-24 17:49:20.091  3295  3295 I boot_progress_preload_start: 103456
+12-24 17:49:20.988  3295  3295 I boot_progress_preload_end: 104354
+12-24 17:49:21.231  3326  3326 I boot_progress_system_run: 104596
+12-24 17:49:22.606  3326  3326 W libbinder.ServiceManagerCppClient: Waited one second for SurfaceFlingerAIDL (is service started? Number of threads started in the threadpool: 32. Are binder threads started and available?)
+12-24 17:49:23.437  3404  3404 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:49:23.437  3404  3404 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:49:23.437  3404  3404 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE
+12-24 17:49:23.437  3404  3404 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:49:23.437  3404  3404 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:49:23.437  3404  3404 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:49:23.437  3404  3404 F DEBUG   :       #03 pc 00000000006555ea  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::chooseEglConfig(void*, int, bool)+634)
+12-24 17:49:23.437  3404  3404 F DEBUG   :       #04 pc 0000000000654f94  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::create(android::renderengine::RenderEngineCreationArgs const&)+164)
+12-24 17:49:23.486     1     1 I init    : Service 'zygote' (pid 3295) received SIGKILL
+12-24 17:49:24.718  3426  3426 I boot_progress_start: 108083
+12-24 17:49:25.027  3426  3426 I boot_progress_preload_start: 108393
+12-24 17:49:25.790  3426  3426 I boot_progress_preload_end: 109155
+12-24 17:49:26.052  3460  3460 I boot_progress_system_run: 109417
+12-24 17:49:27.294  3460  3460 W libbinder.ServiceManagerCppClient: Waited one second for SurfaceFlingerAIDL (is service started? Number of threads started in the threadpool: 32. Are binder threads started and available?)
+12-24 17:49:28.299  3460  3460 W libbinder.ServiceManagerCppClient: Waited one second for SurfaceFlingerAIDL (is service started? Number of threads started in the threadpool: 32. Are binder threads started and available?)
+12-24 17:49:28.375  3542  3542 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:49:28.375  3542  3542 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:49:28.375  3542  3542 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE
+12-24 17:49:28.375  3542  3542 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:49:28.375  3542  3542 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:49:28.375  3542  3542 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:49:28.375  3542  3542 F DEBUG   :       #03 pc 00000000006555ea  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::chooseEglConfig(void*, int, bool)+634)
+12-24 17:49:28.375  3542  3542 F DEBUG   :       #04 pc 0000000000654f94  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::create(android::renderengine::RenderEngineCreationArgs const&)+164)
+12-24 17:49:28.427     1     1 I init    : Service 'zygote' (pid 3426) received SIGKILL
+12-24 17:49:29.781  3570  3570 I boot_progress_start: 113146
+12-24 17:49:30.011  3570  3570 I boot_progress_preload_start: 113376
+12-24 17:49:31.271  3570  3570 I boot_progress_preload_end: 114636
+12-24 17:49:31.588  3606  3606 I boot_progress_system_run: 114953
+12-24 17:49:32.973  3606  3606 W libbinder.ServiceManagerCppClient: Waited one second for SurfaceFlingerAIDL (is service started? Number of threads started in the threadpool: 32. Are binder threads started and available?)
+12-24 17:49:33.430  3685  3685 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:49:33.430  3685  3685 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:49:33.430  3685  3685 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE
+12-24 17:49:33.430  3685  3685 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:49:33.430  3685  3685 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:49:33.430  3685  3685 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:49:33.430  3685  3685 F DEBUG   :       #03 pc 00000000006555ea  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::chooseEglConfig(void*, int, bool)+634)
+12-24 17:49:33.430  3685  3685 F DEBUG   :       #04 pc 0000000000654f94  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::create(android::renderengine::RenderEngineCreationArgs const&)+164)
+12-24 17:49:33.500     1     1 I init    : Service 'zygote' (pid 3570) received SIGKILL
+12-24 17:49:34.782  3712  3712 I boot_progress_start: 118147
+12-24 17:49:35.170  3712  3712 I boot_progress_preload_start: 118535
+12-24 17:49:36.149  3712  3712 I boot_progress_preload_end: 119515
+12-24 17:49:36.460  3746  3746 I boot_progress_system_run: 119826
+12-24 17:49:37.988  3746  3746 W libbinder.ServiceManagerCppClient: Waited one second for SurfaceFlingerAIDL (is service started? Number of threads started in the threadpool: 32. Are binder threads started and available?)
+12-24 17:49:38.472  3833  3833 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:49:38.472  3833  3833 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:49:38.472  3833  3833 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE
+12-24 17:49:38.472  3833  3833 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:49:38.472  3833  3833 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:49:38.472  3833  3833 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:49:38.472  3833  3833 F DEBUG   :       #03 pc 00000000006555ea  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::chooseEglConfig(void*, int, bool)+634)
+12-24 17:49:38.472  3833  3833 F DEBUG   :       #04 pc 0000000000654f94  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::create(android::renderengine::RenderEngineCreationArgs const&)+164)
+12-24 17:49:38.519     1     1 I init    : Service 'zygote' (pid 3712) received SIGKILL
+12-24 17:49:39.834  3861  3861 I boot_progress_start: 123199
+12-24 17:49:40.223  3861  3861 I boot_progress_preload_start: 123588
+12-24 17:49:42.174  3861  3861 I boot_progress_preload_end: 125539
+12-24 17:49:42.494  3896  3896 I boot_progress_system_run: 125859
+12-24 17:49:43.463  3971  3971 F DEBUG   : Cmdline: /system/bin/surfaceflinger
+12-24 17:49:43.463  3971  3971 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-24 17:49:43.463  3971  3971 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE
+12-24 17:49:43.463  3971  3971 F DEBUG   :       #00 pc 000000000005b07d  /apex/com.android.runtime/lib64/bionic/libc.so (abort+189)
+12-24 17:49:43.463  3971  3971 F DEBUG   :       #01 pc 000000000000b8dd  /system/lib64/liblog.so (__android_log_default_aborter+13)
+12-24 17:49:43.463  3971  3971 F DEBUG   :       #02 pc 000000000000bbee  /system/lib64/liblog.so (__android_log_assert+318)
+12-24 17:49:43.463  3971  3971 F DEBUG   :       #03 pc 00000000006555ea  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::chooseEglConfig(void*, int, bool)+634)
+12-24 17:49:43.463  3971  3971 F DEBUG   :       #04 pc 0000000000654f94  /system/bin/surfaceflinger (android::renderengine::skia::SkiaGLRenderEngine::create(android::renderengine::RenderEngineCreationArgs const&)+164)
+12-24 17:49:43.550     1     1 I init    : Service 'zygote' (pid 3861) received SIGKILL
+12-24 17:49:44.953  4009  4009 I boot_progress_start: 128319
+12-24 17:49:45.354  4009  4009 I boot_progress_preload_start: 128719

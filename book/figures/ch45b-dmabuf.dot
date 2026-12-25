@@ -1,0 +1,17 @@
+// ch45b-dmabuf.dot - a buffer of a DMA-BUF heap and its users
+digraph g {
+  rankdir=TB; nodesep=0.35; ranksep=0.45;
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=10.5, margin="0.12,0.06"];
+  edge [fontname="Helvetica", fontsize=9.5, arrowsize=0.7];
+  alloc [label="Allocator HAL\nioctl DMA_HEAP_IOCTL_ALLOC", fillcolor="#e2f0d9"];
+  heap [label="/dev/dma_heap/system\nsystem_heap.ko", fillcolor="#dbe9f6"];
+  buf [label="struct dma_buf\nsize, name, exporter operations, fences", fillcolor="#fff2cc"];
+  fd [label="file descriptor\nsent by Binder to each process", fillcolor="#e2f0d9"];
+  cpu [label="CPU: mmap()\nDMA_BUF_IOCTL_SYNC\naround the accesses", fillcolor="#eeeeee"];
+  codec [label="Codec driver\nattach, map:\nIOMMU of the codec", fillcolor="#dbe9f6"];
+  gpu [label="GPU driver\nattach, map:\nIOMMU of the GPU", fillcolor="#dbe9f6"];
+  dpu [label="Display driver\nattach, map:\nscan out", fillcolor="#dbe9f6"];
+  alloc -> heap -> buf;
+  buf -> fd [label=" one reference for each descriptor"];
+  fd -> cpu; fd -> codec; fd -> gpu; fd -> dpu;
+}

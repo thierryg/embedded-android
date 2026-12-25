@@ -1,0 +1,26 @@
+// ch04c-ways.dot - the four ways for a language to run on Android
+digraph ways {
+    rankdir=TB; nodesep=0.22; ranksep=0.34;
+    node [fontname="Helvetica", fontsize=10, shape=box, style=filled, color="#555555", fillcolor="#dbe9f6"];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    { rank=same; s1; s2; s3; s4; }
+    { rank=same; a1; a2; a3; a4; }
+    { rank=same; e1; e2; e3; e4; }
+    s1 [label="Java, Kotlin, Scala,\nClojure, Groovy"];
+    s2 [label="C, C++, Rust, Go, Swift,\nPascal, Nim, Zig, D"];
+    s3 [label="Python, Lua, Ruby, PHP,\nJavaScript, C#, GDScript"];
+    s4 [label="HTML, CSS,\nJavaScript, WebAssembly"];
+    a1 [label="In the APK:\nclasses.dex", fillcolor="#e2f0d9"];
+    a2 [label="In the APK:\nlib/ABI/libapp.so", fillcolor="#e2f0d9"];
+    a3 [label="In the APK:\nscripts or bytecode,\nlib/ABI/libruntime.so", fillcolor="#e2f0d9"];
+    a4 [label="In the APK:\nassets/www/,\nor only an address", fillcolor="#e2f0d9"];
+    e1 [label="ART\n(interpreter, JIT, AOT)", fillcolor="#fff2cc"];
+    e2 [label="The processor", fillcolor="#fff2cc"];
+    e3 [label="The runtime that\nyou ship", fillcolor="#fff2cc"];
+    e4 [label="WebView, or a browser:\nChromium of the device", fillcolor="#fff2cc"];
+    api [label="Android API: classes of the framework, then Binder", fillcolor="#e8e0f0", width=7.6];
+    s1 -> a1 [label=" compiler, D8 or R8"]; s2 -> a2 [label=" compiler, NDK"];
+    s3 -> a3 [label=" packaging"]; s4 -> a4 [label=" packaging"];
+    a1 -> e1; a2 -> e2; a3 -> e3; a4 -> e4;
+    e1 -> api [label=" direct"]; e2 -> api [label=" JNI"]; e3 -> api [label=" JNI"]; e4 -> api [label=" bridge, JNI"];
+}

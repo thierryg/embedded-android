@@ -1,0 +1,14 @@
+// ch32-planes.dot - five layers and two planes: the GPU merges those that do not fit
+digraph planes {
+  rankdir=LR; nodesep=0.12; ranksep=0.55;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style=filled, fillcolor="#dbe9f6", width=1.25];
+  edge [fontname="Helvetica", fontsize=9.5];
+  tb [label="taskbar"]; sb [label="status bar"]; dim [label="dim (color)", fillcolor="#f8d7da"];
+  app [label="application"]; video [label="video (YUV)"];
+  re [label="RenderEngine\nclient target", fillcolor="#e2f0d9"];
+  p3 [label="plane, z = 1\nRGBA", fillcolor="#fff2cc"];
+  p2 [label="plane, z = 0\nYUV, scaling", fillcolor="#fff2cc"];
+  crtc [label="CRTC\nthen the panel", fillcolor="#eeeeee"];
+  tb -> re [label="CLIENT"]; sb -> re; dim -> re; app -> re; video -> p2 [label="DEVICE", weight=4];
+  re -> p3; p3 -> crtc; p2 -> crtc;
+}

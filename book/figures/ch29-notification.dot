@@ -1,0 +1,21 @@
+// ch29-notification.dot - the path of a notification
+digraph notification {
+  rankdir=TB; nodesep=0.3; ranksep=0.34;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style=filled, fillcolor="#e2f0d9"];
+  edge [fontname="Helvetica", fontsize=9.5];
+  app [label="Application\nNotificationManager.notify()", fillcolor="#dbe9f6"];
+  subgraph cluster_nms { label="NotificationManagerService"; fontname="Helvetica"; fontsize=10; color="#6a9a4a";
+    enqueue [label="enqueueNotificationInternal()\npermission, channel, limits: 50 and 5 per second"];
+    ext [label="signal extractors, in the order of a resource\nchannel, bubble, people, mode, importance..."];
+    sort [label="RankingHelper.sort()"];
+    buzz [label="NotificationAttentionHelper\nsound, vibration, light"];
+    listeners [label="NotificationListeners"];
+    enqueue -> ext -> sort -> buzz -> listeners; }
+  nas [label="Assistant\nadjusts, groups, classifies", fillcolor="#e8e0f0"];
+  ui [label="SystemUI\nshade, icons, lock screen", fillcolor="#fff2cc"];
+  launcher [label="Launcher\ndots", fillcolor="#fff2cc"];
+  other [label="Watch, car,\nkiosk application", fillcolor="#fff2cc"];
+  app -> enqueue [label=" Binder"];
+  enqueue -> nas [style=dashed, constraint=false, label="enqueued"]; nas -> ext [style=dashed, constraint=false, label="adjustment"];
+  listeners -> {ui launcher other};
+}

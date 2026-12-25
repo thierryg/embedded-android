@@ -1,0 +1,27 @@
+// ch04b-pipeline.dot - from the sources to the files of /data/app
+digraph pipeline {
+    rankdir=TB; nodesep=0.22; ranksep=0.36;
+    node [fontname="Helvetica", fontsize=11, shape=box, style=filled, color="#555555", fillcolor="#dbe9f6", margin="0.1,0.06"];
+    edge [fontname="Helvetica", fontsize=10, color="#555555"];
+    { rank=same;
+      res [label="res/, manifest"]; aidl [label="*.aidl"]; java [label="*.java, *.kt"];
+      lib [label="libraries\n.jar, .aar"]; cc [label="*.c, *.cpp, *.rs"]; }
+    node [fillcolor="#e2f0d9"];
+    flat [label="*.flat"]; gen [label="*.java"]; class [label="*.class"]; so [label="lib*.so"];
+    linked [label="AndroidManifest.xml (binary)\nresources.arsc, res/"];
+    R [label="R.java, R.txt\naapt.pro"]; dex [label="classes*.dex"]; map [label="mapping.txt", fillcolor="#eeeeee"];
+    res -> flat [label=" aapt2 compile"]; flat -> linked [label=" aapt2 link"]; flat -> R [label=" aapt2 link"];
+    aidl -> gen [label=" aidl"]; gen -> class; java -> class [label=" kotlinc, javac"]; lib -> class [label=" classpath"];
+    {rank=same; flat; gen;} {rank=same; class; R;} class -> R [dir=back, constraint=false]; cc -> so [label=" clang"];
+    class -> dex [label=" d8, r8"]; class -> map [label=" r8"];
+    apk [label="unsigned ZIP", fillcolor="#fff2cc"];
+    linked -> apk; dex -> apk; so -> apk [label=" zip -0"];
+    signed [label="app.apk   (app.apk.idsig)", fillcolor="#f8d7da"];
+    apk -> signed [label=" zipalign -P 16, then apksigner"];
+    aab [label="app.aab, for a store", fillcolor="#fff2cc"];
+    splits [label="base-master.apk, base-fr.apk,\nbase-x86_64.apk...", fillcolor="#f8d7da"];
+    linked -> aab [style=dashed, label=" with --proto-format"]; dex -> aab [style=dashed]; so -> aab [style=dashed];
+    aab -> splits [style=dashed, label=" bundletool: split, align, sign"];
+    device [label="/data/app/~~.../PACKAGE-.../\nbase.apk, split_*.apk, lib/, oat/x86_64/base.odex, .vdex", fillcolor="#e8e0f0"];
+    signed -> device [label=" package manager, artd"]; splits -> device [style=dashed, label=" those of this device"];
+}

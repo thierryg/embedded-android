@@ -1,0 +1,23 @@
+// ch28-doze.dot - the state machine of deep Doze, from DeviceIdleController.java
+digraph doze {
+  rankdir=TB; nodesep=0.35; ranksep=0.42;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#eeeeee"];
+  edge [fontname="Helvetica", fontsize=9.5];
+  active   [label="ACTIVE\nscreen on, or charging", fillcolor="#e2f0d9"];
+  inactive [label="INACTIVE\nscreen off, on battery"];
+  pending  [label="IDLE_PENDING\nwaits for a significant motion"];
+  sensing  [label="SENSING\nis the device still?"];
+  locating [label="LOCATING\ncrossed at once today (see text)"];
+  idle     [label="IDLE\nno network, no wake lock, alarms deferred", fillcolor="#dbe9f6"];
+  maint    [label="IDLE_MAINTENANCE\njobs, alarms and network run", fillcolor="#fff2cc"];
+  quick    [label="QUICK_DOZE_DELAY\nbattery saver on"];
+  {rank=same; inactive; quick}
+  {rank=same; idle; maint}
+  active -> inactive [label=" screen off"];
+  active -> quick [label=" screen off, quick Doze"];
+  inactive -> pending -> sensing -> locating -> idle;
+  quick -> idle [label=" 1 min"];
+  idle -> maint [label=" 1 h, then 2, 4, 6 h"];
+  maint -> idle [label=" 5 to 10 min, or work done"];
+  sensing -> active [label="motion, screen on\nor charger, from\nany state", style=dashed, constraint=false];
+}

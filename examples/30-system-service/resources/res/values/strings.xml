@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- strings.xml - the texts of the permission, shown by Settings. -->
+<resources>
+    <string name="permission_label">control the opal device</string>
+    <string name="permission_description">Allows the app to change the level of the opal device.</string>
+</resources>

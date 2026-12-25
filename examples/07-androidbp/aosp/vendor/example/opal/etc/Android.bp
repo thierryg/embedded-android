@@ -1,0 +1,49 @@
+// vendor/example/opal/etc/Android.bp - files that are not compiled
+
+// [snippet:etc]
+// A configuration file, installed as /vendor/etc/opal/opal.conf
+prebuilt_etc {
+    name: "opal.conf",
+    src: "opal.conf",
+    sub_dir: "opal",
+    soc_specific: true,
+}
+
+// A shell script, installed as /vendor/bin/opal-report
+sh_binary {
+    name: "opal-report",
+    src: "opal-report.sh",
+    filename_from_src: false,
+    soc_specific: true,
+}
+
+// A list of files under one name. Other modules write srcs: [":opal-schemas"].
+filegroup {
+    name: "opal-schemas",
+    srcs: ["*.schema"],
+}
+
+// A command that produces a file. It only sees the inputs and the tools that are declared.
+genrule {
+    name: "opal-defaults-json",
+    srcs: [":opal-schemas"],
+    tools: ["opal-schema2json"],
+    cmd: "$(location opal-schema2json) $(in) > $(out)",
+    out: ["opal-defaults.json"],
+}
+
+prebuilt_etc {
+    name: "opal-defaults.json",
+    src: ":opal-defaults-json",
+    sub_dir: "opal",
+    soc_specific: true,
+}
+
+// The tool of the genrule, for the build machine
+python_binary_host {
+    name: "opal-schema2json",
+    main: "schema2json.py",
+    srcs: ["schema2json.py"],
+}
+
+// [/snippet]

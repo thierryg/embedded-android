@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- sample.xml: 30 of the 1089 projects of manifest_17174557.xml, Android 17 QPR2 (build
+     CP4A.261205.010), published by ci.android.com. Used by the test of this example. -->
+<manifest>
+  <remote name="aosp" fetch="https://android.googlesource.com/" review="https://android.googlesource.com/" />
+  <default revision="android17-qpr2-release" remote="aosp" sync-j="4" />
+  <superproject name="platform/superproject" remote="aosp" revision="android-latest-release" />
+  <project path="build/make" name="platform/build" groups="pdk,sysui-studio" revision="db2af4273fbe327f4d082f92e42193fbbedc3d1b" />
+  <project path="build/blueprint" name="platform/build/blueprint" groups="pdk,tradefed" revision="28f71a0a1ed9a49ae3d8a769f62c6dd8851d1013" />
+  <project path="build/release" name="platform/build/release" groups="pdk,tradefed,sysui-studio" revision="1dd4bb079b8d31788dded6bb16758b868944e225" />
+  <project path="build/soong" name="platform/build/soong" groups="pdk,tradefed,sysui-studio" revision="dd2b84ae971545ef09410d658e19cc83722e4c9a" />
+  <project path="art" name="platform/art" groups="pdk" revision="17abc0efe3aaf5bf18abc9de2c3c9d01f7af84d2" />
+  <project path="bionic" name="platform/bionic" groups="pdk" revision="1e1721d77f0129d8c097bc7a745c65cece499ae1" />
+  <project path="bootable/recovery" name="platform/bootable/recovery" groups="pdk" revision="e22a98009c3411d2abb521998a75b09aeb223ba1" />
+  <project path="cts" name="platform/cts" groups="cts,pdk-cw-fs,pdk-fs" revision="fd677cece0bb6dbfb0d4e662ad7af28180706830" />
+  <project path="device/google/cuttlefish" name="device/google/cuttlefish" groups="device,pdk" revision="2258630a0f683a875b0d84c387e9c4cddd69c406" />
+  <project path="external/boringssl" name="platform/external/boringssl" groups="pdk" revision="6f172f68409721f9e895a6c48d19f021690abbb7" />
+  <project path="external/sqlite" name="platform/external/sqlite" groups="pdk" revision="649ba08387dae96d9619da59c9b995516bc13f36" />
+  <project path="external/toybox" name="platform/external/toybox" groups="pdk" revision="9e75892058ab92e7bf0fa546d1ed31999564fe3c" />
+  <project path="frameworks/av" name="platform/frameworks/av" groups="pdk,sysui-studio" revision="358ba8a2ab5cfa9316d24bce62fe5f3fd42dc50e" />
+  <project path="frameworks/base" name="platform/frameworks/base" groups="pdk-cw-fs,pdk-fs,sysui-studio" revision="008444ab4b0b846a884dcbe6de97d8d5cd4e7451" />
+  <project path="frameworks/native" name="platform/frameworks/native" groups="pdk,sysui-studio" revision="593e3052380a5890d9c5fcefcda1e7275f6a2c01" />
+  <project path="hardware/interfaces" name="platform/hardware/interfaces" groups="pdk,sysui-studio" revision="ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356" />
+  <project path="kernel/configs" name="kernel/configs" groups="vts,pdk" revision="0fa04baabcdbb9583a8441936679932a81b325de" />
+  <project path="libcore" name="platform/libcore" groups="pdk,sysui-studio" revision="ede156937d5b3214b33b6089dcf908d3003262ad" />
+  <project path="packages/apps/Settings" name="platform/packages/apps/Settings" groups="pdk-fs,pdk-cw-tvc,sysui-studio" revision="b4105a769c098f3a9e80f4f97487cde1118c9ffd" />
+  <project path="packages/modules/adb" name="platform/packages/modules/adb" groups="pdk" revision="9a91d7d1e4a70e449b87f7e4131b38869e92b5ef" />
+  <project path="packages/modules/Connectivity" name="platform/packages/modules/Connectivity" groups="pdk-cw-fs,pdk-fs" revision="0aadd7d299818ab59e0b8e231dd280e5bf214e2e" />
+  <project path="packages/modules/Wifi" name="platform/packages/modules/Wifi" groups="pdk-cw-fs,pdk-fs,sysui-studio" revision="ad9e09123cdc332e21b4e66186d2b71d9a097f7c" />
+  <project path="prebuilts/build-tools" name="platform/prebuilts/build-tools" groups="pdk,sysui-studio" clone-depth="1" revision="e140418eb4753f83275e36ab4490d4724dea3e0e" />
+  <project path="prebuilts/siso" name="platform/prebuilts/siso" groups="pdk" clone-depth="1" revision="0d89f2fc14ae536f08cd8186ff8ec26eb50eb415" />
+  <project path="system/core" name="platform/system/core" groups="pdk" revision="f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a" />
+  <project path="system/memory/lmkd" name="platform/system/memory/lmkd" groups="pdk" revision="d99f40f0d5872c3956dd41c324433eeda96bf08c" />
+  <project path="system/sepolicy" name="platform/system/sepolicy" groups="pdk" revision="7e7e42e3ff01369c815bc4d4bd9d80e032f92d2b" />
+  <project path="system/zygote" name="platform/system/zygote" groups="pdk" revision="832bcbb42ebcdab4a985274cbb25507a55e39784" />
+  <project path="tools/metalava" name="platform/tools/metalava" groups="pdk,tools" revision="18ac968eeade426c0bcf238536ed498fad386683" />
+  <project path="trusty/kernel" name="trusty/lk/trusty" groups="trusty,pdk" revision="a73ac68f8e38ad281a3dac5361c9360b0c89cf52" />
+</manifest>

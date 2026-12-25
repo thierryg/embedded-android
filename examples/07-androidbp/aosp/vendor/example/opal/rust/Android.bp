@@ -1,0 +1,33 @@
+// vendor/example/opal/rust/Android.bp - a Rust library, a command that uses it, and its tests
+
+// [snippet:rust]
+rust_library {
+    name: "libopal_color",
+    crate_name: "opal_color", // the name in "use opal_color::..."; "lib" + crate_name gives the module
+    srcs: ["src/lib.rs"], // only the root of the crate: rustc finds the other files
+    host_supported: true,
+    vendor_available: true,
+}
+
+rust_binary {
+    name: "opalctl",
+    srcs: ["src/main.rs"],
+    edition: "2021",
+    rustlibs: [
+        "libbinder_rs",
+        "libopal_color",
+        "org.example.opal-V1-rust",
+    ],
+    system_ext_specific: true, // /system_ext/bin/opalctl
+}
+
+// The tests written in lib.rs under #[cfg(test)]
+rust_test {
+    name: "libopal_color_test",
+    crate_name: "opal_color",
+    srcs: ["src/lib.rs"],
+    test_suites: ["general-tests"],
+    auto_gen_config: true,
+}
+
+// [/snippet]

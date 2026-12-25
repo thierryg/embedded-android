@@ -1,0 +1,3 @@
+# led.schema - name and default value of the parameters
+max_level 200
+ramp_ms 40

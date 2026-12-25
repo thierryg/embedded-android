@@ -1,0 +1,18 @@
+// ch48-order.dot - steps of a bring-up with their criterion
+digraph g {
+  rankdir=TB; nodesep=0.3; ranksep=0.3;
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=10.5, margin="0.12,0.05"];
+  edge [arrowsize=0.7, fontname="Helvetica", fontsize=9.5];
+  s0 [label="0. Console, remote power and flash\nproof: characters on the UART", fillcolor="#eeeeee"];
+  s1 [label="1. Linux with BusyBox\nproof: storage, USB, reboot", fillcolor="#dbe9f6"];
+  s2 [label="2. Boot loader\nproof: fastboot, slots, Verified Boot", fillcolor="#dbe9f6"];
+  s3 [label="3. init and adb: opal_mini\nproof: root shell", fillcolor="#fff2cc"];
+  s4 [label="4. Framework, software HALs: opal_soft\nproof: sys.boot_completed=1", fillcolor="#e2f0d9"];
+  s5 [label="5. Display, then GPU\nproof: 60 frames per second", fillcolor="#e2f0d9"];
+  s6 [label="6. One HAL at a time\nproof: its VTS test", fillcolor="#e2f0d9"];
+  s7 [label="7. SELinux enforcing, Verified Boot, OTA\nproof: user build, updated twice", fillcolor="#f8d7da"];
+  s8 [label="8. VTS, CTS, power, thermal\nproof: reports", fillcolor="#e8e0f0"];
+  {rank=same; s1; s2;}
+  {rank=same; s5; s7;}
+  s0 -> s1; s0 -> s2; s1 -> s3; s2 -> s3; s3 -> s4; s4 -> s5; s4 -> s7; s5 -> s6; s6 -> s8; s7 -> s8;
+}

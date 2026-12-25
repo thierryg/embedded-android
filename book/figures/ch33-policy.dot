@@ -1,0 +1,19 @@
+// From the attributes of a stream to a device: the objects of the audio policy.
+digraph policy {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.3, ranksep=0.38];
+  node [shape=record, style=filled, fontname="Helvetica", fontsize=10.5, fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=9.5];
+  attr [label="{audio_attributes_t|usage = MEDIA\lcontent type = MUSIC\lflags, tags\l}"];
+  strat [label="{product strategy|STRATEGY_MEDIA\l}", fillcolor="#e2f0d9"];
+  vol [label="{volume group|AUDIO_STREAM_MUSIC\lcurves: index to dB, per device\l}", fillcolor="#e2f0d9"];
+  eng [label="{Engine|getOutputDevicesForAttributes()\l}", fillcolor="#e2f0d9"];
+  dev [label="{device port|Speaker, headset, USB...\lconnected or not\l}", fillcolor="#fff2cc"];
+  prof [label="{mix port (IOProfile)|formats, rates, channels\lflags: PRIMARY, FAST, DEEP_BUFFER...\lroutes to device ports\l}", fillcolor="#fff2cc"];
+  out [label="{output (thread of AudioFlinger)|I/O handle\l}", fillcolor="#e8e0f0"];
+  patch [label="{patch|mix port config to device port config\l}", fillcolor="#e8e0f0"];
+  attr -> strat; attr -> vol;
+  strat -> eng; dev -> eng [label=" available devices"];
+  eng -> prof [label=" chosen device"];
+  prof -> out [label=" opened"]; out -> patch; 
+  vol -> out [label=" gain of the track"];
+}

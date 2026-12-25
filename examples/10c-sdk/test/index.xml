@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- index.xml - a repository of three invented packages, in the format of repository2-4.xml -->
+<sdk:sdk-repository xmlns:sdk="http://schemas.android.com/sdk/android/repo/repository2/04">
+  <license id="opal-license" type="text">Text of the license.</license>
+  <channel id="channel-0">stable</channel>
+  <channel id="channel-3">canary</channel>
+  <remotePackage path="opal-tools;1.2.3">
+    <revision><major>1</major><minor>2</minor><micro>3</micro></revision>
+    <display-name>Tools of opal 1.2.3</display-name>
+    <uses-license ref="opal-license"/>
+    <channelRef ref="channel-0"/>
+    <archives>
+      <archive><complete><size>1500000</size><url>opal-linux.zip</url></complete>
+        <host-os>linux</host-os></archive>
+      <archive><complete><size>1600000</size><url>opal-win.zip</url></complete>
+        <host-os>windows</host-os></archive>
+    </archives>
+  </remotePackage>
+  <remotePackage path="opal-tools;2.0.0-rc1">
+    <revision><major>2</major><minor>0</minor><micro>0</micro><preview>1</preview></revision>
+    <uses-license ref="opal-license"/>
+    <channelRef ref="channel-3"/>
+    <archives><archive><complete><size>1700000</size><url>opal2.zip</url></complete></archive></archives>
+  </remotePackage>
+  <remotePackage path="platforms;android-37.2-opal">
+    <revision><major>4</major></revision>
+    <uses-license ref="opal-license"/>
+    <channelRef ref="channel-0"/>
+    <archives><archive><complete><size>68000000</size><url>platform-opal.zip</url></complete></archive></archives>
+  </remotePackage>
+</sdk:sdk-repository>

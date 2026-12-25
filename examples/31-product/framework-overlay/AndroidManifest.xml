@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml of the overlay of the framework. isStatic: enabled from the start of the
+     zygote, impossible to disable. The highest priority wins inside a partition. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+        package="org.example.opal.product.framework"
+        android:versionCode="1" android:versionName="1">
+    <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="37"/>
+    <overlay android:targetPackage="android" android:isStatic="true" android:priority="100"/>
+    <application android:hasCode="false"/>
+</manifest>

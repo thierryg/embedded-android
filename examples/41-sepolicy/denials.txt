@@ -1,0 +1,5 @@
+12-24 18:00:01.120  1893  1893 W auditd  : type=1400 audit(0.0:41): avc:  denied  { search } for  comm="opald" name="opal" dev="dm-17" ino=612 scontext=u:r:opald:s0 tcontext=u:object_r:opal_data_file:s0 tclass=dir permissive=1
+12-24 18:00:01.121  1893  1893 W auditd  : type=1400 audit(0.0:42): avc:  denied  { create } for  comm="opald" name="state" scontext=u:r:opald:s0 tcontext=u:object_r:opal_data_file:s0 tclass=file permissive=1
+12-24 18:00:01.121  1893  1893 W auditd  : type=1400 audit(0.0:43): avc:  denied  { write open } for  comm="opald" path="/data/misc/opal/state" dev="dm-17" ino=613 scontext=u:r:opald:s0 tcontext=u:object_r:opal_data_file:s0 tclass=file permissive=1
+12-24 18:00:02.300  1893  1893 W auditd  : type=1400 audit(0.0:44): avc:  denied  { read } for  comm="opald" name="packages.list" dev="dm-17" ino=99 scontext=u:r:opald:s0 tcontext=u:object_r:packages_list_file:s0 tclass=file permissive=0
+12-24 18:00:03.500   422   422 E SELinux : avc:  denied  { find } for pid=1893 uid=1000 name=vold scontext=u:r:shell:s0 tcontext=u:object_r:vold_service:s0 tclass=service_manager permissive=0

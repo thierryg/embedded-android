@@ -1,0 +1,4 @@
+<!-- manifest.xml - the level of HAL compatibility of the device; the HALs come from the
+     vintf_fragment of each module and are merged into this file. -->
+<manifest version="1.0" type="device" target-level="202604">
+</manifest>

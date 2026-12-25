@@ -1,0 +1,53 @@
+# expected.txt - what the Kernel Self-Protection Project advises, and the answer of Android.
+# Kind | name | advised values, separated by commas | remark printed when the value differs
+config|CONFIG_RANDOMIZE_BASE|y|
+config|CONFIG_RANDOMIZE_KSTACK_OFFSET_DEFAULT|y|boot parameter randomize_kstack_offset=1
+config|CONFIG_STRICT_KERNEL_RWX|y|
+config|CONFIG_STRICT_MODULE_RWX|y|
+config|CONFIG_VMAP_STACK|y|
+config|CONFIG_STACKPROTECTOR_STRONG|y|
+config|CONFIG_CFI|y|
+config|CONFIG_INIT_STACK_ALL_ZERO|y|
+config|CONFIG_INIT_ON_ALLOC_DEFAULT_ON|y|
+config|CONFIG_INIT_ON_FREE_DEFAULT_ON|y|boot parameter init_on_free=1
+config|CONFIG_HARDENED_USERCOPY|y|
+config|CONFIG_FORTIFY_SOURCE|y|
+config|CONFIG_UBSAN_BOUNDS|y|
+config|CONFIG_UBSAN_TRAP|y|
+config|CONFIG_LIST_HARDENED|y|
+config|CONFIG_BUG_ON_DATA_CORRUPTION|y|
+config|CONFIG_SLAB_FREELIST_RANDOM|y|
+config|CONFIG_SLAB_FREELIST_HARDENED|y|
+config|CONFIG_SLAB_BUCKETS|y|
+config|CONFIG_RANDOM_KMALLOC_CACHES|y|not in the GKI
+config|CONFIG_SLAB_MERGE_DEFAULT|n|
+config|CONFIG_KFENCE|y|
+config|CONFIG_ZERO_CALL_USED_REGS|y|
+config|CONFIG_RANDSTRUCT_FULL|y|would change the interface of the modules
+config|CONFIG_MODULE_SIG|y|
+config|CONFIG_MODULE_SIG_FORCE|y|modules of the vendor are not signed: MODULE_SIG_PROTECT
+config|CONFIG_STATIC_USERMODEHELPER|y|
+config|CONFIG_SECCOMP_FILTER|y|
+config|CONFIG_DEVMEM|n|
+config|CONFIG_KEXEC|n|
+config|CONFIG_PROC_KCORE|n|
+config|CONFIG_LEGACY_TIOCSTI|n|SELinux: neverallowxperm on TIOCSTI
+config|CONFIG_SECURITY_YAMA|y|SELinux: rules on process:ptrace
+config|CONFIG_SECURITY_LOCKDOWN_LSM|y|SELinux: root is confined too
+config|CONFIG_SECURITY_LANDLOCK|y|
+config|CONFIG_SECURITY_SELINUX_DEVELOP|n|init of a user build refuses the permissive mode
+sysctl|kernel.kptr_restrict|1,2|
+sysctl|kernel.dmesg_restrict|1|SELinux: applications have no syslog_read
+sysctl|kernel.perf_event_paranoid|2,3|SELinux: class perf_event
+sysctl|kernel.unprivileged_bpf_disabled|1,2|SELinux: class bpf
+sysctl|kernel.io_uring_disabled|1,2|SELinux: class io_uring, and seccomp in applications
+sysctl|kernel.randomize_va_space|2|
+sysctl|kernel.modules_disabled|1|SELinux: modules come from read-only partitions
+sysctl|kernel.sysrq|0|
+sysctl|kernel.panic_on_oops|1|
+sysctl|vm.unprivileged_userfaultfd|0|
+sysctl|vm.mmap_min_addr|32768,65536|
+sysctl|fs.suid_dumpable|0|
+sysctl|fs.protected_symlinks|1|SELinux: services do not read the links of applications
+sysctl|fs.protected_hardlinks|1|SELinux: applications have no permission link outside
+sysctl|net.core.bpf_jit_harden|1,2|SELinux: only bpfloader has prog_load

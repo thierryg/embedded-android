@@ -1,0 +1,32 @@
+// ch11-slot.dot - how the bootloader chooses what to start (A/B device)
+digraph slot {
+    rankdir=TB; nodesep=0.35; ranksep=0.3;
+    node [fontname="Helvetica", fontsize=10, shape=box, style="filled,rounded", fillcolor="#dbe9f6", color="#555555"];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    reset [label="Power on or reset", fillcolor="#eeeeee"];
+    keys [label="Key combination, or\ncommand in misc?", shape=diamond, style=filled, fillcolor="#fff2cc"];
+    fastboot [label="Bootloader mode\n(fastboot over USB)", fillcolor="#e8e0f0"];
+    pick [label="Slot with the highest priority\nthat is successful or has tries left"];
+    none [label="No slot left:\nfastboot or repair mode", fillcolor="#f8d7da"];
+    dec [label="Not yet successful:\ntries left = tries left - 1"];
+    avb [label="Verified Boot of the slot", shape=diamond, style=filled, fillcolor="#fff2cc"];
+    bad [label="Slot marked unbootable", fillcolor="#f8d7da"];
+    load [label="Load kernel, ramdisks, DTB;\nwrite the bootconfig"];
+    rec [label="Recovery requested?", shape=diamond, style=filled, fillcolor="#fff2cc"];
+    normal [label="Kernel, with\nforce_normal_boot=1", fillcolor="#e2f0d9"];
+    recovery [label="Kernel, without it:\nthe ramdisk is the recovery", fillcolor="#e2f0d9"];
+    reset -> keys;
+    keys -> fastboot [label="bootloader"];
+    keys -> pick [label="no, or recovery"];
+    pick -> none [label="none"];
+    pick -> dec -> avb;
+    avb -> bad [label="refused, locked"];
+    bad -> pick;
+    avb -> load [label="accepted"];
+    load -> rec;
+    rec -> normal [label="no"];
+    rec -> recovery [label="yes"];
+    { rank=same; pick; none; }
+    { rank=same; keys; fastboot; }
+    { rank=same; avb; bad; }
+}

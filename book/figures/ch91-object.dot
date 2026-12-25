@@ -1,0 +1,11 @@
+// ch91-object.dot - what a reference, an object and a class are in memory.
+digraph g {
+  rankdir=LR; nodesep=0.3; ranksep=0.6;
+  node [shape=record, style=filled, fontname="Helvetica", fontsize=11, fillcolor="#eeeeee"];
+  edge [fontname="Helvetica", fontsize=10];
+  refs [label="stack of the thread|<a> Sensor object|<b> Object other", fillcolor="#fff2cc"];
+  obj [label="<h> object Constant (heap)|<c> class|lock word|value = 1", fillcolor="#dbe9f6"];
+  cls [label="<h> class Constant|read()|describe() (from Sensor)|toString() (from Object)|static fields", fillcolor="#e2f0d9"];
+  code [label="<h> code of read()|DEX or compiled", fillcolor="#e8e0f0"];
+  refs:a -> obj:h; refs:b -> obj:h; obj:c -> cls:h; cls -> code:h [label="a call follows\nthis path"];
+}

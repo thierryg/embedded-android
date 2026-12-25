@@ -1,0 +1,20 @@
+# opal_updater.te - domain of the updater application (privileged, with its own UID).
+#
+# The domains of ordinary privileged applications cannot find update_engine_service: in AOSP only
+# system_server, gmscore_app, and the applications with the UID system can.
+type opal_updater, domain;
+typeattribute opal_updater coredomain;
+app_domain(opal_updater)
+net_domain(opal_updater)
+
+# [snippet:updater]
+# The API of the framework, and the service of update_engine, which calls the application back.
+allow opal_updater { app_api_service system_api_service }:service_manager find;
+allow opal_updater update_engine_service:service_manager find;
+binder_call(opal_updater, update_engine)
+binder_call(update_engine, opal_updater)
+
+# Files that update_engine reads: /data/ota_package.
+allow opal_updater ota_package_file:dir rw_dir_perms;
+allow opal_updater ota_package_file:file create_file_perms;
+# [/snippet]

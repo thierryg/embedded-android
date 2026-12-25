@@ -1,0 +1,219 @@
+12-24 17:50:22.977   584   584 W libbinder.ServiceManagerCppClient: Waited one second for gsiservice (is service started? Number of threads started in the threadpool: 0. Are binder threads started and available?)
+12-24 17:50:24.033   403   403 I servicemanager: Caller(pid=624,uid=1013,sid=u:r:hal_drm_clearkey_aidl:s0) Could not find android.hardware.drm.IDecryptFactory/clearkey in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:24.960   601   601 I boot_progress_start: 11720
+12-24 17:50:25.636   403   403 I servicemanager: Caller(pid=682,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:25.637   403   403 I servicemanager: Caller(pid=682,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:25.638   403   403 I servicemanager: Caller(pid=682,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:25.638   403   403 I servicemanager: Caller(pid=682,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:26.274   720   720 F DEBUG   : Cmdline: /system/bin/audioserver
+12-24 17:50:26.274   720   720 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000 (read)
+12-24 17:50:26.274   720   720 F DEBUG   :       #00 pc 00000000000d6cfd  /system/bin/audioserver (android::AudioFlinger::onFirstRef()+749)
+12-24 17:50:26.274   720   720 F DEBUG   :       #01 pc 0000000000078d80  /system/bin/audioserver (main.cfi+416)
+12-24 17:50:26.274   720   720 F DEBUG   :       #02 pc 00000000000c314a  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+106)
+12-24 17:50:26.652   403   403 I servicemanager: Caller(pid=758,uid=0,sid=u:r:usbd:s0) Could not find android.hardware.usb.gadget.IUsbGadget/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:27.332   601   601 I boot_progress_preload_start: 14092
+12-24 17:50:30.172   403   403 I servicemanager: Caller(pid=829,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:30.176   403   403 I servicemanager: Caller(pid=829,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:30.184   403   403 I servicemanager: Caller(pid=829,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:30.186   403   403 I servicemanager: Caller(pid=829,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:30.380   836   836 F DEBUG   : Cmdline: /system/bin/audioserver
+12-24 17:50:30.380   836   836 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000 (read)
+12-24 17:50:30.380   836   836 F DEBUG   :       #00 pc 00000000000d6cfd  /system/bin/audioserver (android::AudioFlinger::onFirstRef()+749)
+12-24 17:50:30.380   836   836 F DEBUG   :       #01 pc 0000000000078d80  /system/bin/audioserver (main.cfi+416)
+12-24 17:50:30.380   836   836 F DEBUG   :       #02 pc 00000000000c314a  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+106)
+12-24 17:50:30.839   601   601 I boot_progress_preload_end: 17599
+12-24 17:50:31.343   843   843 I boot_progress_system_run: 18102
+12-24 17:50:32.126   843   843 I boot_progress_pms_start: 18886
+12-24 17:50:32.444   843   843 I boot_progress_pms_system_scan_start: 19204
+12-24 17:50:35.350   843   843 I boot_progress_pms_data_scan_start: 22110
+12-24 17:50:35.372   403   403 I servicemanager: Caller(pid=918,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:35.363   843   843 I boot_progress_pms_scan_end: 22123
+12-24 17:50:35.377   403   403 I servicemanager: Caller(pid=918,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:35.390   403   403 I servicemanager: Caller(pid=918,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:35.393   403   403 I servicemanager: Caller(pid=918,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:36.002   925   925 F DEBUG   : Cmdline: /system/bin/audioserver
+12-24 17:50:36.002   925   925 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000 (read)
+12-24 17:50:36.002   925   925 F DEBUG   :       #00 pc 00000000000d6cfd  /system/bin/audioserver (android::AudioFlinger::onFirstRef()+749)
+12-24 17:50:36.002   925   925 F DEBUG   :       #01 pc 0000000000078d80  /system/bin/audioserver (main.cfi+416)
+12-24 17:50:36.002   925   925 F DEBUG   :       #02 pc 00000000000c314a  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+106)
+12-24 17:50:36.278   843   843 I boot_progress_pms_ready: 23037
+12-24 17:50:40.171   403   403 I servicemanager: Caller(pid=1031,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:40.175   403   403 I servicemanager: Caller(pid=1031,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:40.179   403   403 I servicemanager: Caller(pid=1031,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:40.181   403   403 I servicemanager: Caller(pid=1031,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:40.368  1039  1039 F DEBUG   : Cmdline: /system/bin/audioserver
+12-24 17:50:40.368  1039  1039 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000 (read)
+12-24 17:50:40.368  1039  1039 F DEBUG   :       #00 pc 00000000000d6cfd  /system/bin/audioserver (android::AudioFlinger::onFirstRef()+749)
+12-24 17:50:40.368  1039  1039 F DEBUG   :       #01 pc 0000000000078d80  /system/bin/audioserver (main.cfi+416)
+12-24 17:50:40.368  1039  1039 F DEBUG   :       #02 pc 00000000000c314a  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+106)
+12-24 17:50:45.213   403   403 I servicemanager: Caller(pid=1047,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:45.214   403   403 I servicemanager: Caller(pid=1047,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:45.224   403   403 I servicemanager: Caller(pid=1047,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:45.225   403   403 I servicemanager: Caller(pid=1047,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:45.434  1054  1054 F DEBUG   : Cmdline: /system/bin/audioserver
+12-24 17:50:45.434  1054  1054 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000 (read)
+12-24 17:50:45.434  1054  1054 F DEBUG   :       #00 pc 00000000000d6cfd  /system/bin/audioserver (android::AudioFlinger::onFirstRef()+749)
+12-24 17:50:45.434  1054  1054 F DEBUG   :       #01 pc 0000000000078d80  /system/bin/audioserver (main.cfi+416)
+12-24 17:50:45.434  1054  1054 F DEBUG   :       #02 pc 00000000000c314a  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+106)
+12-24 17:50:50.206   403   403 I servicemanager: Caller(pid=1064,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:50.208   403   403 I servicemanager: Caller(pid=1064,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:50.213   403   403 I servicemanager: Caller(pid=1064,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:50.214   403   403 I servicemanager: Caller(pid=1064,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:50.400  1071  1071 F DEBUG   : Cmdline: /system/bin/audioserver
+12-24 17:50:50.400  1071  1071 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000 (read)
+12-24 17:50:50.400  1071  1071 F DEBUG   :       #00 pc 00000000000d6cfd  /system/bin/audioserver (android::AudioFlinger::onFirstRef()+749)
+12-24 17:50:50.400  1071  1071 F DEBUG   :       #01 pc 0000000000078d80  /system/bin/audioserver (main.cfi+416)
+12-24 17:50:50.400  1071  1071 F DEBUG   :       #02 pc 00000000000c314a  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+106)
+12-24 17:50:55.188   403   403 I servicemanager: Caller(pid=1079,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:55.190   403   403 I servicemanager: Caller(pid=1079,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:55.192   403   403 I servicemanager: Caller(pid=1079,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:55.196   403   403 I servicemanager: Caller(pid=1079,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:50:55.374  1086  1086 F DEBUG   : Cmdline: /system/bin/audioserver
+12-24 17:50:55.374  1086  1086 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000 (read)
+12-24 17:50:55.374  1086  1086 F DEBUG   :       #00 pc 00000000000d6cfd  /system/bin/audioserver (android::AudioFlinger::onFirstRef()+749)
+12-24 17:50:55.374  1086  1086 F DEBUG   :       #01 pc 0000000000078d80  /system/bin/audioserver (main.cfi+416)
+12-24 17:50:55.374  1086  1086 F DEBUG   :       #02 pc 00000000000c314a  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+106)
+12-24 17:51:00.191   403   403 I servicemanager: Caller(pid=1094,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:00.192   403   403 I servicemanager: Caller(pid=1094,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:00.193   403   403 I servicemanager: Caller(pid=1094,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:00.198   403   403 I servicemanager: Caller(pid=1094,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:00.346  1101  1101 F DEBUG   : Cmdline: /system/bin/audioserver
+12-24 17:51:00.346  1101  1101 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000 (read)
+12-24 17:51:00.346  1101  1101 F DEBUG   :       #00 pc 00000000000d6cfd  /system/bin/audioserver (android::AudioFlinger::onFirstRef()+749)
+12-24 17:51:00.346  1101  1101 F DEBUG   :       #01 pc 0000000000078d80  /system/bin/audioserver (main.cfi+416)
+12-24 17:51:00.346  1101  1101 F DEBUG   :       #02 pc 00000000000c314a  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+106)
+12-24 17:51:05.318   403   403 I servicemanager: Caller(pid=1111,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:05.330   403   403 I servicemanager: Caller(pid=1111,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:05.331   403   403 I servicemanager: Caller(pid=1111,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:05.334   403   403 I servicemanager: Caller(pid=1111,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:05.631  1118  1118 F DEBUG   : Cmdline: /system/bin/audioserver
+12-24 17:51:05.631  1118  1118 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000 (read)
+12-24 17:51:05.631  1118  1118 F DEBUG   :       #00 pc 00000000000d6cfd  /system/bin/audioserver (android::AudioFlinger::onFirstRef()+749)
+12-24 17:51:05.631  1118  1118 F DEBUG   :       #01 pc 0000000000078d80  /system/bin/audioserver (main.cfi+416)
+12-24 17:51:05.631  1118  1118 F DEBUG   :       #02 pc 00000000000c314a  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+106)
+12-24 17:51:10.162   403   403 I servicemanager: Caller(pid=1126,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:10.163   403   403 I servicemanager: Caller(pid=1126,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:10.164   403   403 I servicemanager: Caller(pid=1126,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:10.166   403   403 I servicemanager: Caller(pid=1126,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:10.288  1133  1133 F DEBUG   : Cmdline: /system/bin/audioserver
+12-24 17:51:10.288  1133  1133 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000 (read)
+12-24 17:51:10.288  1133  1133 F DEBUG   :       #00 pc 00000000000d6cfd  /system/bin/audioserver (android::AudioFlinger::onFirstRef()+749)
+12-24 17:51:10.288  1133  1133 F DEBUG   :       #01 pc 0000000000078d80  /system/bin/audioserver (main.cfi+416)
+12-24 17:51:10.288  1133  1133 F DEBUG   :       #02 pc 00000000000c314a  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+106)
+12-24 17:51:15.230   403   403 I servicemanager: Caller(pid=1144,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:15.232   403   403 I servicemanager: Caller(pid=1144,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:15.233   403   403 I servicemanager: Caller(pid=1144,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:15.234   403   403 I servicemanager: Caller(pid=1144,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:15.434  1151  1151 F DEBUG   : Cmdline: /system/bin/audioserver
+12-24 17:51:15.434  1151  1151 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000 (read)
+12-24 17:51:15.434  1151  1151 F DEBUG   :       #00 pc 00000000000d6cfd  /system/bin/audioserver (android::AudioFlinger::onFirstRef()+749)
+12-24 17:51:15.434  1151  1151 F DEBUG   :       #01 pc 0000000000078d80  /system/bin/audioserver (main.cfi+416)
+12-24 17:51:15.434  1151  1151 F DEBUG   :       #02 pc 00000000000c314a  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+106)
+12-24 17:51:20.206   403   403 I servicemanager: Caller(pid=1159,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:20.209   403   403 I servicemanager: Caller(pid=1159,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:20.210   403   403 I servicemanager: Caller(pid=1159,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:20.212   403   403 I servicemanager: Caller(pid=1159,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:20.342  1166  1166 F DEBUG   : Cmdline: /system/bin/audioserver
+12-24 17:51:20.342  1166  1166 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000 (read)
+12-24 17:51:20.342  1166  1166 F DEBUG   :       #00 pc 00000000000d6cfd  /system/bin/audioserver (android::AudioFlinger::onFirstRef()+749)
+12-24 17:51:20.342  1166  1166 F DEBUG   :       #01 pc 0000000000078d80  /system/bin/audioserver (main.cfi+416)
+12-24 17:51:20.342  1166  1166 F DEBUG   :       #02 pc 00000000000c314a  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+106)
+12-24 17:51:25.201   403   403 I servicemanager: Caller(pid=1177,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:25.202   403   403 I servicemanager: Caller(pid=1177,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:25.203   403   403 I servicemanager: Caller(pid=1177,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:25.205   403   403 I servicemanager: Caller(pid=1177,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:25.410  1184  1184 F DEBUG   : Cmdline: /system/bin/audioserver
+12-24 17:51:25.410  1184  1184 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000 (read)
+12-24 17:51:25.410  1184  1184 F DEBUG   :       #00 pc 00000000000d6cfd  /system/bin/audioserver (android::AudioFlinger::onFirstRef()+749)
+12-24 17:51:25.410  1184  1184 F DEBUG   :       #01 pc 0000000000078d80  /system/bin/audioserver (main.cfi+416)
+12-24 17:51:25.410  1184  1184 F DEBUG   :       #02 pc 00000000000c314a  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+106)
+12-24 17:51:30.225   403   403 I servicemanager: Caller(pid=1193,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:30.228   403   403 I servicemanager: Caller(pid=1193,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:30.232   403   403 I servicemanager: Caller(pid=1193,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:30.232   403   403 I servicemanager: Caller(pid=1193,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:30.439  1200  1200 F DEBUG   : Cmdline: /system/bin/audioserver
+12-24 17:51:30.439  1200  1200 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000 (read)
+12-24 17:51:30.439  1200  1200 F DEBUG   :       #00 pc 00000000000d6cfd  /system/bin/audioserver (android::AudioFlinger::onFirstRef()+749)
+12-24 17:51:30.439  1200  1200 F DEBUG   :       #01 pc 0000000000078d80  /system/bin/audioserver (main.cfi+416)
+12-24 17:51:30.439  1200  1200 F DEBUG   :       #02 pc 00000000000c314a  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+106)
+12-24 17:51:35.225   403   403 I servicemanager: Caller(pid=1334,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:35.226   403   403 I servicemanager: Caller(pid=1334,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:35.226   403   403 I servicemanager: Caller(pid=1334,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:35.227   403   403 I servicemanager: Caller(pid=1334,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:35.358  1349  1349 F DEBUG   : Cmdline: /system/bin/audioserver
+12-24 17:51:35.358  1349  1349 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000 (read)
+12-24 17:51:35.358  1349  1349 F DEBUG   :       #00 pc 00000000000d6cfd  /system/bin/audioserver (android::AudioFlinger::onFirstRef()+749)
+12-24 17:51:35.358  1349  1349 F DEBUG   :       #01 pc 0000000000078d80  /system/bin/audioserver (main.cfi+416)
+12-24 17:51:35.358  1349  1349 F DEBUG   :       #02 pc 00000000000c314a  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+106)
+12-24 17:51:40.291   403   403 I servicemanager: Caller(pid=1359,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:40.294   403   403 I servicemanager: Caller(pid=1359,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:40.304   403   403 I servicemanager: Caller(pid=1359,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:40.328   403   403 I servicemanager: Caller(pid=1359,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:40.533  1367  1367 F DEBUG   : Cmdline: /system/bin/audioserver
+12-24 17:51:40.533  1367  1367 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000 (read)
+12-24 17:51:40.533  1367  1367 F DEBUG   :       #00 pc 00000000000d6cfd  /system/bin/audioserver (android::AudioFlinger::onFirstRef()+749)
+12-24 17:51:40.533  1367  1367 F DEBUG   :       #01 pc 0000000000078d80  /system/bin/audioserver (main.cfi+416)
+12-24 17:51:40.533  1367  1367 F DEBUG   :       #02 pc 00000000000c314a  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+106)
+12-24 17:51:45.257   403   403 I servicemanager: Caller(pid=1375,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:45.262   403   403 I servicemanager: Caller(pid=1375,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:45.264   403   403 I servicemanager: Caller(pid=1375,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:45.268   403   403 I servicemanager: Caller(pid=1375,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:45.493  1382  1382 F DEBUG   : Cmdline: /system/bin/audioserver
+12-24 17:51:45.493  1382  1382 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000 (read)
+12-24 17:51:45.493  1382  1382 F DEBUG   :       #00 pc 00000000000d6cfd  /system/bin/audioserver (android::AudioFlinger::onFirstRef()+749)
+12-24 17:51:45.493  1382  1382 F DEBUG   :       #01 pc 0000000000078d80  /system/bin/audioserver (main.cfi+416)
+12-24 17:51:45.493  1382  1382 F DEBUG   :       #02 pc 00000000000c314a  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+106)
+12-24 17:51:50.290   403   403 I servicemanager: Caller(pid=1391,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:50.293   403   403 I servicemanager: Caller(pid=1391,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:50.299   403   403 I servicemanager: Caller(pid=1391,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:50.305   403   403 I servicemanager: Caller(pid=1391,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:50.540  1398  1398 F DEBUG   : Cmdline: /system/bin/audioserver
+12-24 17:51:50.540  1398  1398 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000 (read)
+12-24 17:51:50.540  1398  1398 F DEBUG   :       #00 pc 00000000000d6cfd  /system/bin/audioserver (android::AudioFlinger::onFirstRef()+749)
+12-24 17:51:50.540  1398  1398 F DEBUG   :       #01 pc 0000000000078d80  /system/bin/audioserver (main.cfi+416)
+12-24 17:51:50.540  1398  1398 F DEBUG   :       #02 pc 00000000000c314a  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+106)
+12-24 17:51:55.239   403   403 I servicemanager: Caller(pid=1408,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:55.240   403   403 I servicemanager: Caller(pid=1408,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:55.241   403   403 I servicemanager: Caller(pid=1408,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:55.242   403   403 I servicemanager: Caller(pid=1408,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:51:55.408  1415  1415 F DEBUG   : Cmdline: /system/bin/audioserver
+12-24 17:51:55.408  1415  1415 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000 (read)
+12-24 17:51:55.408  1415  1415 F DEBUG   :       #00 pc 00000000000d6cfd  /system/bin/audioserver (android::AudioFlinger::onFirstRef()+749)
+12-24 17:51:55.408  1415  1415 F DEBUG   :       #01 pc 0000000000078d80  /system/bin/audioserver (main.cfi+416)
+12-24 17:51:55.408  1415  1415 F DEBUG   :       #02 pc 00000000000c314a  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+106)
+12-24 17:52:00.226   403   403 I servicemanager: Caller(pid=1424,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:00.231   403   403 I servicemanager: Caller(pid=1424,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:00.232   403   403 I servicemanager: Caller(pid=1424,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:00.234   403   403 I servicemanager: Caller(pid=1424,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:00.359  1431  1431 F DEBUG   : Cmdline: /system/bin/audioserver
+12-24 17:52:00.359  1431  1431 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000 (read)
+12-24 17:52:00.359  1431  1431 F DEBUG   :       #00 pc 00000000000d6cfd  /system/bin/audioserver (android::AudioFlinger::onFirstRef()+749)
+12-24 17:52:00.359  1431  1431 F DEBUG   :       #01 pc 0000000000078d80  /system/bin/audioserver (main.cfi+416)
+12-24 17:52:00.359  1431  1431 F DEBUG   :       #02 pc 00000000000c314a  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+106)
+12-24 17:52:05.667   403   403 I servicemanager: Caller(pid=1439,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:05.676   403   403 I servicemanager: Caller(pid=1439,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:05.701   403   403 I servicemanager: Caller(pid=1439,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:05.714   403   403 I servicemanager: Caller(pid=1439,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:05.983  1448  1448 F DEBUG   : Cmdline: /system/bin/audioserver
+12-24 17:52:05.983  1448  1448 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000 (read)
+12-24 17:52:05.983  1448  1448 F DEBUG   :       #00 pc 00000000000d6cfd  /system/bin/audioserver (android::AudioFlinger::onFirstRef()+749)
+12-24 17:52:05.983  1448  1448 F DEBUG   :       #01 pc 0000000000078d80  /system/bin/audioserver (main.cfi+416)
+12-24 17:52:05.983  1448  1448 F DEBUG   :       #02 pc 00000000000c314a  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+106)
+12-24 17:52:10.333   403   403 I servicemanager: Caller(pid=1456,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:10.338   403   403 I servicemanager: Caller(pid=1456,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:10.343   403   403 I servicemanager: Caller(pid=1456,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:10.345   403   403 I servicemanager: Caller(pid=1456,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:10.612  1463  1463 F DEBUG   : Cmdline: /system/bin/audioserver
+12-24 17:52:10.612  1463  1463 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000 (read)
+12-24 17:52:10.612  1463  1463 F DEBUG   :       #00 pc 00000000000d6cfd  /system/bin/audioserver (android::AudioFlinger::onFirstRef()+749)
+12-24 17:52:10.612  1463  1463 F DEBUG   :       #01 pc 0000000000078d80  /system/bin/audioserver (main.cfi+416)
+12-24 17:52:10.612  1463  1463 F DEBUG   :       #02 pc 00000000000c314a  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+106)
+12-24 17:52:15.383   403   403 I servicemanager: Caller(pid=1473,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:15.391   403   403 I servicemanager: Caller(pid=1473,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:15.393   403   403 I servicemanager: Caller(pid=1473,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.effect.IFactory/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:15.396   403   403 I servicemanager: Caller(pid=1473,uid=1041,sid=u:r:audioserver:s0) Could not find android.hardware.audio.core.IModule/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:52:15.659  1480  1480 F DEBUG   : Cmdline: /system/bin/audioserver
+12-24 17:52:15.659  1480  1480 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000 (read)
+12-24 17:52:15.659  1480  1480 F DEBUG   :       #00 pc 00000000000d6cfd  /system/bin/audioserver (android::AudioFlinger::onFirstRef()+749)
+12-24 17:52:15.659  1480  1480 F DEBUG   :       #01 pc 0000000000078d80  /system/bin/audioserver (main.cfi+416)
+12-24 17:52:15.659  1480  1480 F DEBUG   :       #02 pc 00000000000c314a  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+106)

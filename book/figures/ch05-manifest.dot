@@ -1,0 +1,19 @@
+// ch05-manifest.dot - the elements of a manifest and their relations
+digraph manifest {
+  rankdir=TB; nodesep=0.25; ranksep=0.45;
+  node [fontname="Helvetica", fontsize=11, shape=record, style=filled, fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=10];
+  manifest [label="{manifest|default.xml, or a pinned manifest}", fillcolor="#fff2cc"];
+  remote   [label="{remote|name\lfetch: URL prefix\lreview: Gerrit\l}"];
+  default  [label="{default|remote\lrevision\lsync-j\l}"];
+  project  [label="{project|name: on the server\lpath: in the tree\lrevision, groups\lclone-depth\l}"];
+  super    [label="{superproject|name\lrevision\l}", fillcolor="#e8e0f0"];
+  link     [label="{linkfile, copyfile|src: in the project\ldest: in the tree\l}", fillcolor="#e2f0d9"];
+  local    [label="{local manifest|project\lremove-project\lextend-project\l}", fillcolor="#f8d7da"];
+  manifest -> remote [label=" 1..n", arrowtail=diamond, dir=back];
+  manifest -> default [label=" 0..1", arrowtail=diamond, dir=back];
+  manifest -> project [label=" 1089", arrowtail=diamond, dir=back];
+  manifest -> super [label=" 0..1", arrowtail=diamond, dir=back];
+  project -> link [label=" 0..n", arrowtail=diamond, dir=back];
+  project -> local [label=" changed by", style=dashed, dir=back];
+}

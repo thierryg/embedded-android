@@ -1,0 +1,29 @@
+// The three data paths from an application to the audio device.
+digraph paths {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=11, nodesep=0.35, ranksep=0.42];
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=10.5, fillcolor="#eeeeee", margin="0.12,0.06"];
+  edge [fontname="Helvetica", fontsize=9];
+  subgraph cluster_app { label="Application"; style=dashed; color="#888888";
+    t1 [label="AudioTrack\nAAudio, mode none", fillcolor="#dbe9f6"];
+    t2 [label="AudioTrack\nflag FAST", fillcolor="#dbe9f6"];
+    t3 [label="AAudio\nlow latency, shared", fillcolor="#dbe9f6"];
+    t4 [label="AAudio\nlow latency, exclusive", fillcolor="#dbe9f6"]; }
+  subgraph cluster_as { label="audioserver"; style=dashed; color="#888888";
+    mix [label="MixerThread\n(AudioOut_D)", fillcolor="#e2f0d9"];
+    fast [label="FastMixer\nSCHED_FIFO", fillcolor="#e2f0d9"];
+    aa [label="AAudio shared endpoint\nSCHED_FIFO", fillcolor="#e2f0d9"]; }
+  subgraph cluster_hal { label="audio HAL process"; style=dashed; color="#888888";
+    w [label="writer thread\nof the stream", fillcolor="#fff2cc"];
+    mm [label="MMAP stream\n(no thread, no copy)", fillcolor="#fff2cc"]; }
+  dma [label="DMA buffer, then codec", fillcolor="#f8d7da"];
+  t1 -> mix [label=" shared memory"];
+  t2 -> fast [label=" shared memory"];
+  mix -> fast [label=" MonoPipe", constraint=false];
+  mix -> w [label=" FMQ, no fast mixer", style=dashed];
+  fast -> w [label=" FMQ"];
+  t3 -> aa [label=" shared memory"];
+  aa -> mm [label=" mmap", dir=both];
+  t4 -> mm [label=" mmap"];
+  w -> dma [label=" pcm_write"];
+  mm -> dma [style=dotted, label=" the same memory"];
+}

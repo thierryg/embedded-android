@@ -1,0 +1,21 @@
+// ch10b-modes.dot - the modes of a device and the commands between them
+digraph modes {
+  rankdir=TB; nodesep=0.55; ranksep=0.6;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style="filled,rounded", fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=9.5];
+  android [label="Android\nadb: device", fillcolor="#e2f0d9"];
+  boot [label="Bootloader\nfastboot, no adb", fillcolor="#fff2cc"];
+  fbd [label="fastbootd, in recovery\nfastboot, no adb", fillcolor="#fff2cc"];
+  rec [label="Recovery\nadb: recovery"];
+  side [label="Sideload\nadb: sideload"];
+  android -> boot [label=" adb reboot bootloader"];
+  android -> fbd [label=" adb reboot fastboot"];
+  android -> rec [label=" adb reboot recovery"];
+  android -> side [label=" adb reboot sideload"];
+  boot -> fbd [label=" fastboot reboot fastboot ", constraint=false];
+  fbd -> boot [label=" fastboot reboot bootloader ", constraint=false];
+  rec -> side [label=" menu ", constraint=false];
+  boot -> android [label=" fastboot reboot", style=dashed];
+  fbd -> android [label=" fastboot reboot", style=dashed];
+  {rank=same; boot; fbd; rec; side}
+}

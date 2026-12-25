@@ -1,0 +1,20 @@
+// Processes that take part in the connectivity of a device.
+digraph net {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, nodesep=0.22, ranksep=0.6];
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=11.5, fillcolor="#eeeeee", margin="0.1,0.07"];
+  edge [fontname="Helvetica", fontsize=10];
+  app [label="Application\nConnectivityManager\nsockets", fillcolor="#dbe9f6"];
+  subgraph cluster_p { label="Providers of networks"; style=dashed; color="#888888"; labeljust=l;
+    eth [label="Ethernet, VPN, Thread\n(system_server)", fillcolor="#e2f0d9"];
+    wifi [label="WifiService\n(system_server)", fillcolor="#e2f0d9"];
+    tel [label="Data of the modem\n(com.android.phone)", fillcolor="#e2f0d9"]; }
+  cs [label="ConnectivityService\n(system_server)", fillcolor="#e2f0d9"];
+  ns [label="IpClient, NetworkMonitor\n(networkstack.process)", fillcolor="#fff2cc"];
+  netd [label="netd\nroutes, interfaces,\nDNS resolver", fillcolor="#fff2cc"];
+  k [label="Kernel\nrouting rules, BPF maps\nand programs", fillcolor="#e8e0f0"];
+  app -> cs [label="request,\ncallbacks"];
+  cs -> eth [dir=both]; cs -> wifi [dir=both, label="offers, agents"]; cs -> tel [dir=both];
+  cs -> netd [label="INetd"]; cs -> ns [label="validate"];
+  netd -> k; ns -> k [label="netlink", style=dashed];
+  { rank=same; eth; wifi; tel; ns; netd; }
+}

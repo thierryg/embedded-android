@@ -1,0 +1,63 @@
+#!/bin/sh
+# guest-init - process 1 of the small virtual machine: load one policy, run the daemon, stop.
+#
+# The kernel command line says which module is under test: opal.lsm=none, selinux, apparmor,
+# smack, tomoyo, landlock or gate. The lines that begin with "@@" are read by lab.sh.
+export PATH=/bin:/sbin
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t securityfs securityfs /sys/kernel/security
+ip link set lo up
+for word in $(cat /proc/cmdline); do
+    case $word in opal.lsm=*) lsm=${word#opal.lsm=} ;; esac
+done
+sec=/sys/kernel/security
+echo "@@lsm $(cat $sec/lsm)"
+daemon=/sbin/opald
+case $lsm in
+selinux)
+    mount -t selinuxfs selinuxfs /sys/fs/selinux
+    setx security.selinux u:object_r:opald_exec_t /sbin/opald
+    dd if=/policy/selinux.bin of=/sys/fs/selinux/load bs=4M count=1 2>/dev/null || echo "@@error load"
+    setx security.selinux u:object_r:opald_exec_t /sbin/opald
+    setx security.selinux u:object_r:opald_conf_t /etc/opal.conf
+    setx security.selinux u:object_r:opald_data_t /var/opal/state
+    setx security.selinux u:object_r:secret_t /etc/secret
+    echo 1 > /sys/fs/selinux/enforce
+    ;;
+apparmor)
+    cat /policy/apparmor.bin > $sec/apparmor/.load || echo "@@error load"
+    ;;
+smack)
+    mount -t smackfs smackfs /sys/fs/smackfs
+    grep -v '^#' /policy/smack.opald | while read -r rule; do echo "$rule" > /sys/fs/smackfs/load2; done
+    setx security.SMACK64 System /bin/busybox
+    setx security.SMACK64 OpalConf /etc/opal.conf
+    setx security.SMACK64 OpalData /var/opal/state
+    setx security.SMACK64 Secret /etc/secret
+    setx security.SMACK64EXEC Opal /sbin/opald
+    echo "127.0.0.1 Net" > /sys/fs/smackfs/netlabel
+    echo _ > /sys/fs/smackfs/onlycap         # only the label _ may ignore the rules
+    ;;
+tomoyo)
+    # The trigger given on the command line (TOMOYO_trigger=/sbin/start) turns the module on.
+    echo "initialize_domain /sbin/opald from any" > $sec/tomoyo/exception_policy
+    grep -v '^#' /policy/tomoyo.opald > $sec/tomoyo/domain_policy
+    printf '%s\n' "PROFILE_VERSION=20150505" \
+        "0-CONFIG={ mode=disabled grant_log=no reject_log=no }" \
+        "3-CONFIG={ mode=enforcing grant_log=no reject_log=yes }" > $sec/tomoyo/profile
+    /sbin/start
+    ;;
+landlock)
+    daemon="/sbin/opald --self"
+    ;;
+gate)
+    mount -t cgroup2 cgroup2 /sys/fs/cgroup
+    daemon="/sbin/gate /policy/gate.bpf.o"
+    ;;
+esac
+$daemon | sed 's/^/@@/'
+[ $lsm = tomoyo ] && grep "^file\|^network" $sec/tomoyo/audit | sed 's/^/@log /'
+sleep 0.2
+dmesg | grep -E "audit: .*(denied|DENIED|blockers)" | sed 's/.*): /@log /'
+poweroff -f

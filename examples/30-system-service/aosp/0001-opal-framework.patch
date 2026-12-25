@@ -1,0 +1,225 @@
+0001-opal-framework.patch - the opal service as a part of the framework, for
+frameworks/base of Android 17 QPR2 (build 17174557). Apply with: patch -p1.
+
+--- a/core/api/system-current.txt
++++ b/core/api/system-current.txt
+@@ -166,6 +166,7 @@
+     field public static final String CONTROL_INCALL_EXPERIENCE = "android.permission.CONTROL_INCALL_EXPERIENCE";
+     field public static final String CONTROL_KEYGUARD_SECURE_NOTIFICATIONS = "android.permission.CONTROL_KEYGUARD_SECURE_NOTIFICATIONS";
+     field public static final String CONTROL_OEM_PAID_NETWORK_PREFERENCE = "android.permission.CONTROL_OEM_PAID_NETWORK_PREFERENCE";
++    field public static final String CONTROL_OPAL = "android.permission.CONTROL_OPAL";
+     field public static final String CONTROL_VPN = "android.permission.CONTROL_VPN";
+     field @FlaggedApi("android.app.admin.flags.split_create_managed_profile_enabled") public static final String COPY_ACCOUNTS = "android.permission.COPY_ACCOUNTS";
+     field @FlaggedApi("android.net.platform.flags.make_app_specific_network_permission_api") public static final String CREATE_APP_SPECIFIC_NETWORK = "android.permission.CREATE_APP_SPECIFIC_NETWORK";
+@@ -5732,6 +5733,7 @@
+     field @Deprecated public static final String NETWORK_SCORE_SERVICE = "network_score";
+     field public static final String OEM_LOCK_SERVICE = "oem_lock";
+     field public static final String ON_DEVICE_INTELLIGENCE_SERVICE = "on_device_intelligence";
++    field public static final String OPAL_SERVICE = "opal";
+     field public static final String PERMISSION_CONTROLLER_SERVICE = "permission_controller";
+     field public static final String PERMISSION_SERVICE = "permission";
+     field @FlaggedApi("com.android.ranging.flags.ranging_stack_enabled") public static final String RANGING_SERVICE = "ranging";
+@@ -13446,6 +13448,15 @@
+   }
+ 
+ }
++
++package android.opal {
++
++  public final class OpalManager {
++    method @IntRange(from=0, to=100) public int getLevel();
++    method @RequiresPermission(android.Manifest.permission.CONTROL_OPAL) public void setLevel(@IntRange(from=0, to=100) int);
++  }
++
++}
+ 
+ package android.os {
+ 
+--- a/core/java/android/app/SystemServiceRegistry.java
++++ b/core/java/android/app/SystemServiceRegistry.java
+@@ -988,6 +988,16 @@
+         // (which extends it).
+         SYSTEM_SERVICE_NAMES.put(android.hardware.SerialManager.class, Context.SERIAL_SERVICE);
+ 
++        registerService(Context.OPAL_SERVICE, android.opal.OpalManager.class,
++                new StaticServiceFetcher<android.opal.OpalManager>() {
++                    @Override
++                    public android.opal.OpalManager createService() throws ServiceNotFoundException {
++                        IBinder b = ServiceManager.getServiceOrThrow(Context.OPAL_SERVICE);
++                        return new android.opal.OpalManager(
++                                android.opal.IOpalManager.Stub.asInterface(b));
++                    }
++                });
++
+         registerService(Context.VIBRATOR_MANAGER_SERVICE, VibratorManager.class,
+                 new CachedServiceFetcher<VibratorManager>() {
+                     @Override
+--- a/core/java/android/content/Context.java
++++ b/core/java/android/content/Context.java
+@@ -6242,6 +6242,14 @@
+     public static final String SERIAL_SERVICE = "serial";
+ 
+     /**
++     * Use with {@link #getSystemService(String)} to retrieve a {@link android.opal.OpalManager}.
++     *
++     * @hide
++     */
++    @SystemApi
++    public static final String OPAL_SERVICE = "opal";
++
++    /**
+      * Use with {@link #getSystemService(String)} to retrieve a
+      * {@link android.hardware.hdmi.HdmiControlManager} for controlling and managing
+      * HDMI-CEC protocol.
+--- a/core/java/android/opal/IOpalManager.aidl
++++ b/core/java/android/opal/IOpalManager.aidl
+@@ -0,0 +1,13 @@
++/*
++ * IOpalManager.aidl - the interface between OpalManager and OpalService.
++ */
++package android.opal;
++
++/** @hide */
++interface IOpalManager {
++    int getLevel();
++
++    /** The annotation makes the generated Stub check the permission. */
++    @EnforcePermission("CONTROL_OPAL")
++    void setLevel(int level);
++}
+--- a/core/java/android/opal/OpalManager.java
++++ b/core/java/android/opal/OpalManager.java
+@@ -0,0 +1,46 @@
++/*
++ * OpalManager.java - the API of the opal device, given by Context.getSystemService().
++ */
++package android.opal;
++
++import android.annotation.IntRange;
++import android.annotation.RequiresPermission;
++import android.annotation.SystemApi;
++import android.annotation.SystemService;
++import android.content.Context;
++import android.os.RemoteException;
++
++/**
++ * Controls the opal device.
++ *
++ * @hide
++ */
++@SystemApi
++@SystemService(Context.OPAL_SERVICE)
++public final class OpalManager {
++    private final IOpalManager mService;
++
++    /** @hide */
++    public OpalManager(IOpalManager service) {
++        mService = service;
++    }
++
++    /** Returns the level. */
++    public @IntRange(from = 0, to = 100) int getLevel() {
++        try {
++            return mService.getLevel();
++        } catch (RemoteException e) {
++            throw e.rethrowFromSystemServer();
++        }
++    }
++
++    /** Changes the level. */
++    @RequiresPermission(android.Manifest.permission.CONTROL_OPAL)
++    public void setLevel(@IntRange(from = 0, to = 100) int level) {
++        try {
++            mService.setLevel(level);
++        } catch (RemoteException e) {
++            throw e.rethrowFromSystemServer();
++        }
++    }
++}
+--- a/core/res/AndroidManifest.xml
++++ b/core/res/AndroidManifest.xml
+@@ -8436,6 +8436,11 @@
+     <permission android:name="android.permission.SERIAL_PORT"
+         android:protectionLevel="signature|privileged" />
+ 
++    <!-- @SystemApi Allows applications to change the state of the opal device.
++         @hide -->
++    <permission android:name="android.permission.CONTROL_OPAL"
++        android:protectionLevel="signature|privileged" />
++
+     <!-- Allows the holder to access content providers from outside an ApplicationThread.
+          This permission is enforced by the ActivityManagerService on the corresponding APIs,
+          in particular ActivityManagerService#getContentProviderExternal(String) and
+--- a/services/core/java/com/android/server/opal/OpalService.java
++++ b/services/core/java/com/android/server/opal/OpalService.java
+@@ -0,0 +1,57 @@
++/*
++ * OpalService.java - the opal service, in system_server.
++ */
++package com.android.server.opal;
++
++import android.annotation.EnforcePermission;
++import android.content.Context;
++import android.opal.IOpalManager;
++import android.os.PermissionEnforcer;
++
++import com.android.internal.annotations.GuardedBy;
++import com.android.server.SystemService;
++
++/** Creates and publishes the Binder object. */
++public final class OpalService extends SystemService {
++    private final Stub mStub;
++
++    public OpalService(Context context) {
++        super(context);
++        mStub = new Stub(context);
++    }
++
++    @Override
++    public void onStart() {
++        publishBinderService(Context.OPAL_SERVICE, mStub);
++    }
++
++    private static final class Stub extends IOpalManager.Stub {
++        private final Object mLock = new Object();
++
++        @GuardedBy("mLock")
++        private int mLevel;
++
++        Stub(Context context) {
++            super(PermissionEnforcer.fromContext(context));
++        }
++
++        @Override
++        public int getLevel() {
++            synchronized (mLock) {
++                return mLevel;
++            }
++        }
++
++        @EnforcePermission(android.Manifest.permission.CONTROL_OPAL)
++        @Override
++        public void setLevel(int level) {
++            super.setLevel_enforcePermission(); // generated; throws SecurityException
++            if (level < 0 || level > 100) {
++                throw new IllegalArgumentException("level " + level + " is not in 0..100");
++            }
++            synchronized (mLock) {
++                mLevel = level;
++            }
++        }
++    }
++}
+--- a/services/java/com/android/server/SystemServer.java
++++ b/services/java/com/android/server/SystemServer.java
+@@ -2594,6 +2594,10 @@
+             mSystemServiceManager.startService(SerialManagerService.Lifecycle.class);
+             t.traceEnd();
+ 
++            t.traceBegin("StartOpalService");
++            mSystemServiceManager.startService(com.android.server.opal.OpalService.class);
++            t.traceEnd();
++
+             t.traceBegin("StartHardwarePropertiesManagerService");
+             try {
+                 hardwarePropertiesService = new HardwarePropertiesManagerService(context);

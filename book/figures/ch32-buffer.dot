@@ -1,0 +1,14 @@
+// ch32-buffer.dot - states of one slot of a BufferQueue, and which fence goes with each call
+digraph buffer {
+  rankdir=TB; nodesep=2.1; ranksep=0.75;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style="filled,rounded", width=1.7];
+  edge [fontname="Helvetica", fontsize=9.5];
+  free [label="FREE\nbelongs to nobody", fillcolor="#eeeeee"];
+  deq [label="DEQUEUED\nthe producer draws", fillcolor="#dbe9f6"];
+  q [label="QUEUED\nwaits for the consumer", fillcolor="#fff2cc"];
+  acq [label="ACQUIRED\nthe consumer displays", fillcolor="#e2f0d9"];
+  {rank=same; free -> deq [label="dequeueBuffer()\n+ release fence"]}
+  {rank=same; acq -> q [dir=back, label="acquireBuffer()\n+ acquire fence"]}
+  free -> acq [dir=back, label=" releaseBuffer()\l + release fence\l"];
+  deq -> q [label=" queueBuffer()\l + acquire fence\l"];
+}

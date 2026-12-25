@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml - never read: the package is only the container of classes.dex. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.example.ethconf">
+    <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="37" />
+    <application android:label="ethconf" />
+</manifest>

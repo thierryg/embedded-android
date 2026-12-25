@@ -1,0 +1,22 @@
+// ch10c-sdk.dot - from the sources to android.jar
+digraph sdk {
+  rankdir=TB; nodesep=0.3; ranksep=0.38;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style="filled", fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=9.5];
+  src [label="Java sources of the framework\nand of the Mainline modules\n@hide, @SystemApi, @FlaggedApi"];
+  mod [label="prebuilts/module_sdk\nstubs of released modules"];
+  meta [label="metalava", fillcolor="#fff2cc"];
+  txt [label="current.txt, removed.txt\none file per surface, in the source", fillcolor="#e2f0d9"];
+  old [label="prebuilts/sdk/37.1/public/api\nreleased signatures"];
+  stubs [label="stubs: Java sources\nwhose methods throw", fillcolor="#e8e0f0"];
+  data [label="api-versions.xml\nannotations.zip\ndocumentation", fillcolor="#e8e0f0"];
+  jar [label="android.jar\none per surface", fillcolor="#e2f0d9"];
+  zip [label="platform, sources, build-tools:\nsdk-repo-linux-*.zip + index XML", fillcolor="#e2f0d9"];
+  src -> meta; mod -> jar [label=" merged"];
+  txt -> meta [label=" compare: m checkapi", dir=both];
+  old -> meta [label=" compatible?"];
+  meta -> stubs; meta -> data;
+  stubs -> jar [label=" javac"];
+  jar -> zip; data -> zip;
+  {rank=same; src; txt; old; mod}
+}

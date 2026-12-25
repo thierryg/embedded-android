@@ -1,0 +1,18 @@
+# rules.ninja - the kinds of steps of the mini build system; it is copied into out/build.ninja
+rule cc
+  command = gcc -fPIC -Iinclude $cflags -MMD -MF $out.d -c $in -o $out
+  depfile = $out.d
+  deps = gcc
+  description = CC $out
+rule ld_shared
+  command = gcc -shared -Wl,-soname,$soname -o $out $in
+  description = LD $out
+rule toc
+  command = (readelf -d $in | grep SONAME; readelf -W --dyn-syms $in | $
+      awk '{$$2 = ""; $$3 = ""; print}') > $out.tmp; $
+      if cmp -s $out.tmp $out; then rm $out.tmp; else mv $out.tmp $out; fi
+  restat = 1
+  description = TOC $out
+rule ld
+  command = gcc -Wl,-rpath,'$$ORIGIN' -o $out $in $libs
+  description = LD $out

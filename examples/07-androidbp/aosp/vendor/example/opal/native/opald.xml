@@ -1,0 +1,8 @@
+<!-- opald.xml - declares in the VINTF manifest that this device offers the interface -->
+<manifest version="1.0" type="device">
+    <hal format="aidl">
+        <name>org.example.opal</name>
+        <version>1</version>
+        <fqname>ILed/default</fqname>
+    </hal>
+</manifest>

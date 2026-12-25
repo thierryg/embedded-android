@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- strings.xml - texts of the updater. -->
+<resources>
+    <string name="app">Opal Updater</string>
+    <string name="server">https://updates.example.org/opal/release.json</string>
+    <string name="channel">System updates</string>
+    <string name="check">Check for updates</string>
+    <string name="install">Install</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="restart">Restart now</string>
+    <string name="discard">Discard</string>
+    <string name="installed">Android %1$s, build %2$s\nSecurity patch: %3$s\nRunning from slot %4$s</string>
+</resources>

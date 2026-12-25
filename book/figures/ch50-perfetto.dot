@@ -1,0 +1,19 @@
+// ch50-perfetto.dot - producers, service and consumers of Perfetto
+digraph g {
+  rankdir=TB; nodesep=0.25; ranksep=0.4;
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=10.5, margin="0.12,0.05"];
+  edge [arrowsize=0.7, fontname="Helvetica", fontsize=9.5];
+  k [label="kernel: ftrace,\n/proc, /sys", fillcolor="#eeeeee"];
+  probes [label="traced_probes\n(data sources of the kernel)", fillcolor="#dbe9f6"];
+  sf [label="surfaceflinger\nframes, layers", fillcolor="#e2f0d9"];
+  ss [label="system_server\nwindows, input, wakelocks", fillcolor="#e2f0d9"];
+  heap [label="heapprofd, traced_perf\nprofilers", fillcolor="#e2f0d9"];
+  sdk [label="your program\n(Perfetto SDK)", fillcolor="#e2f0d9"];
+  traced [label="traced: the buffers", fillcolor="#fff2cc"];
+  cmd [label="perfetto (command), ProfilingManager,\nbugreport, statsd triggers", fillcolor="#e8e0f0"];
+  file [label="one trace file (protobuf)", shape=note, style=filled, fillcolor="#ffffff"];
+  ui [label="ui.perfetto.dev", fillcolor="#f8d7da"];
+  tp [label="trace_processor: SQL", fillcolor="#f8d7da"];
+  k -> probes; probes -> traced [label="shared memory"]; sf -> traced; ss -> traced; heap -> traced; sdk -> traced;
+  traced -> cmd [label="file descriptor"]; cmd -> file; file -> ui; file -> tp;
+}

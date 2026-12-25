@@ -1,0 +1,15 @@
+// ch53-types.dot - one source tree, and what each type of device adds to it.
+digraph g {
+  rankdir=TB; nodesep=0.25; ranksep=0.45;
+  node [shape=box, style=filled, fontname="Helvetica", fontsize=11, fillcolor="#eeeeee"];
+  edge [fontname="Helvetica", fontsize=10];
+  base [label="Common platform: kernel, Bionic, Binder, HAL interfaces, init, SELinux, updates", fillcolor="#dbe9f6", width=9];
+  native [label="Native products\nSDV Core, Microdroid", fillcolor="#e2f0d9"];
+  fw [label="ART and the common framework", fillcolor="#dbe9f6", width=5.5];
+  phone [label="Handheld\nLauncher3, SystemUI,\ntelephony", fillcolor="#fff2cc"];
+  desk [label="Desktop\nfreeform windows,\nkeyboard, displays", fillcolor="#fff2cc"];
+  car [label="Automotive\nCarService, VHAL,\nEVS, cluster", fillcolor="#fff2cc"];
+  tv [label="Television\nTV input, tuner,\nCEC, remote control", fillcolor="#fff2cc"];
+  wear [label="Watch\nsmall screen,\nlow power", fillcolor="#fff2cc"];
+  base -> native; base -> fw; fw -> phone; fw -> desk; fw -> car; fw -> tv; fw -> wear;
+}

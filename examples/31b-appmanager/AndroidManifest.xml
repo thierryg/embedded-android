@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml - Opal Apps: an application manager that starts with Android.
+
+     It is signed with the key of the platform, which gives it the "signature" permissions below. It does not
+     use sharedUserId: its own identifier and the SELinux domain platform_app are enough. In a
+     product it is installed in /product/priv-app, and each privileged permission must also be granted
+     in /product/etc/permissions/privapp-permissions-opal.xml. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.example.opal.apps"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="37" />
+
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- see all the applications, not only those that interact with this one -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <!-- signature|privileged: act without asking the user -->
+    <uses-permission android:name="android.permission.INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.DELETE_PACKAGES" />
+    <!-- DELETE_PACKAGES is not enough: without this one, removing a package that another application
+         has installed opens a dialog (DeletePackageHelper.isCallerAllowedToSilentlyUninstall). -->
+    <uses-permission android:name="android.permission.MANAGE_PROFILE_AND_DEVICE_OWNERS" />
+    <uses-permission android:name="android.permission.CHANGE_COMPONENT_ENABLED_STATE" />
+    <uses-permission android:name="android.permission.SUSPEND_APPS" />
+    <uses-permission android:name="android.permission.FORCE_STOP_PACKAGES" />
+    <!-- signature|privileged: show the screen at the end of the boot, although nobody touched it -->
+    <uses-permission android:name="android.permission.START_ACTIVITIES_FROM_BACKGROUND" />
+
+    <application android:name=".AppsApplication" android:label="@string/app" android:icon="@drawable/icon"
+        android:allowBackup="false" android:theme="@android:style/Theme.DeviceDefault.DayNight">
+
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Priority: before the ordinary applications, which receive the same broadcast. -->
+        <receiver android:name=".BootReceiver" android:exported="false">
+            <intent-filter android:priority="900">
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <service android:name=".ReconcileJob" android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- For scripts and tests: only the shell and the system hold the permission DUMP. -->
+        <receiver android:name=".CommandReceiver" android:exported="true"
+            android:permission="android.permission.DUMP" />
+    </application>
+</manifest>

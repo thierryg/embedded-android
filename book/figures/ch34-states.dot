@@ -1,0 +1,20 @@
+// States of a MediaCodec, with the calls that change them.
+digraph states {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=11, nodesep=0.35, ranksep=0.75];
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=10.5, fillcolor="#dbe9f6", margin="0.14,0.08"];
+  edge [fontname="Helvetica", fontsize=9];
+  u [label="Uninitialized\n(error, reclaimed)", fillcolor="#f8d7da"];
+  i [label="Initialized"];
+  c [label="Configured"];
+  s [label="Started\nbuffers circulate", fillcolor="#e2f0d9"];
+  f [label="Flushed"];
+  r [label="Released", fillcolor="#eeeeee"];
+  u -> i [label="reset()"];
+  i -> c [label="configure()"];
+  c -> s [label="start()"];
+  s -> f [label="flush()"];
+  f -> s [label="queueInputBuffer()"];
+  s -> i [label="stop()"];
+  s -> u [label="CodecException", style=dashed];
+  i -> r [label="release()"];
+}

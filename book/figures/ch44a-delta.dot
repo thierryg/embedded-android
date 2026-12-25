@@ -1,0 +1,17 @@
+// ch44a-delta.dot - how delta_generator describes one partition
+digraph delta {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.3, ranksep=0.3];
+  node [shape=box, style=filled, fontname="Helvetica", fontsize=11, fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=10];
+  p [label="one block of 4 KB of the new image", fillcolor="#eeeeee"];
+  z [label="only zeros?", shape=diamond, fillcolor="#fff2cc"];
+  s [label="the same block exists\nsomewhere in the old image?", shape=diamond, fillcolor="#fff2cc"];
+  f [label="the file that contains it\n(file system, apex, kernel) and\nthe old file of the same name"];
+  r [label="compress the new data:\nREPLACE, _BZ, _XZ, (_ZSTD)"];
+  d [label="compare old and new:\nBROTLI_BSDIFF, PUFFDIFF,\nZUCCHINI, (LZ4DIFF)"];
+  m [label="the smallest wins", fillcolor="#e2f0d9"];
+  zero [label="ZERO", fillcolor="#e2f0d9"]; copy [label="SOURCE_COPY", fillcolor="#e2f0d9"];
+  x [label="+ XOR extents\n+ order of the merge", fillcolor="#e2f0d9"];
+  p -> z; z -> zero [label=" yes"]; z -> s [label=" no"]; s -> copy [label=" yes"]; s -> f [label=" no"];
+  f -> r; f -> d; r -> m; d -> m; m -> x [label=" if bsdiff"];
+}

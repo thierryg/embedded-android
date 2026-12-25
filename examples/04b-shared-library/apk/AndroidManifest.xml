@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml of the library installed as a package of its own. The package manager
+     adds the version to the package name: version 1 and version 2 can be installed together.
+     build.sh replaces @VERSION@. Such a package may not declare any component. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.example.greeting.ui"
+    android:versionCode="@VERSION@" android:versionName="@VERSION@.0">
+    <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="37" />
+    <!-- a library with native code must run in a process of any of its ABIs: multiArch is required -->
+    <application android:label="Greeting library" android:extractNativeLibs="false" android:multiArch="true">
+        <static-library android:name="org.example.greeting" android:version="@VERSION@" />
+    </application>
+</manifest>

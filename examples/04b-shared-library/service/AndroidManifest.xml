@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml of the service that owns the library. Only packages signed with the
+     same key receive the permission. build.sh replaces @VERSION@. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.example.greeting.service"
+    android:versionCode="@VERSION@" android:versionName="@VERSION@.0">
+    <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="37" />
+    <permission android:name="org.example.greeting.permission.BIND" android:protectionLevel="signature" />
+    <application android:label="Greeting service">
+        <service android:name=".GreetingService" android:exported="true"
+            android:permission="org.example.greeting.permission.BIND" />
+    </application>
+</manifest>

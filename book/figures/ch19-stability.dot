@@ -1,0 +1,15 @@
+// ch19-stability.dot - stability levels: which interface may be called from where
+digraph stability {
+    rankdir=TB; nodesep=0.5; ranksep=0.55;
+    node [fontname="Helvetica", fontsize=10, shape=box, style=filled, fillcolor="#dbe9f6", color="#555555"];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    subgraph cluster_sys { label="system image, APEXes"; fontname="Helvetica"; fontsize=10; color="#999999";
+        s1 [label="system client\nrequires 0x0c"]; s2 [label="system service\nlevel SYSTEM 0x0c", fillcolor="#e2f0d9"]; }
+    subgraph cluster_ven { label="vendor image"; fontname="Helvetica"; fontsize=10; color="#999999";
+        v2 [label="vendor service\nlevel VENDOR 0x03", fillcolor="#e2f0d9"]; v1 [label="vendor client\nrequires 0x03"]; }
+    vintf [label="HAL: @VintfStability\nlevel VINTF 0x3f", fillcolor="#fff2cc"];
+    s1 -> s2 [label="yes"]; v1 -> v2 [label="yes"];
+    s1 -> vintf [label="yes"]; v1 -> vintf [label="yes"];
+    s1 -> v2 [label="refused", color="#c00000", fontcolor="#c00000", style=dashed];
+    v1 -> s2 [label="refused", color="#c00000", fontcolor="#c00000", style=dashed];
+}

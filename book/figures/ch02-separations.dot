@@ -1,0 +1,21 @@
+// ch02-separations.dot - the three separations: Mainline, Treble and GKI
+digraph separations {
+    rankdir=TB; nodesep=0.9; ranksep=0.45;
+    node [fontname="Helvetica", fontsize=11, shape=box, style=filled, color="#555555", fillcolor="#dbe9f6"];
+    edge [fontname="Helvetica", fontsize=10, color="#555555", dir=both];
+    apps [label="Applications (/data, /product)", width=5.2, fillcolor="#e8e0f0"];
+    fw [label="Framework and native services\n/system, /system_ext", width=3.2];
+    ml [label="Mainline modules\n/apex/com.android.art, tethering,\nmedia, conscrypt...", fillcolor="#e2f0d9"];
+    hal [label="HALs, configuration, SELinux rules\n/vendor, /odm, APEX of the vendor", width=5.2, fillcolor="#f8d7da"];
+    gki [label="Generic Kernel Image\nboot, system_dlkm", width=3.2, fillcolor="#eeeeee"];
+    mod [label="Modules of the vendor\nvendor_boot, vendor_dlkm", fillcolor="#f8d7da"];
+    apps -> fw [label="public API, checked by CTS"];
+    fw -> ml [label="stable\nAPIs"];
+    fw -> hal [label="VINTF: stable AIDL, checked by VTS"];
+    hal -> mod [label="private: ioctl, sysfs"];
+    fw -> gki [label="system calls (stable, Linux)", constraint=false];
+    hal -> gki;
+    gki -> mod [label="KMI"];
+    { rank=same; fw; ml; }
+    { rank=same; gki; mod; }
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- values.xml - the values that a product may replace with an overlay -->
+<resources>
+    <string name="app_name">Opal</string>
+    <color name="default_led">#0000ff</color>
+</resources>

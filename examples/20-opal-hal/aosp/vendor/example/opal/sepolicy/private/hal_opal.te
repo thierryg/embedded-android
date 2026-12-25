@@ -1,0 +1,11 @@
+# hal_opal.te - who may call whom, for every implementation of the opal HAL
+binder_call(hal_opal_client, hal_opal_server)
+binder_call(hal_opal_server, hal_opal_client)
+
+# The server may add the service, the clients may find it, and nobody else.
+hal_attribute_service(hal_opal, hal_opal_service)
+binder_use(hal_opal_client)
+binder_use(hal_opal_server)
+
+# The only client is the system server.
+hal_client_domain(system_server, hal_opal)

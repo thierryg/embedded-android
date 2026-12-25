@@ -1,0 +1,21 @@
+// ch44-space.dot - where the new version is written, in the three generations of updates
+digraph space {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.25, ranksep=0.15];
+  node [shape=plain, fontname="Helvetica", fontsize=10];
+  t [label=<
+<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+<tr><td border="0"></td><td border="0"><b>storage of the system</b></td><td border="0"><b>during an update</b></td><td border="0"><b>way back</b></td></tr>
+<tr><td border="0" align="left"><b>recovery</b><br align="left"/>(non-A/B)<br align="left"/></td>
+ <td bgcolor="#dbe9f6">system | vendor | boot | recovery | cache</td>
+ <td bgcolor="#f8d7da">the only copy is modified,<br/>block by block, by recovery</td>
+ <td bgcolor="#f8d7da">none: a package that<br/>works, or a factory image</td></tr>
+<tr><td border="0" align="left"><b>A/B</b><br align="left"/>two full slots<br align="left"/></td>
+ <td><table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#dbe9f6">system_a | vendor_a | boot_a</td></tr><tr><td bgcolor="#e2f0d9">system_b | vendor_b | boot_b</td></tr></table></td>
+ <td bgcolor="#e2f0d9">the other slot is written;<br/>the running one is only read</td>
+ <td bgcolor="#e2f0d9">the old slot,<br/>until the next update</td></tr>
+<tr><td border="0" align="left"><b>Virtual A/B</b><br align="left"/>one full slot<br align="left"/></td>
+ <td><table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#dbe9f6">super: system | vendor | product</td><td bgcolor="#fff2cc">free: COW</td></tr><tr><td colspan="2" bgcolor="#e2f0d9">boot_a, boot_b, vbmeta_a, vbmeta_b... (small)</td></tr></table></td>
+ <td bgcolor="#e2f0d9">only the differences are<br/>written, in the COW areas</td>
+ <td bgcolor="#fff2cc">the old slot, until the<br/>merge begins</td></tr>
+</table>>];
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml - a package that is never installed: app_process only reads its DEX file. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.example.primer">
+    <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="37" />
+    <application android:label="primer" />
+</manifest>

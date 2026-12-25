@@ -1,0 +1,33 @@
+0002-opal-sepolicy.patch - the policy of the service in the platform, for system/sepolicy of
+Android 17 QPR2 (build 17174557). Apply with: patch -p1.
+
+--- a/build/soong/service_fuzzer_bindings.go
++++ b/build/soong/service_fuzzer_bindings.go
+@@ -437,6 +437,7 @@
+ 		"on_device_intelligence":                 EXCEPTION_NO_FUZZER,
+ 		"content_safety":                         EXCEPTION_NO_FUZZER,
+ 		"ot_daemon":                              []string{"ot_daemon_service_fuzzer"},
++		"opal":                                   EXCEPTION_NO_FUZZER,
+ 		"overlay":                                EXCEPTION_NO_FUZZER,
+ 		"pac_proxy":                              EXCEPTION_NO_FUZZER,
+ 		"package":                                EXCEPTION_NO_FUZZER,
+--- a/private/service_contexts
++++ b/private/service_contexts
+@@ -427,6 +427,7 @@
+ ondevicepersonalization_system_service    u:object_r:ondevicepersonalization_system_service:s0
+ on_device_intelligence                    u:object_r:on_device_intelligence_service:s0
+ ot_daemon                                 u:object_r:ot_daemon_service:s0
++opal                                      u:object_r:opal_service:s0
+ overlay                                   u:object_r:overlay_service:s0
+ pac_proxy                                 u:object_r:pac_proxy_service:s0
+ package                                   u:object_r:package_service:s0
+--- a/private/service.te
++++ b/private/service.te
+@@ -53,6 +53,7 @@
+ ')
+ type task_continuity_service,       app_api_service, system_server_service, service_manager_type;
+ type tracingproxy_service,          system_server_service, service_manager_type;
++type opal_service,                  system_api_service, system_server_service, service_manager_type;
+ type tradeinmode_service,           system_server_service, service_manager_type;
+ type transparency_service,          system_server_service, service_manager_type;
+ type trust_token_service,           system_api_service, system_server_service, service_manager_type;

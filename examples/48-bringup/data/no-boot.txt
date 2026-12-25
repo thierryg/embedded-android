@@ -1,0 +1,22 @@
+12-24 17:54:39.759   403   403 I servicemanager: Caller(pid=411,uid=0,sid=u:r:vold:s0) Could not find android.hardware.boot.IBootControl/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:54:44.557   403   403 I servicemanager: Caller(pid=622,uid=1013,sid=u:r:hal_drm_clearkey_aidl:s0) Could not find android.hardware.drm.IDecryptFactory/clearkey in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:54:45.404   591   591 I boot_progress_start: 8588
+12-24 17:54:46.359   403   403 I servicemanager: Caller(pid=762,uid=0,sid=u:r:usbd:s0) Could not find android.hardware.usb.gadget.IUsbGadget/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:54:46.476   403   403 I servicemanager: Caller(pid=755,uid=0,sid=u:r:update_engine:s0) Could not find android.hardware.boot.IBootControl/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:54:46.959   591   591 I boot_progress_preload_start: 10143
+12-24 17:54:48.206   591   591 I boot_progress_preload_end: 11390
+12-24 17:54:48.500   856   856 I boot_progress_system_run: 11684
+12-24 17:54:48.808   856   856 I boot_progress_pms_start: 11992
+12-24 17:54:48.977   856   856 I boot_progress_pms_system_scan_start: 12161
+12-24 17:54:50.007   856   856 I boot_progress_pms_data_scan_start: 13191
+12-24 17:54:50.020   856   856 I boot_progress_pms_scan_end: 13204
+12-24 17:54:50.182   856   856 I boot_progress_pms_ready: 13366
+12-24 17:54:51.608   403   403 I servicemanager: Caller(pid=856,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.soundtrigger3.ISoundTriggerHw/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:54:51.637   403   403 I servicemanager: Caller(pid=856,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.usb.gadget.IUsbGadget/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:54:52.574   856   856 I boot_progress_ams_ready: 15758
+12-24 17:54:53.955   403   403 I servicemanager: Caller(pid=1246,uid=1068,sid=u:r:secure_element:s0:c44,c260,c512,c768) Could not find android.hardware.secure_element.ISecureElement/eSE2 in the VINTF manifest. VINTF declared instances: eSE1.
+12-24 17:54:53.961   403   403 I servicemanager: Caller(pid=1246,uid=1068,sid=u:r:secure_element:s0:c44,c260,c512,c768) Could not find android.hardware.secure_element.ISecureElement/SIM1 in the VINTF manifest. VINTF declared instances: eSE1.
+12-24 17:54:54.496   856   879 I boot_progress_enable_screen: 17680
+12-24 17:54:57.840   403   403 I servicemanager: Caller(pid=411,uid=0,sid=u:r:vold:s0) Could not find android.hardware.boot.IBootControl/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-24 17:54:59.341   403   403 I servicemanager: Caller(pid=1778,uid=1000,sid=u:r:virtualizationservice:s0) Could not find android.hardware.security.secretkeeper.ISecretkeeper/default in the VINTF manifest. VINTF declared instances: nonsecure.
+12-24 17:54:59.695   403   403 I servicemanager: Caller(pid=1765,uid=10098,sid=u:r:priv_app_all_virtualizationmanager:s0:c512,c768) Could not find android.hardware.security.secretkeeper.ISecretkeeper/default in the VINTF manifest. VINTF declared instances: nonsecure.

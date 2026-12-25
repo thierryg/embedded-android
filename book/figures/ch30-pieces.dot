@@ -1,0 +1,23 @@
+// ch30-pieces.dot - the pieces of a service, and the process of each one
+digraph pieces {
+  rankdir=TB; nodesep=0.3; ranksep=0.38; compound=true;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style=filled, fillcolor="#eeeeee"];
+  edge [fontname="Helvetica", fontsize=9.5];
+  subgraph cluster_app { label="Process of the application"; fontname="Helvetica"; fontsize=10; color="#5b8db8";
+    app [label="OpalDemoActivity", fillcolor="#dbe9f6"];
+    mgr [label="OpalManager\nAPI: types, exceptions, executors", fillcolor="#dbe9f6"];
+    proxy [label="IOpalManager.Stub.Proxy\ngenerated", fillcolor="#dbe9f6"];
+    app -> mgr -> proxy; }
+  subgraph cluster_ss { label="system_server"; fontname="Helvetica"; fontsize=10; color="#6a9a4a";
+    life [label="OpalService (SystemService)\nlife cycle, boot phases", fillcolor="#e2f0d9"];
+    impl [label="OpalServiceImpl (IOpalManager.Stub)\npermission, state, listeners, dump", fillcolor="#e2f0d9"];
+    dev [label="OpalDevice, libopal_service_jni.so\nor a client of the HAL", fillcolor="#e2f0d9"];
+    life -> impl [label=" creates"]; impl -> dev; }
+  {rank=same; sm; hal}
+  sm [label="servicemanager\nname, SELinux label", fillcolor="#e8e0f0"];
+  hal [label="HAL, driver", fillcolor="#fff2cc"];
+  proxy -> impl [label="Binder", constraint=false, color="#a03030", penwidth=1.5];
+  impl -> app [label="IOpalListener", style=dashed, constraint=false];
+  dev -> hal; proxy -> sm [label=" getService(\"opal\")", style=dashed]; life -> sm [style=invis];
+  impl -> sm [label="addService", style=dashed];
+}

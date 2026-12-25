@@ -1,0 +1,17 @@
+// ch44-read.dot - who answers a read of the new system before the merge
+digraph read {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.35, ranksep=0.32];
+  node [shape=box, style=filled, fontname="Helvetica", fontsize=11, fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=10];
+  fs [label="EROFS: read of block 1200 of /system_dlkm", fillcolor="#eeeeee"];
+  verity [label="system_dlkm-verity\ndm-verity: checks the hash of the answer"];
+  snap [label="system_dlkm_b\ndm-linear to /dev/block/ublkb1"];
+  ublk [label="kernel driver ublk (before: dm-user)"];
+  daemon [label="snapuserd\nis there an operation for block 1200?", fillcolor="#e2f0d9"];
+  base [label="system_dlkm_b-base\nthe blocks of the old version", fillcolor="#fff2cc"];
+  cow [label="system_dlkm_b-cow\ncompressed blocks, XOR, zero, copy", fillcolor="#fff2cc"];
+  fs -> verity -> snap -> ublk;
+  ublk -> daemon [label="  request to a process"];
+  daemon -> base [label="no, COPY, or XOR  "];
+  daemon -> cow [label="  REPLACE or XOR"];
+}

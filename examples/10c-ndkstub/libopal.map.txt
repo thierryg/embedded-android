@@ -1,0 +1,25 @@
+# libopal.map.txt - the interface of our library: what a partner sees, by level and surface.
+LIBOPAL {
+  global:
+    opal_version;
+    opal_blink; # introduced=34
+    opal_default_period; # var
+  local:
+    *;
+};
+
+LIBOPAL_35 { # introduced=35
+  global:
+    opal_dim;
+    opal_probe; # weak
+} LIBOPAL;
+
+LIBOPAL_VENDOR { # llndk
+  global:
+    opal_calibrate; # llndk introduced=35
+} LIBOPAL_35;
+
+LIBOPAL_PRIVATE {
+  global:
+    opal_self_test;
+};

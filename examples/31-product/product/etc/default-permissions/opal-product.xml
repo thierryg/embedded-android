@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- opal-product.xml - runtime permissions granted when a user is created, or after an update.
+     fixed="true": the user cannot remove them. -->
+<exceptions>
+    <exception package="org.example.opal.kiosk">
+        <permission name="android.permission.CAMERA" fixed="true"/>
+        <permission name="android.permission.POST_NOTIFICATIONS" fixed="false"/>
+    </exception>
+</exceptions>

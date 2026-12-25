@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml - an application that asks for no permission, with an isolated service. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.example.sandbox" android:versionCode="1" android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="37" />
+    <application android:label="Sandbox probe" android:debuggable="true"
+        android:extractNativeLibs="false">
+        <activity android:name=".MainActivity" android:exported="true" />
+        <service android:name=".IsolatedService" android:isolatedProcess="true"
+            android:exported="false" />
+    </application>
+</manifest>

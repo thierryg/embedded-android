@@ -1,0 +1,15 @@
+// ch04d-rn.dot - the pieces of a React Native application
+digraph rn {
+    rankdir=TB; nodesep=0.3; ranksep=0.36;
+    node [fontname="Helvetica", fontsize=10, shape=box, style=filled, color="#555555", fillcolor="#dbe9f6"];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    js [label="index.android.bundle:\nyour code and React,\nbytecode of Hermes"];
+    hermes [label="libhermesvm.so:\nthe JavaScript engine", fillcolor="#e2f0d9"];
+    core [label="libreactnative.so (C++):\nFabric, Yoga, TurboModules, JSI", fillcolor="#e2f0d9"];
+    java [label="classes.dex: ReactActivity, view managers,\nmodules in Kotlin or Java", fillcolor="#fff2cc"];
+    views [label="ViewGroup, TextView, ImageView...", fillcolor="#fff2cc"];
+    hwui [label="HWUI, then SurfaceFlinger", fillcolor="#e8e0f0"];
+    api [label="Android API", fillcolor="#e8e0f0"];
+    js -> hermes [label=" executed by"]; hermes -> core [label=" JSI: C++ objects,\n no message", dir=both];
+    core -> java [label=" JNI"]; java -> views [label=" main thread"]; java -> api; views -> hwui;
+}

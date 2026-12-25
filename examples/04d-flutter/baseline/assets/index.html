@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<!-- index.html: the screen of lib/main.dart, in HTML. "device" is the Java object of WebActivity. -->
+<html lang="en">
+<meta name="viewport" content="width=device-width">
+<style>body { font: 18px sans-serif; text-align: center; margin-top: 40vh }</style>
+<p id="text"></p>
+<button onclick="show(++count)">Add</button>
+<script>
+let count = 0;
+/** Show the name of the device and the counter. */
+function show(n) {
+  document.getElementById("text").textContent = device.describe() + ", count: " + n;
+}
+show(0);
+</script>
+</html>

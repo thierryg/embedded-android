@@ -1,0 +1,11 @@
+// vendor/example/opal/overlay/Android.bp - values of the product that replace those of the application
+// [snippet:rro]
+runtime_resource_overlay {
+    name: "OpalSettingsOverlay",
+    resource_dirs: ["res"],
+    sdk_version: "current",
+    certificate: ":org.example.opal.certificate",
+    product_specific: true, // /product/overlay/OpalSettingsOverlay.apk
+}
+
+// [/snippet]

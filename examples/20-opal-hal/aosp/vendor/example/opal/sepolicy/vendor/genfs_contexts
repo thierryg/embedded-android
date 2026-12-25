@@ -1,0 +1,3 @@
+# genfs_contexts - the label of the files of the driver in sysfs
+genfscon sysfs /class/opal                             u:object_r:sysfs_opal:s0
+genfscon sysfs /devices/platform/opal                  u:object_r:sysfs_opal:s0

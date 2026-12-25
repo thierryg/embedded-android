@@ -1,0 +1,20 @@
+// ch19-generated.dot - what aidl generates and who calls whom
+digraph generated {
+    rankdir=TB; nodesep=0.8; ranksep=0.32;
+    node [fontname="Helvetica", fontsize=10, shape=box, style=filled, fillcolor="#dbe9f6", color="#555555", width=2.1];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    aidl [label="IMeter.aidl", fillcolor="#fff2cc"];
+    subgraph cluster_c { label="client process"; fontname="Helvetica"; fontsize=10; color="#999999";
+        app [label="your code\nmeter->read(1, &sample)"];
+        bp [label="BpMeter / Stub.Proxy\nwrites the arguments", fillcolor="#e2f0d9"];
+        bpb [label="BpBinder\nhandle, transact()", fillcolor="#eeeeee"]; }
+    subgraph cluster_s { label="server process"; fontname="Helvetica"; fontsize=10; color="#999999";
+        impl [label="your code\nclass Meter : BnMeter"];
+        bn [label="BnMeter / Stub\nonTransact()", fillcolor="#e2f0d9"];
+        bb [label="BBinder\npointer and cookie", fillcolor="#eeeeee"]; }
+    drv [label="Binder driver", fillcolor="#f8d7da", width=5];
+    aidl -> app [style=invis]; aidl -> impl [style=invis];
+    aidl -> bp [style=dashed, constraint=false]; aidl -> bn [style=dashed, constraint=false];
+    app -> bp -> bpb -> drv;
+    impl -> bn -> bb -> drv [dir=back];
+}

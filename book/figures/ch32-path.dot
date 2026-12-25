@@ -1,0 +1,36 @@
+// ch32-path.dot - the path of a frame, from the View to the panel, by process
+digraph path {
+  rankdir=TB; nodesep=0.8; ranksep=0.42; newrank=true;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style=filled, fillcolor="#ffffff", width=1.9];
+  edge [fontname="Helvetica", fontsize=9.5];
+  graph [fontname="Helvetica", fontsize=10.5, style=filled, color="#bbbbbb"];
+  subgraph cluster_app {
+    label="process of the application"; labeljust=l; fillcolor="#dbe9f6";
+    ui [label="UI thread\nChoreographer, ViewRootImpl", group=a];
+    rt [label="RenderThread\nHWUI, Skia, GPU driver", group=a];
+    bbq [label="BLASTBufferQueue\nbehind each Surface", group=a];
+    ui -> rt [label=" RenderNodes"];
+    rt -> bbq [label=" buffer + acquire fence"];
+  }
+  subgraph cluster_sf {
+    label="surfaceflinger"; labeljust=l; fillcolor="#e2f0d9";
+    sched [label="Scheduler\nVSYNC, refresh rate", group=s];
+    fe [label="FrontEnd\ntree of layers, snapshots", group=s];
+    ce [label="CompositionEngine\none Output per display", group=s];
+    re [label="RenderEngine\nSkia, GPU driver"];
+    sched -> fe [label=" VSYNC \"sf\"", style=dashed, minlen=2];
+    fe -> ce [label=" snapshots"];
+    ce -> re [label="CLIENT layers"];
+  }
+  alloc [label="allocator HAL\nmemory of every buffer", fillcolor="#fff2cc", group=a];
+  hwc [label="composer HAL\nin a vendor process", fillcolor="#fff2cc", group=s];
+  kms [label="kernel: DRM/KMS\nplanes, atomic commit", fillcolor="#eeeeee", group=s];
+  panel [label="panel", fillcolor="#eeeeee"];
+  {rank=same; ui; sched} {rank=same; bbq; fe} {rank=same; alloc; ce} {rank=same; hwc; re} {rank=same; panel; kms}
+  ui -> sched [label="VSYNC \"app\"", style=dashed, dir=back];
+  bbq -> fe [label="transaction"];
+  bbq -> alloc [dir=back, style=dotted];
+  ce -> hwc [label="validate,\npresent"];
+  hwc -> re [label="client target", dir=back];
+  hwc -> kms; panel -> kms [dir=back]; re -> panel [style=invis];
+}

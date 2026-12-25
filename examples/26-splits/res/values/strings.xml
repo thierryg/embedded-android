@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- strings.xml - language en. -->
+<resources>
+    <string name="name">Splits</string>
+    <string name="hello">Good morning</string>
+</resources>

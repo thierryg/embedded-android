@@ -1,0 +1,20 @@
+digraph g {
+  rankdir=TB; nodesep=0.35; ranksep=0.38;
+  node [shape=box, style=filled, fontname="Helvetica", fontsize=11, fillcolor="#dbe9f6", margin="0.12,0.06"];
+  edge [fontname="Helvetica", fontsize=10, color="#555555"];
+  java [label="Sample.java, Main.kt"]; cls [label=".class"]; dex [label="classes.dex in the APK"]; dm [label=".dm"];
+  vdex [label=".vdex", fillcolor="#fff2cc"]; odex [label=".odex (OAT in ELF)", fillcolor="#fff2cc"];
+  art [label=".art (app image)", fillcolor="#fff2cc"]; prof [label=".prof", fillcolor="#fff2cc"];
+  map [label="DEX, mapped\nfrom the APK", fillcolor="#e2f0d9"]; code [label="machine code,\nmapped r-x", fillcolor="#e2f0d9"];
+  heap [label="objects Class,\nArtMethod", fillcolor="#e2f0d9"]; jit [label="JIT code cache", fillcolor="#e2f0d9"];
+  {rank=same; java; cls; dex; dm}
+  {rank=same; vdex; art; odex; prof}
+  {rank=same; map; heap; code; jit}
+  java -> cls [label=" javac, kotlinc "]; cls -> dex [label=" D8, R8 "]; dex -> dm [style=invis];
+  dex -> vdex; dex -> art [label=" dex2oat"]; dex -> odex;
+  dm -> prof; prof -> odex [style=dashed, label="chooses"];
+  vdex -> art -> odex [style=invis];
+  odex -> code; art -> heap; vdex -> heap [style=dashed, label="verified"];
+  dex -> map; map -> heap -> code -> jit [style=invis];
+  jit -> prof [style=dashed, label=" hot methods"];
+}

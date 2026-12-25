@@ -1,0 +1,28 @@
+// vendor/example/opal/aidl/Android.bp - an interface between the framework and the vendor
+aidl_interface {
+    name: "org.example.opal",
+    vendor_available: true, // also usable from /vendor
+    srcs: ["org/example/opal/*.aidl"],
+    stability: "vintf", // crosses the border between system and vendor: versions are mandatory
+    owner: "example",
+    visibility: ["//visibility:public"],
+    backend: {
+        cpp: {
+            enabled: false,
+        },
+        java: {
+            sdk_version: "system_current",
+        },
+        rust: {
+            enabled: true,
+        },
+    },
+    // Each version is frozen in aidl_api/org.example.opal/N by "m org.example.opal-freeze-api".
+    versions_with_info: [
+        {
+            version: "1",
+            imports: [],
+        },
+    ],
+    frozen: true, // aidl/ is identical to the last version
+}

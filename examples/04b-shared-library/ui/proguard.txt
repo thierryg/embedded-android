@@ -1,0 +1,5 @@
+# proguard.txt - rules that the AAR gives to the R8 of every application that uses it.
+# The name of a class with native methods is part of the name of the C function.
+-keepclasseswithmembernames class org.example.greeting.ui.** {
+    native <methods>;
+}

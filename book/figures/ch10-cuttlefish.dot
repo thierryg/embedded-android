@@ -1,0 +1,18 @@
+// ch10-cuttlefish.dot - the processes that make a virtual device, and their connections
+digraph cuttlefish {
+  rankdir=LR; nodesep=0.14; ranksep=0.55; compound=true;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style=filled, fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=9.5];
+  start [label="launch_cvd\n(run_cvd)", fillcolor="#eeeeee"];
+  subgraph cluster_guest { label="virtual machine: crosvm on KVM"; fontname="Helvetica"; fontsize=10.5; style=filled; color="#e2f0d9";
+    uboot [label="U-Boot", fillcolor="#ffffff"]; kernel [label="GKI kernel", fillcolor="#ffffff"];
+    android [label="Android:\nvirtio drivers, HALs,\nadbd on vsock 5555", fillcolor="#ffffff"];
+    uboot -> kernel -> android [style=dashed, constraint=false]; }
+  proxy [label="socket_vsock_proxy\nTCP port 6520"]; web [label="webRTC\nscreen, touch, HTTPS 8443"];
+  sec [label="secure_env\nKeyMint, Gatekeeper"]; net [label="netsimd, wmediumd,\nOpenWrt: Bluetooth, Wi-Fi"];
+  modem [label="modem_simulator"]; logs [label="kernel_log_monitor,\nlogcat_receiver: logs/"];
+  adb [label="adb, fastboot", fillcolor="#fff2cc"]; nav [label="browser", fillcolor="#fff2cc"];
+  start -> uboot [lhead=cluster_guest];
+  android -> {sec net modem logs web proxy} [dir=both, ltail=cluster_guest];
+  proxy -> adb [dir=both]; web -> nav [dir=both];
+}

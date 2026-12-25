@@ -1,0 +1,11 @@
+#!/bin/sh
+# init - the whole user space: mount the kernel file systems, print three numbers, and stop.
+/bin/busybox mkdir -p /proc /sys /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sys /sys
+/bin/busybox mdev -s                    # the generic kernel has no devtmpfs
+/bin/busybox awk '{ print "FLOOR uptime " $1 }' /proc/uptime
+/bin/busybox sleep 2                    # let the kernel finish its own work
+/bin/busybox awk '/^Mem(Total|Available)/ { print "FLOOR " $1 " " $2 }' /proc/meminfo
+/bin/busybox ls /proc | /bin/busybox grep -c '^[0-9]' | /bin/busybox sed 's/^/FLOOR processes /'
+/bin/busybox poweroff -f

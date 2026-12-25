@@ -1,0 +1,18 @@
+// ch44b-choice.dot - which file of a module becomes active, and how it is mounted
+digraph g {
+    rankdir=TB; nodesep=0.35; ranksep=0.35;
+    node [fontname="Helvetica", fontsize=10, shape=box, style=filled, fillcolor="#dbe9f6", height=0.35];
+    edge [fontname="Helvetica", fontsize=9];
+    data [label="is there a version on /data?", shape=diamond, fillcolor="#fff2cc", height=0.7];
+    key [label="same public key as the file\nof the read-only partition?", shape=diamond, fillcolor="#fff2cc"];
+    ver [label="version >= factory?", shape=diamond, fillcolor="#fff2cc", height=0.7];
+    fac [label="factory file\n/system/apex, /vendor/apex...", fillcolor="#eeeeee"];
+    upd [label="updated file\nblocks of /data/apex/images", fillcolor="#e2f0d9"];
+    loop [label="loop device on the file,\nor EROFS mounted from the file\n(the partition has its own dm-verity)", fillcolor="#eeeeee"];
+    dm [label="dm-linear on the blocks,\nthen dm-verity", fillcolor="#e2f0d9"];
+    mnt [label="/apex/NAME@VERSION and /apex/NAME", fillcolor="#e8e0f0"];
+    data -> key [label="yes"]; key -> ver [label="yes"]; ver -> upd [label="yes"];
+    data -> fac [label="no"]; key -> fac [label="no"]; ver -> fac [label="no"];
+    fac -> loop; upd -> dm; loop -> mnt; dm -> mnt;
+    { rank=same; fac; upd; } { rank=same; loop; dm; }
+}

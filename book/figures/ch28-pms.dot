@@ -1,0 +1,24 @@
+// ch28-pms.dot - what PowerManagerService combines, and what it commands
+digraph pms {
+  rankdir=TB; nodesep=0.25; ranksep=0.45;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style=filled, fillcolor="#eeeeee"];
+  edge [fontname="Helvetica", fontsize=9.5];
+  {rank=same; wl; ua; bat; pol}
+  wl  [label="Wake locks\nof all processes", fillcolor="#fff2cc"];
+  ua  [label="User activity\nfrom the dispatcher"];
+  bat [label="Charger, dock,\nstay-on settings"];
+  pol [label="Doze lists, UID states,\nbattery saver"];
+  up  [label="updatePowerStateLocked()\nmDirty: what changed", fillcolor="#dbe9f6"];
+  {rank=same; group; dream; block; notif}
+  group [label="PowerGroup\nwakefulness of a\ngroup of displays", fillcolor="#e2f0d9"];
+  dream [label="DreamManager\nscreen saver, ambient\ndisplay (DOZING)", fillcolor="#e2f0d9"];
+  notif [label="Notifier\nbroadcasts, battery\nstatistics", fillcolor="#e2f0d9"];
+  block [label="SuspendBlocker\nDisplay, WakeLocks,\nBroadcasts, Booting", fillcolor="#f8d7da"];
+  {rank=same; disp; hal; susp}
+  disp [label="DisplayPowerController\nbrightness, on, off", fillcolor="#e2f0d9"];
+  hal  [label="Power HAL\nmodes and boosts", fillcolor="#e8e0f0"];
+  susp [label="Suspend service", fillcolor="#e8e0f0"];
+  wl -> up; ua -> up; bat -> up; pol -> up;
+  up -> group; up -> dream; up -> notif; up -> block [label=" last step"];
+  group -> disp; group -> hal [style=dashed]; block -> susp;
+}

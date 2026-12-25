@@ -1,0 +1,2 @@
+# public.libraries-example.txt - goes to /system/etc: native libraries that applications may load.
+libgreeting.example.so

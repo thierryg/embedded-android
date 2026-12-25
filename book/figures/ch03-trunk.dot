@@ -1,0 +1,24 @@
+// ch03-trunk.dot - from the internal main branch to the published source
+digraph trunk {
+    rankdir=TB; nodesep=0.35; ranksep=0.45;
+    node [fontname="Helvetica", fontsize=11, shape=box, style=filled, color="#555555", fillcolor="#dbe9f6"];
+    edge [fontname="Helvetica", fontsize=10, color="#555555"];
+    subgraph cluster_g { label="Inside Google"; fontname="Helvetica"; fontsize=11; style=filled; color="#eeeeee";
+        main [label="Internal main branch\nnew behavior behind a flag"];
+        cut [label="Release branch, each quarter\nflags fixed by a release configuration (cp4a)"];
+        main -> cut [label="  snapshot"];
+    }
+    subgraph cluster_p { label="android.googlesource.com"; fontname="Helvetica"; fontsize=11; style=filled; color="#f7f7e8";
+        rel [label="android17-release\nandroid17-qpr2-release", fillcolor="#e2f0d9"];
+        lat [label="android-latest-release\nalways the newest one", fillcolor="#e2f0d9"];
+        sec [label="android17-security-release\ntags android-security-17.0.0_rN", fillcolor="#fff2cc"];
+        rel -> lat [style=dashed, arrowhead=none];
+        rel -> sec [label="  fixes"];
+    }
+    you [label="Your branch\npatches, device, product", fillcolor="#e8e0f0"];
+    gerrit [label="Change on Gerrit,\nfor android-latest-release", fillcolor="#e8e0f0"];
+    cut -> rel [label="  Q2 and Q4"];
+    lat -> you; sec -> you;
+    you -> gerrit [style=dashed];
+    gerrit -> main [style=dashed, constraint=false, label="reviewed,\nthen copied"];
+}

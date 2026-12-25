@@ -1,0 +1,19 @@
+// ch31b-states.dot - state machine of UpdateController
+digraph states {
+    rankdir=TB; nodesep=1.0; ranksep=0.5;
+    node [fontname="Helvetica", fontsize=10, shape=box, style="filled,rounded", color="#555555", fillcolor="#dbe9f6"];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    idle [label="IDLE", fillcolor="#eeeeee"]; checking [label="CHECKING"]; available [label="AVAILABLE", fillcolor="#fff2cc"];
+    installing [label="INSTALLING"]; paused [label="PAUSED", fillcolor="#fff2cc"];
+    reboot [label="REBOOT_NEEDED", fillcolor="#fff2cc"]; failed [label="FAILED", fillcolor="#f8d7da"];
+    { rank=same; idle; checking; available; }
+    { rank=same; paused; failed; reboot; }
+    idle -> paused [style=invis];
+    paused -> failed -> reboot [style=invis];
+    idle -> checking [label="job, user"]; checking -> idle [label="nothing,\nno network"]; checking -> available [label="offer"];
+    available -> installing [label="apply()"]; installing -> reboot [label="SUCCESS"];
+    installing -> paused [label="pause(),\nrestart  "]; paused -> installing [label="  apply()"];
+    installing -> failed [label="error code"]; failed -> installing [label=" apply()"];
+    reboot -> failed [label="same slot\nafter restart", constraint=false];
+    reboot:n -> idle:s [label="other slot after restart", constraint=false];
+}

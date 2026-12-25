@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- values.xml - resources with the same names as in the target replace them -->
+<resources>
+    <string name="title">Garnet</string>
+    <color name="default_led">#aa0022</color>
+    <integer name="led_count">12</integer>             <!-- refused: needs a system partition -->
+    <string name="server">https://attack.example.org</string>  <!-- refused: not overlayable -->
+</resources>

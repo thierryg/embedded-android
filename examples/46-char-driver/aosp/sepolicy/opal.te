@@ -1,0 +1,7 @@
+# opal.te - the types of the opal driver, and the only domain that may use them.
+type opal_device, dev_type;
+type sysfs_opal, sysfs_type, fs_type;
+
+allow hal_opal_default opal_device:chr_file rw_file_perms;
+# ioctl() commands are allowed one by one: OPAL_IOC_GET_CONFIG and OPAL_IOC_SET_CONFIG
+allowxperm hal_opal_default opal_device:chr_file ioctl { 0x6f40-0x6f41 };

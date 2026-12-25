@@ -1,0 +1,18 @@
+// ch10b-ways.dot - how adb reaches a device
+digraph ways {
+  rankdir=TB; nodesep=0.25; ranksep=0.42;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style="filled", fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=9.5];
+  cli [label="adb shell, push, logcat...\none process per command"];
+  studio [label="IDE, Tradefed, scrcpy...\nthe same protocol"];
+  far [label="adb on another machine\n-L tcp:HOST:5037, or ssh -L"];
+  srv [label="adb server\none per machine, TCP port 5037\nkeys in ~/.android", fillcolor="#fff2cc"];
+  usb [label="USB\ninterface ff/42/01", fillcolor="#e2f0d9"];
+  tls [label="Wi-Fi, encrypted\nadb pair, then automatic", fillcolor="#e2f0d9"];
+  tcp [label="TCP, in clear\nadb tcpip 5555, adb connect", fillcolor="#f8d7da"];
+  emu [label="Emulator, Cuttlefish\nlocal ports from 5554, vsock", fillcolor="#e2f0d9"];
+  adbd [label="adbd on the device\nuser shell, or root on a userdebug build", fillcolor="#e8e0f0"];
+  {cli studio far} -> srv;
+  srv -> usb; srv -> tls; srv -> tcp; srv -> emu;
+  {usb tls tcp emu} -> adbd;
+}

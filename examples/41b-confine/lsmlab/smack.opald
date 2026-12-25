@@ -1,0 +1,4 @@
+# smack.opald - Smack: SUBJECT OBJECT ACCESS, one line per authorization.
+Opal OpalConf r
+Opal OpalData rw
+# Nothing about System, Secret, Net or _ : refused, except reading what has the label _

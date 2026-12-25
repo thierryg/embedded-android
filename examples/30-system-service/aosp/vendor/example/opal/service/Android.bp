@@ -1,0 +1,92 @@
+// Android.bp - the opal service as modules of a product, in the partition system_ext.
+// Not compiled here: the README says what was checked. The directories aidl, framework, service,
+// resources, overlay, demo and etc are those of examples/30-system-service.
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+// The interface is private to the two libraries, which are always built together.
+filegroup {
+    name: "opal-aidl",
+    srcs: ["aidl/**/*.aidl"],
+    path: "aidl",
+}
+
+// The library of the applications: <uses-library android:name="org.example.opal"/>.
+java_library {
+    name: "org.example.opal",
+    srcs: [
+        "framework/src/**/*.java",
+        ":opal-aidl",
+    ],
+    libs: ["framework"], // hidden classes: ServiceManager
+    sdk_version: "core_platform",
+    installable: true,
+    system_ext_specific: true,
+    required: ["org.example.opal.xml"],
+}
+
+prebuilt_etc {
+    name: "org.example.opal.xml",
+    src: "etc/org.example.opal.xml",
+    sub_dir: "permissions",
+    system_ext_specific: true,
+}
+
+// The service, loaded by system_server. "services.core" has the real SystemService.
+java_library {
+    name: "opal-service",
+    srcs: ["service/src/**/*.java"],
+    libs: [
+        "framework",
+        "services.core",
+    ],
+    static_libs: ["org.example.opal"],
+    sdk_version: "core_platform",
+    installable: true,
+    system_ext_specific: true,
+    required: ["libopal_service_jni"],
+}
+
+cc_library_shared {
+    name: "libopal_service_jni",
+    srcs: ["service/jni/opal_jni.cpp"],
+    shared_libs: ["liblog"],
+    header_libs: ["jni_headers"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wextra",
+    ],
+    system_ext_specific: true,
+}
+
+// The package that declares the permission.
+android_app {
+    name: "OpalResources",
+    manifest: "resources/AndroidManifest.xml",
+    resource_dirs: ["resources/res"],
+    sdk_version: "system_current",
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+}
+
+// The class that SystemServer starts: config_deviceSpecificSystemServices.
+runtime_resource_overlay {
+    name: "OpalOverlay",
+    manifest: "overlay/AndroidManifest.xml",
+    resource_dirs: ["overlay/res"],
+    certificate: "platform",
+    product_specific: true,
+}
+
+android_app {
+    name: "OpalDemo",
+    manifest: "demo/AndroidManifest.xml",
+    srcs: ["demo/src/**/*.java"],
+    libs: ["org.example.opal"],
+    platform_apis: true,
+    privileged: true,
+    system_ext_specific: true,
+}

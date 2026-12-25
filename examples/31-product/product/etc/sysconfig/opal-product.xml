@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- opal-product.xml - what the system allows to the packages of the product. -->
+<config>
+    <!-- Never restricted by Doze or by the battery saver. -->
+    <allow-in-power-save package="org.example.opal.kiosk"/>
+</config>

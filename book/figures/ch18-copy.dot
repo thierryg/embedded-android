@@ -1,0 +1,17 @@
+// ch18-copy.dot - the path of the data of one transaction
+digraph copy {
+    rankdir=TB; nodesep=0.35; ranksep=0.45;
+    node [fontname="Helvetica", fontsize=10, shape=box, style=filled, fillcolor="#dbe9f6", color="#555555"];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    p [label="sender: Parcel\nin its own heap"];
+    tr [label="binder_transaction_data\npointers and sizes"];
+    k [label="pages of the kernel\nallocated in the buffer of the target", fillcolor="#fff2cc"];
+    v [label="receiver: read-only mapping\nof the same pages (1 MB - 8 KB)", fillcolor="#e2f0d9"];
+    r [label="Parcel of the receiver\npoints into the mapping", fillcolor="#e2f0d9"];
+    o [label="objects: fds, handles\nchecked and translated", fillcolor="#e8e0f0"];
+    p -> tr [label="address"];
+    tr -> k [label="copy_from_user(): the only copy"];
+    k -> v [label="vm_insert_page()", style=dashed];
+    v -> r [label="no copy"];
+    k -> o [dir=both, label="offsets"];
+}

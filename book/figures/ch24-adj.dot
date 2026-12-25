@@ -1,0 +1,17 @@
+// ch24-adj.dot - how the importance goes from clients to servers.
+digraph adj {
+  rankdir=TB; nodesep=0.35; ranksep=0.45;
+  node [shape=box, style=filled, fontname="Helvetica", fontsize=10, fillcolor="#dbe9f6", margin="0.12,0.06"];
+  edge [fontname="Helvetica", fontsize=9];
+  top   [label="launcher, on the screen\noom_score_adj 0", fillcolor="#f8d7da"];
+  bound [label="service process\nbound by a visible client\n100", fillcolor="#fff2cc"];
+  low   [label="service bound with\nBIND_NOT_PERCEPTIBLE\n250", fillcolor="#e2f0d9"];
+  prov  [label="provider process\nused by a visible client\n0", fillcolor="#f8d7da"];
+  wait  [label="service bound with\nBIND_WAIVE_PRIORITY\nstays cached, 900+", fillcolor="#eeeeee"];
+  next  [label="provider of that service\n100", fillcolor="#fff2cc"];
+  top -> bound [label="binding"];
+  top -> prov  [label="provider"];
+  top -> low   [label="binding"];
+  top -> wait  [label="binding", style=dashed];
+  bound -> next [label="provider"];
+}

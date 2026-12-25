@@ -1,0 +1,21 @@
+digraph g {
+  rankdir=TB; nodesep=0.2; ranksep=0.42;
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=10.5, fillcolor="#dbe9f6", margin="0.10,0.06"];
+  edge [fontname="Helvetica", fontsize=9.5];
+  init [label="init", fillcolor="#eeeeee"];
+  z [label="zygote64\nART, framework classes", fillcolor="#fff2cc"];
+  n [label="zygote_next\nRust, no ART", fillcolor="#fff2cc"];
+  s [label="system_server", fillcolor="#e2f0d9"];
+  a [label="applications"];
+  w [label="webview_zygote\n+ WebView library", fillcolor="#fff2cc"];
+  az [label="application zygote\n+ preload of the app", fillcolor="#fff2cc"];
+  nz [label="native application\nzygote", fillcolor="#fff2cc"];
+  wr [label="WebView\nrenderers", fillcolor="#e8e0f0"];
+  i [label="isolated\nservices", fillcolor="#e8e0f0"];
+  ns [label="isolated native\nservices", fillcolor="#e8e0f0"];
+  ns2 [label="isolated native\nservices", fillcolor="#e8e0f0"];
+  init -> z [label=" at boot"];
+  init -> n [label=" on demand"];
+  z -> s; z -> a; z -> w; z -> az;
+  w -> wr; az -> i; n -> ns; n -> nz; nz -> ns2;
+}

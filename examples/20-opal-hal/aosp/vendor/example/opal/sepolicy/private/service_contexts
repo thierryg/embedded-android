@@ -1,0 +1,2 @@
+# service_contexts - the label of the instance in servicemanager
+org.example.hardware.opal.IOpal/default                       u:object_r:hal_opal_service:s0

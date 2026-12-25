@@ -1,0 +1,3 @@
+# device/example/opal/sepolicy/vendor/file_contexts - the labels of the files and nodes
+/dev/i2c-3                 u:object_r:opal_led_device:s0
+/vendor/bin/hw/opald       u:object_r:opald_exec:s0

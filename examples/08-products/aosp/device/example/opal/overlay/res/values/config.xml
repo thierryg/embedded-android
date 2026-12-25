@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- config.xml - same names as in frameworks/base/core/res/res/values/config.xml -->
+<resources>
+    <!-- 1: light, 2: dark. A tablet on a wall starts with the dark theme. -->
+    <integer name="config_defaultNightMode">2</integer>
+    <!-- From 0.0 to 1.0. In the framework: -2, which means "take the old integer value". -->
+    <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">0.6</item>
+</resources>

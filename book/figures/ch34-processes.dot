@@ -1,0 +1,30 @@
+// The processes that take part in the playback of a file.
+digraph media {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=12, nodesep=0.28, ranksep=0.45, splines=true];
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=12, fillcolor="#eeeeee", margin="0.12,0.07"];
+  edge [fontname="Helvetica", fontsize=10.5];
+  subgraph cluster_app { label="Application"; style=dashed; color="#888888"; labeljust=l;
+    mp [label="MediaPlayer", fillcolor="#dbe9f6"];
+    exo [label="player library", fillcolor="#dbe9f6"];
+    mc [label="MediaCodec, CCodec", fillcolor="#dbe9f6"];
+    drm [label="MediaDrm", fillcolor="#dbe9f6"]; }
+  subgraph cluster_ms { label="mediaserver"; style=dashed; color="#888888"; labeljust=l;
+    nu [label="NuPlayer\nMediaCodec, CCodec", fillcolor="#e2f0d9"]; }
+  ex [label="media.extractor", fillcolor="#f8d7da"];
+  sw [label="media.swcodec\nc2.android.*", fillcolor="#f8d7da"];
+  hw [label="codec HAL\n(vendor)", fillcolor="#fff2cc"];
+  dh [label="DRM HAL\n(vendor)", fillcolor="#fff2cc"];
+  sf [label="SurfaceFlinger", fillcolor="#e8e0f0"];
+  mp -> nu [label=" IMediaPlayer"];
+  exo -> mc; exo -> drm;
+  nu -> ex [label=" reads by callbacks"];
+  nu -> sw;
+  nu -> hw;
+  mc -> sw [label=" IComponent"];
+  mc -> hw;
+  drm -> dh [label=" keys"];
+  sw -> sf [label=" pictures"];
+  hw -> sf;
+  dh -> hw [style=invis];
+  { rank=same; ex; sw; hw; dh; }
+}

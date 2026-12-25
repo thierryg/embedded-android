@@ -1,0 +1,20 @@
+// ch40-permission.dot - how a signature permission is granted
+digraph perm {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.3, ranksep=0.3];
+  node [shape=box, style=filled, fontname="Helvetica", fontsize=11, fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=10];
+  req [label="<uses-permission> in the manifest", fillcolor="#fff2cc"];
+  kind [label="protection level?", shape=diamond, fillcolor="#eeeeee"];
+  normal [label="normal\ngranted at installation"];
+  danger [label="dangerous\nthe user decides at run time,\nby group"];
+  sig [label="signature\nsame certificate as the\npackage that declares it?", shape=box];
+  flags [label="one of the flags matches?\nprivileged, role, installer,\nknownSigner, module, preinstalled..."];
+  priv [label="privileged:\nin priv-app AND in the allowlist\nprivapp-permissions"];
+  yes [label="granted", fillcolor="#e2f0d9"];
+  no [label="refused", fillcolor="#f8d7da"];
+  req -> kind; kind -> normal; kind -> danger; kind -> sig [label=" signature, internal"];
+  sig -> yes [label=" yes"]; sig -> flags [label=" no"];
+  flags -> priv [label=" privileged"]; flags -> yes [label=" another flag"]; flags -> no [label=" none"];
+  priv -> yes [label=" yes"]; priv -> no [label=" no"];
+  normal -> yes; 
+}

@@ -1,0 +1,21 @@
+// ch41-askers.dot - chapter 41: who asks SELinux questions, and where the answer comes from
+digraph askers {
+    rankdir=LR; nodesep=0.12; ranksep=0.55;
+    node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=10, fillcolor="#dbe9f6", color="#555555", height=0.3];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    subgraph cluster_u { label="programs that protect objects of their own"; fontname="Helvetica"; fontsize=10; color="#999999"; style=rounded;
+        sm [label="servicemanager\nadd, find, list"];
+        pr [label="init (properties)\nset"];
+        ks [label="keystore2\nuse, delete, grant..."];
+        zy [label="zygote, installd, adbd\nname -> context"]; }
+    subgraph cluster_k { label="kernel"; fontname="Helvetica"; fontsize=10; color="#999999"; style=rounded;
+        hook [label="hooks: open, execve, connect,\nioctl, ptrace, Binder call...", fillcolor="#e2f0d9"];
+        avc [label="AVC\ncache of decisions", fillcolor="#fff2cc"];
+        srv [label="security server\ncompiled policy", fillcolor="#fff2cc"];
+        log [label="audit -> logcat, dmesg\navc:  denied  { ... }", fillcolor="#f8d7da"]; }
+    ctx [label="*_contexts files\nregular text", shape=note, style=filled, fillcolor="#eeeeee"];
+    sm -> avc [label="selinux_check_access()", lhead=cluster_k]; pr -> avc; ks -> avc;
+    hook -> avc; avc -> srv [label="miss"];
+    avc -> log [label="denied"];
+    ctx -> sm [style=dashed]; ctx -> pr [style=dashed]; ctx -> ks [style=dashed]; ctx -> zy [style=dashed];
+}

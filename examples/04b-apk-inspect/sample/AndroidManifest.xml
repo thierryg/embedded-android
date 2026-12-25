@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml - the sample of the parser: an application with no function. The low
+     minSdkVersion makes apksigner use the old signature schemes as well. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.example.sample"
+    android:versionCode="7" android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="37" />
+    <application android:label="@string/app_name" android:theme="@style/AppTheme"
+        android:extractNativeLibs="false">
+        <activity android:name=".MainActivity" android:exported="true" />
+    </application>
+</manifest>

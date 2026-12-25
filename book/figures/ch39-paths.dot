@@ -1,0 +1,22 @@
+// The two ways to the files of the shared storage. dot -Tpdf ch39-paths.dot -o ch39-paths.pdf
+digraph G {
+  rankdir=TB; nodesep=0.3; ranksep=0.45;
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=12, color="#555555", margin="0.12,0.07"];
+  edge [fontname="Helvetica", fontsize=11, color="#444444"];
+  graph [fontname="Helvetica", fontsize=12];
+  app [label="application\n/storage/emulated/0/Download/a.jpg", fillcolor="#dbe9f6"];
+  own [label="application\n/data/data/org.example.app", fillcolor="#dbe9f6"];
+  mp [label="MediaProvider\nFuseDaemon, database", fillcolor="#fff2cc"];
+  subgraph cluster_k { label="kernel"; labeljust=l; style="rounded,filled"; color="#eeeeee";
+    fuse [label="FUSE\n/dev/fuse", fillcolor="#e2f0d9"];
+    bpf [label="BPF program\nfuse_media", fillcolor="#e8e0f0"];
+    f2fs [label="f2fs: /data\n/data/media/0/Download/a.jpg", fillcolor="#e2f0d9"];
+  }
+  app -> fuse;
+  fuse -> mp [label=" open, create, list", dir=both];
+  mp -> f2fs [label=" /mnt/pass_through"];
+  fuse -> f2fs [label=" read, write\n (passthrough)", style=bold];
+  fuse -> bpf [constraint=false];
+  bpf -> f2fs [label=" Android/data"];
+  own -> f2fs [label=" direct"];
+}

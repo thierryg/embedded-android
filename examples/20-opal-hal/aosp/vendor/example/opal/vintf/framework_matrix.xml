@@ -1,0 +1,12 @@
+<!-- framework_matrix.xml - what the framework of this product accepts from the vendor. The
+     module vintf_compatibility_matrix of ../Android.bp installs it in /system_ext/etc/vintf. -->
+<compatibility-matrix version="1.0" type="framework">
+    <hal format="aidl">
+        <name>org.example.hardware.opal</name>
+        <version>1-2</version>
+        <interface>
+            <name>IOpal</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+</compatibility-matrix>

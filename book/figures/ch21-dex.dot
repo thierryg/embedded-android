@@ -1,0 +1,32 @@
+digraph g {
+  rankdir=LR; nodesep=0.18; ranksep=0.55;
+  node [shape=plaintext, fontname="Helvetica", fontsize=10.5];
+  edge [fontname="Helvetica", fontsize=9, color="#555555"];
+  m [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#dbe9f6"><b>method_id 11</b></td></tr>
+   <tr><td port="c" align="left">class_idx (16 bits)</td></tr>
+   <tr><td port="p" align="left">proto_idx (16 bits)</td></tr>
+   <tr><td port="n" align="left">name_idx (32 bits)</td></tr></table>>];
+  t [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#dbe9f6"><b>type_id</b></td></tr><tr><td port="d" align="left">descriptor_idx</td></tr></table>>];
+  p [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#dbe9f6"><b>proto_id</b></td></tr><tr><td port="s" align="left">shorty_idx</td></tr>
+   <tr><td port="r" align="left">return_type_idx</td></tr><tr><td port="a" align="left">parameters_off</td></tr></table>>];
+  s [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#dbe9f6"><b>string_id</b></td></tr><tr><td port="o" align="left">string_data_off</td></tr></table>>];
+  sd [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#fff2cc"><b>string_data</b></td></tr><tr><td align="left">03 'm' 'i' 'n' 00</td></tr></table>>];
+  l [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#fff2cc"><b>type_list</b></td></tr><tr><td align="left">I, I</td></tr></table>>];
+  cd [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#dbe9f6"><b>class_def</b></td></tr><tr><td align="left">class_idx, flags, superclass_idx</td></tr>
+   <tr><td port="d" align="left">class_data_off</td></tr></table>>];
+  data [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#fff2cc"><b>class_data</b> (ULEB128)</td></tr><tr><td port="m" align="left">method_idx_diff</td></tr>
+   <tr><td port="c" align="left">access_flags, code_off</td></tr></table>>];
+  code [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#fff2cc"><b>code</b></td></tr><tr><td align="left">2 registers, 4 units</td></tr>
+   <tr><td align="left">3510 0300 0f00 0f01</td></tr></table>>];
+  m:c -> t; m:p -> p; m:n -> s; t:d -> s; s:o -> sd; p:a -> l;
+  cd:d -> data; data:c -> code; data:m -> m [style=dashed, constraint=false];
+}

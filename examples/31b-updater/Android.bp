@@ -1,0 +1,11 @@
+// Android.bp - declaration of the updater in the source tree of Android (the Makefile does not use it).
+android_app {
+    name: "OpalUpdater",
+    srcs: ["src/**/*.java"],
+    resource_dirs: ["res"],
+    sdk_version: "system_current",   // public and system API: checked at compile time
+    certificate: "platform",         // signature permissions, and android.uid.system
+    privileged: true,                // priv-app: permissions of level privileged
+    product_specific: true,          // partition product
+    required: ["privapp-permissions-opal.xml"],
+}

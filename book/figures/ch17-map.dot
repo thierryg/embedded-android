@@ -1,0 +1,15 @@
+// ch17-map.dot - the families of native daemons around the framework
+digraph map {
+    rankdir=TB; nodesep=0.25; ranksep=0.5;
+    node [fontname="Helvetica", fontsize=10, shape=box, style=filled, color="#555555"];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    apps [label="applications", fillcolor="#dbe9f6"]; ss [label="system_server", fillcolor="#dbe9f6"];
+    media [label="media\nsurfaceflinger, audioserver,\ncameraserver, media.*", fillcolor="#e2f0d9"];
+    resources [label="resources\nnetd, vold, installd,\nlmkd, artd", fillcolor="#e2f0d9"];
+    secrets [label="secrets\nkeystore2, credstore,\ngatekeeperd", fillcolor="#e2f0d9"];
+    watch [label="observation\nlogd, statsd, tombstoned,\ntraced, incidentd", fillcolor="#fff2cc"];
+    hal [label="HAL services of the vendor (about 50)", fillcolor="#f8d7da", width=5];
+    kernel [label="Linux kernel", fillcolor="#eeeeee", width=5];
+    apps -> ss; apps -> media; ss -> media; ss -> resources; ss -> secrets; ss -> watch [style=dashed]; apps -> watch [style=dashed];
+    media -> hal; secrets -> hal; resources -> kernel; hal -> kernel;
+}

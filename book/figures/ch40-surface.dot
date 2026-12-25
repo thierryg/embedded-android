@@ -1,0 +1,18 @@
+// ch40-surface.dot - what an attacker can reach
+digraph surface {
+  graph [rankdir=LR, fontname="Helvetica", nodesep=0.22, ranksep=0.55];
+  node [shape=box, style=filled, fontname="Helvetica", fontsize=11, fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=10];
+  radio [label="Radio: Wi-Fi, Bluetooth,\nmodem, NFC", fillcolor="#f8d7da"];
+  net [label="Content: web pages,\nmedia, messages", fillcolor="#f8d7da"];
+  usb [label="Cable: USB, UART,\ntest points", fillcolor="#f8d7da"];
+  app [label="An installed application", fillcolor="#f8d7da"];
+  upd [label="Update server,\nkeys of the build", fillcolor="#f8d7da"];
+  bt [label="Bluetooth, Wi-Fi and\nconnectivity services"];
+  codec [label="Codec process,\nrenderer of WebView"];
+  adbd [label="adbd, fastboot,\nbootloader"];
+  binder [label="Binder services,\nHALs, kernel drivers"];
+  ue [label="update_engine,\nverified boot"];
+  fw [label="Firmware\nof the chip"];
+  radio -> fw; radio -> bt; net -> codec; usb -> adbd; app -> binder; upd -> ue;
+}

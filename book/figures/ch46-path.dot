@@ -1,0 +1,20 @@
+// ch46-path.dot - from a chip to the application: standard subsystem or private driver
+digraph g {
+  rankdir=TB; nodesep=0.35; ranksep=0.32;
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=10.5, margin="0.12,0.06"];
+  edge [fontname="Helvetica", fontsize=9.5, arrowsize=0.7];
+  app [label="Application: SensorManager, LightsManager, InputManager", fillcolor="#e8e0f0"];
+  fw [label="Framework service in system_server", fillcolor="#e8e0f0"];
+  hal [label="HAL process of the vendor (AIDL)\nthe only user of the device file", fillcolor="#fff2cc"];
+  sub [label="/dev/iio:device0, /dev/input/event5\n/sys/class/leds/status/brightness", fillcolor="#dbe9f6"];
+  own [label="/dev/opal\nprivate ioctl() interface", fillcolor="#f8d7da"];
+  core [label="Subsystem core: iio, input, leds, gpio\n(built in the GKI)", fillcolor="#e2f0d9"];
+  drv [label="Driver of the chip\nvendor module", fillcolor="#fff2cc"];
+  odrv [label="opal.ko: driver and\ninterface, all by yourself", fillcolor="#fff2cc"];
+  hw [label="Hardware, described by the device tree", fillcolor="#eeeeee"];
+  app -> fw -> hal;
+  hal -> sub [label=" first choice"];
+  hal -> own [label=" last resort"];
+  sub -> core -> drv -> hw;
+  own -> odrv -> hw;
+}

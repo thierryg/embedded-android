@@ -1,0 +1,16 @@
+digraph g {
+  rankdir=TB; nodesep=0.3; ranksep=0.42;
+  node [shape=record, style=filled, fontname="Helvetica", fontsize=10.5, fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=9.5, color="#555555"];
+  ss [label="{SystemServer|main(), run()|startBootstrapServices()\lstartCoreServices()\lstartOtherServices()\lstartApexServices()\l}", fillcolor="#fff2cc"];
+  ssm [label="{SystemServiceManager|startService(Class)\lstartServiceFromJar()\lstartBootPhase(phase)\lonUserStarting()...\l}", fillcolor="#fff2cc"];
+  svc [label="{\<\<abstract\>\> SystemService|onStart()\lonBootPhase(phase)\lonUserUnlocking(user)...\lpublishBinderService()\lpublishLocalService()\l}"];
+  life [label="{PowerManagerService|onStart(), onBootPhase()}"];
+  stub [label="{BinderService|extends IPowerManager.Stub}", fillcolor="#e2f0d9"];
+  loc [label="{LocalService|extends PowerManagerInternal}", fillcolor="#e8e0f0"];
+  sm [label="{servicemanager|name to Binder object}", fillcolor="#e2f0d9"];
+  ls [label="{LocalServices|class to Java object}", fillcolor="#e8e0f0"];
+  ss -> ssm [label=" creates"]; ssm -> svc [label=" list, calls in order"];
+  svc -> life [dir=back, arrowtail=onormal]; life -> stub [arrowtail=diamond, dir=back]; life -> loc [arrowtail=diamond, dir=back];
+  stub -> sm [label=" for other processes"]; loc -> ls [label=" for the same process"];
+}

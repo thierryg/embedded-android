@@ -1,0 +1,23 @@
+// ch45-kmi.dot - how the interface between the GKI and the vendor modules is kept
+digraph g {
+  rankdir=TB; nodesep=0.45; ranksep=0.42;
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=10.5, margin="0.12,0.06"];
+  edge [fontname="Helvetica", fontsize=9.5, arrowsize=0.7];
+  src [label="Sources of the vendor modules", fillcolor="#fff2cc"];
+  list [label="gki/aarch64/symbols/VENDOR\none list of symbols per partner", fillcolor="#dbe9f6"];
+  abi [label="gki/aarch64/abi.stg\nevery type reachable from a listed symbol", fillcolor="#dbe9f6"];
+  trim [label="GKI build: CONFIG_TRIM_UNUSED_KSYMS\nexports the listed symbols, nothing else", fillcolor="#e2f0d9"];
+  crc [label="Module.symvers\nsymbol, CRC of its type", fillcolor="#e2f0d9"];
+  ko [label="module.ko\nsection __versions: symbol, CRC", fillcolor="#fff2cc"];
+  load [label="Load: vermagic, then the CRC of every symbol", fillcolor="#e8e0f0"];
+  src -> list [label=" 1. extract the undefined symbols"];
+  list -> trim [label=" 2. union of the lists"];
+  list -> abi [label=" monitored for each change"];
+  trim -> crc;
+  crc -> ko [label=" 3. modpost copies the CRC"];
+  src -> ko [label=" compile"];
+  crc -> load [label=" same table in the kernel"];
+  ko -> load [label=" 4. compared"];
+  { rank=same; abi; trim; }
+  { rank=same; ko; crc; }
+}

@@ -1,0 +1,20 @@
+// ch06-decide.dot - what to run after a change
+digraph decide {
+  rankdir=TB; nodesep=0.22; ranksep=0.4;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style="filled", fillcolor="#e2f0d9"];
+  edge [fontname="Helvetica", fontsize=10];
+  q1 [label="Did you run repo sync, or change\nthe product or the variant?", shape=box, style="filled,rounded", fillcolor="#fff2cc"];
+  q2 [label="Does the change concern only\none application or one APEX?", style="filled,rounded", fillcolor="#fff2cc"];
+  q3 [label="Is it a file of a read-only\npartition, on a userdebug device?", style="filled,rounded", fillcolor="#fff2cc"];
+  q4 [label="Is it in boot, vendor_boot,\nvbmeta, or another small partition?", style="filled,rounded", fillcolor="#fff2cc"];
+  full [label="m\nfastboot flashall\nor cvd start"];
+  app [label="m MODULE\nadb install"];
+  sync [label="m sync, or m MODULE\nadb sync, or adevice update"];
+  one [label="m bootimage\nfastboot flash boot"];
+  img [label="m\nfastboot flashall\n(-w only if data is incompatible)"];
+  q1 -> full [label=" yes"]; q1 -> q2 [label=" no"];
+  q2 -> app [label=" yes"]; q2 -> q3 [label=" no"];
+  q3 -> sync [label=" yes"]; q3 -> q4 [label=" no"];
+  q4 -> one [label=" yes"]; q4 -> img [label=" no"];
+  {rank=same; q1; full} {rank=same; q2; app} {rank=same; q3; sync} {rank=same; q4; one}
+}

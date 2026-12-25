@@ -1,0 +1,20 @@
+// ch01-chain.dot - who provides which part of a product based on Android
+digraph chain {
+    rankdir=TB; nodesep=0.25; ranksep=0.38;
+    node [fontname="Helvetica", fontsize=10, shape=box, style=filled, color="#555555", fillcolor="#dbe9f6"];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    linux [label="Linux community\nkernel, long-term releases", fillcolor="#eeeeee"];
+    google [label="Android project (Google)\nAOSP, generic kernel, CDD, CTS"];
+    ext [label="Other projects\nLLVM, BoringSSL, Mesa...", fillcolor="#eeeeee"];
+    soc [label="Processor vendor\nBSP: HALs, kernel modules,\nfirmware, bootloader", fillcolor="#fff2cc"];
+    odm [label="Module and board makers\npanel, modem, camera tuning", fillcolor="#fff2cc"];
+    gms [label="Google Mobile Services\nunder a separate license", fillcolor="#f8d7da"];
+    oem [label="Device manufacturer\nproduct, policy, keys, tests, updates", fillcolor="#e2f0d9"];
+    user [label="Device in the field", fillcolor="#e8e0f0"];
+    linux -> google; ext -> google;
+    google -> soc [label="release tag"];
+    google -> oem [label="release tag"];
+    soc -> oem [label="BSP on this tag"];
+    odm -> oem; gms -> oem [style=dashed, label="optional"];
+    oem -> user [label="signed images, then OTA"];
+}

@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no' ?>
+<!-- test_result.xml - report of the CTS 17.2 on the virtual device, for the tests of report.py -->
+<?xml-stylesheet type="text/xsl" href="compatibility_result.xsl"?>
+<Result start="1798138524860" end="1798138530422" start_display="Thu Dec 24 18:55:24 UTC 2026" end_display="Thu Dec 24 18:55:30 UTC 2026" command_line_args="cts --include-filter OpalProductTest --include-filter OpalUpdateTest --include-filter CtsGestureTestCases --primary-abi-only --disable-reboot --skip-preconditions --skip-device-info --skip-all-system-status-check" suite_name="CTS" suite_variant="CTS" suite_version="17.2_r1" suite_plan="cts" suite_build_number="16948608" report_version="5.0">
+  <Build build_fingerprint="..." />
+  <Summary pass="34" failed="3" modules_done="2" modules_total="3" />
+  <Module name="CtsGestureTestCases" abi="x86_64" runtime="1586" done="true" pass="29" total_tests="29">
+    <TestCase name="android.gesture.cts.GestureLibraryTest">
+      <Test result="pass" name="testIsReadOnly" />
+      <Test result="pass" name="testGetGestureEntries" />
+      <Test result="pass" name="testGetGestures" />
+      <Test result="pass" name="testRecognize" />
+      <Test result="pass" name="testRemoveEntry" />
+      <Test result="pass" name="testRemoveGesture" />
+    </TestCase>
+    <TestCase name="android.gesture.cts.GesturePointTest">
+      <Test result="pass" name="testGesturePointConstructor" />
+    </TestCase>
+    <TestCase name="android.gesture.cts.GestureStoreTest">
+      <Test result="pass" name="testHasChanged_add" />
+      <Test result="pass" name="testHasChanged_removeEntry" />
+      <Test result="pass" name="testHasChanged_removeGesture" />
+      <Test result="pass" name="testSaveLoadOutputStream" />
+      <Test result="pass" name="testGetGestureEntries" />
+      <Test result="pass" name="testGetGestures" />
+      <Test result="pass" name="testRecognize" />
+      <Test result="pass" name="testRemoveEntry" />
+      <Test result="pass" name="testRemoveGesture" />
+    </TestCase>
+    <TestCase name="android.gesture.cts.GestureStrokeTest">
+      <Test result="pass" name="testBoundingBox_line" />
+      <Test result="pass" name="testComputeOrientedBoundingBox" />
+      <Test result="pass" name="testGetPath_empty" />
+      <Test result="pass" name="testGetPath_line" />
+      <Test result="pass" name="testGetPath_singlePoint" />
+      <Test result="pass" name="testToPath_boundedLine" />
+      <Test result="pass" name="testToPath_line" />
+    </TestCase>
+    <TestCase name="android.gesture.cts.GestureTest">
+      <Test result="pass" name="testGetBoundingBox" />
+      <Test result="pass" name="testGetStrokes" />
+      <Test result="pass" name="testGetStrokesCount" />
+      <Test result="pass" name="testReadWriteToParcel" />
+      <Test result="pass" name="testToPath" />
+      <Test result="pass" name="testToPathPath" />
+    </TestCase>
+  </Module>
+  <Module name="OpalProductTest" abi="x86_64" runtime="470" done="true" pass="5" total_tests="9">
+    <TestCase name="OpalBuild">
+      <Test result="fail" name="IsForUsers">
+        <Failure message="OpalProductTest.cpp:24: Failure&#13;">
+          <StackTrace>OpalProductTest.cpp:24: Failure
+Expected equality of these values:
+  "user"
+  property("ro.build.type")
+    Which is: "userdebug"
+a userdebug build gives root to everybody</StackTrace>
+        </Failure>
+      </Test>
+      <Test result="fail" name="IsSignedWithOurKeys">
+        <Failure message="OpalProductTest.cpp:28: Failure&#13;">
+          <StackTrace>OpalProductTest.cpp:28: Failure
+Expected equality of these values:
+  "release-keys"
+  property("ro.build.tags")
+    Which is: "test-keys"
+the test keys of AOSP are public</StackTrace>
+        </Failure>
+      </Test>
+    </TestCase>
+    <TestCase name="OpalSecurity">
+      <Test result="pass" name="SelinuxEnforces" />
+      <Test result="IGNORED" name="AdbNeedsAnAuthorization" skipped="true" />
+    </TestCase>
+    <TestCase name="OpalStorage">
+      <Test result="pass" name="DataIsNotFull" />
+    </TestCase>
+    <TestCase name="Product/OpalService">
+      <Test result="pass" name="IsRegistered/0" />
+      <Test result="pass" name="IsRegistered/1" />
+      <Test result="pass" name="IsRegistered/2" />
+      <Test result="fail" name="IsRegistered/3">
+        <Failure message="OpalProductTest.cpp:60: Failure&#13;">
+          <StackTrace>OpalProductTest.cpp:60: Failure
+Value of: check(GetParam()) != nullptr
+  Actual: false
+Expected: true
+org.example.opal.IOpal/default is missing</StackTrace>
+        </Failure>
+      </Test>
+    </TestCase>
+  </Module>
+  <Module name="OpalUpdateTest" abi="x86_64" runtime="0" done="false" pass="0" total_tests="0">
+    <Reason message="com.android.tradefed.targetprep.TargetSetupError[CONFIGURED_ARTIFACT_NOT_FOUND|500006|CUSTOMER_ISSUE]: Local source file 'OpalUpdateTest' does not exist [127.0.0.1:6520]&#10;&#9;at com.android.tradefed.targetprep.PushFilePreparer.fail(PushFilePreparer.java:195)&#10;&#9;at com.android.tradefed.targetprep.PushFilePreparer.evaluatePushingPair(PushFilePreparer.java:523)&#10;&#9;at com.android.tradefed.targetprep.PushFilePreparer.setUp(PushFilePreparer.java:471)&#10;&#9;at com.android.tradefed.testtype.suite.ModuleDefinition.runPreparerSetup(ModuleDefinition.java:1205)&#10;&#9;at com.android.tradefed.testtype.suite.ModuleDefinition.runTargetPreparation(ModuleDefinition.java:1691)&#10;&#9;at com.android.tradefed.testtype.suite.ModuleDefinition.runPreparation(ModuleDefinition.java:1164)&#10;&#9;at com.android.tradefed.testtype.suite.ModuleDefinition.run(ModuleDefinition.java:637)&#10;&#9;at com.android.tradefed.testtype.suite.ITestSuite.runSingleModule(ITestSuite.java:1550)&#10;&#9;at com.android.tradefed.testtype.suite.ITestSuite.run(ITestSuite.java:1155)&#10;&#9;at com.android.tradefed.invoker.InvocationExecution.runTest(InvocationExecution.java:1561)&#10;&#9;at com.android.tradefed.invoker.InvocationExecution.runTests(InvocationExecution.java:1324)&#10;&#9;at com.android.tradefed.invoker.TestInvocation.prepareAndRun(TestInvocation.java:702)&#10;&#9;at com.android.tradefed.invoker.TestInvocation.performInvocation(TestInvocation.java:316)&#10;&#9;at com.android.tradefed.invoker.TestInvocation.invoke(TestInvocation.java:1626)&#10;&#9;at com.android.tradefed.command.CommandScheduler$InvocationThread.run(CommandScheduler.java:724)&#10;" error_name="CONFIGURED_ARTIFACT_NOT_FOUND" error_code="500006" />
+  </Module>
+</Result>

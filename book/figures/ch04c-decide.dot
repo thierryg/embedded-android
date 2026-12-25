@@ -1,0 +1,18 @@
+// ch04c-decide.dot - from the kind of component to the languages that are possible
+digraph decide {
+    rankdir=TB; nodesep=0.3; ranksep=0.34;
+    node [fontname="Helvetica", fontsize=10, shape=box, style=filled, color="#555555", fillcolor="#dbe9f6"];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    q1 [label="Is it an application (APK)?", shape=box, style="filled,rounded", fillcolor="#fff2cc"];
+    q2 [label="Is it built in the AOSP tree?", style="filled,rounded", fillcolor="#fff2cc"];
+    q3 [label="Where does it run?", style="filled,rounded", fillcolor="#fff2cc"];
+    any [label="Any language of this chapter\n(a signed APK is enough:\nandroid_app_import)", fillcolor="#e2f0d9"];
+    app [label="Kotlin or Java,\nC++ or Rust through JNI", fillcolor="#e2f0d9"];
+    srv [label="system_server:\nJava, Kotlin, JNI", fillcolor="#e2f0d9"];
+    dae [label="Daemon or HAL:\nRust, C++, Java", fillcolor="#e2f0d9"];
+    ker [label="Kernel:\nC, Rust;\nC for eBPF", fillcolor="#e2f0d9"];
+    host [label="Build machine:\nPython, Go, Java,\nRust, C++", fillcolor="#e2f0d9"];
+    q1 -> q2 [label=" yes"]; q1 -> q3 [label=" no"];
+    q2 -> any [label=" no"]; q2 -> app [label=" yes"];
+    q3 -> srv; q3 -> dae; q3 -> ker; q3 -> host;
+}

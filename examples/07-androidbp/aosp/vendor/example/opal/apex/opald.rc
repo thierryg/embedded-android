@@ -1,0 +1,5 @@
+# opald.rc - the daemon runs from the mount point of the APEX
+service vendor.opald /apex/org.example.opal.hal/bin/opald
+    class hal
+    user nobody
+    group nobody

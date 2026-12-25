@@ -1,0 +1,22 @@
+# selinux.opald - SELinux: labels on processes and objects, rules between the labels.
+attribute everything;
+type kernel_t, everything;                   # the kernel, process 1 and what has no label
+type opald_t, everything;                    # the running daemon: its domain
+type opald_exec_t, everything;               # its executable file
+type opald_conf_t, everything;
+type opald_data_t, everything;
+type secret_t, everything;
+
+type_transition kernel_t opald_exec_t:process opald_t;   # executing the file enters the domain
+allow opald_t opald_exec_t:file { entrypoint read execute map };
+allow opald_t kernel_t:dir search;                       # walk through /etc and /var
+allow opald_t opald_conf_t:file { open read };
+allow opald_t opald_data_t:file { open read write };
+allow opald_t kernel_t:lnk_file read;                    # /bin/sh is a link to busybox
+allow opald_t kernel_t:fifo_file { write getattr };      # its output goes to a pipe
+allow opald_t kernel_t:fd use;
+allow opald_t kernel_t:process sigchld;
+allow opald_t self:process fork;
+allow opald_t self:tcp_socket { create connect };
+# No rule names secret_t, the write access to opald_conf_t, execute, name_connect
+# or signal: all of them are refused.

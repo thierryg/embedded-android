@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- config.xml - values that replace those of frameworks/base/core/res/res/values/config.xml. -->
+<resources>
+    <string-array translatable="false" name="config_deviceSpecificSystemServices">
+        <item>org.example.opal.server.OpalService</item>
+    </string-array>
+</resources>

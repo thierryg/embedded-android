@@ -1,0 +1,17 @@
+// What happens to a packet that an application sends.
+digraph packet {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, nodesep=0.3, ranksep=0.32];
+  node [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=11.5, fillcolor="#eeeeee", margin="0.1,0.07"];
+  edge [fontname="Helvetica", fontsize=10];
+  s [label="socket()\nINTERNET?", fillcolor="#dbe9f6"];
+  c [label="connect()\nnetd sets\nthe fwmark", fillcolor="#dbe9f6"];
+  r [label="routing\nby fwmark", fillcolor="#e8e0f0"];
+  o [label="iptables\nmetered chains", fillcolor="#e8e0f0"];
+  e [label="egress program\nfirewall, LAN,\ncounters", fillcolor="#fff2cc"];
+  i [label="interface", fillcolor="#e2f0d9"];
+  node [shape=cylinder, style=filled, fillcolor="#f8d7da", fontsize=10.5];
+  m1 [label="uid_permission\n_chunk"]; m2 [label="uid_owner,\nconfiguration"]; m3 [label="local_net\n_access"]; m4 [label="stats_A, stats_B,\napp_uid_stats"];
+  s -> c -> r -> o -> e -> i;
+  m1 -> s; m2 -> o; m2 -> e; m3 -> e; e -> m4;
+  { rank=same; s; m1; } { rank=same; o; m2; } { rank=same; e; m3; } { rank=same; i; m4; }
+}

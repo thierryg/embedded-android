@@ -1,0 +1,26 @@
+// ch27-input.dot - the stages of InputFlinger, from InputManager.cpp
+digraph input {
+  rankdir=TB; nodesep=0.3; ranksep=0.32;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style=filled, fillcolor="#eeeeee"];
+  edge [fontname="Helvetica", fontsize=9.5];
+  dev [label="/dev/input/event0 ... eventN", fillcolor="#fff2cc"];
+  hub [label="EventHub\nepoll, inotify, configuration files", fillcolor="#e2f0d9"];
+  reader [label="InputReader: thread \"InputReader\"\none InputDevice per device, one InputMapper per function", fillcolor="#e2f0d9"];
+  {rank=same; palm; choreo}
+  palm [label="UnwantedInteractionBlocker\nrejects the palm", group=l];
+  choreo [label="PointerChoreographer\nmouse pointer, touch spots", group=r];
+  {rank=same; metrics; proc}
+  metrics [label="InputDeviceMetricsCollector\nstatistics of use", group=l];
+  proc [label="InputProcessor\nclassification by a HAL", group=r];
+  {rank=same; filter; button}
+  filter [label="InputFilter (Rust)\nslow, bounce, sticky keys", group=l];
+  button [label="MotionButtonInterceptor", group=r];
+  disp [label="InputDispatcher: thread \"InputDispatcher\"\nfinds the window, queues, watches the delay", fillcolor="#dbe9f6"];
+  {rank=same; sf; ch; pol}
+  pol [label="system_server\nPhoneWindowManager", fillcolor="#e8e0f0"];
+  ch [label="InputChannel\none pair of sockets per window", fillcolor="#f8d7da"];
+  sf [label="SurfaceFlinger\nlist of windows, with position", fillcolor="#e8e0f0"];
+  dev -> hub -> reader -> palm; palm -> choreo -> proc;
+  metrics -> proc [dir=back]; metrics -> filter; filter -> button; filter -> disp [style=invis]; button -> disp;
+  pol -> disp [dir=both, label="policy"]; disp -> ch; sf -> disp [label="onWindowInfosChanged()"];
+}

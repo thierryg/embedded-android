@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml - a static overlay: enabled at boot, without any command -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.example.opal.settings.overlay">
+    <overlay android:targetPackage="org.example.opal.settings" android:isStatic="true"
+        android:priority="1" />
+</manifest>

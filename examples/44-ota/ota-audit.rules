@@ -1,0 +1,55 @@
+# ota-audit.rules - what an update needs. Fields, separated by " | ":
+#
+#   device  | level | group | fact of ota-facts.sh | value (regular expression) | what is checked | cause
+#   product | level | group | -  | text to find in the makefiles or fstab files | what is checked | cause
+#
+# level: MISSING, updates cannot work; WARNING, they work but the product is not ready.
+
+device | MISSING | build | ab_update | ^true$ | the build is A/B (ro.build.ab_update) | AB_OTA_UPDATER is false in BoardConfig.mk
+device | MISSING | build | partitions | . | list of updated partitions | AB_OTA_PARTITIONS is empty
+device | MISSING | build | absent | ^none$ | every partition of the list has two slots | the partition table, or the groups of super, do not contain them
+device | MISSING | build | dynamic | ^true$ | dynamic partitions | PRODUCT_USE_DYNAMIC_PARTITIONS is not set
+device | MISSING | build | virtual_ab | ^true$ | Virtual A/B | the product does not inherit virtual_ab_ota/vabc_features.mk
+device | WARNING | build | compression | ^true$ | compressed snapshots | same cause: the snapshots need much more space in /data
+device | WARNING | build | userspace | ^true$ | snapshots managed by snapuserd | same cause
+device | MISSING | boot | slot | ^_[ab]$ | the bootloader gives the slot (androidboot.slot_suffix) | the bootloader has no slot support
+device | MISSING | boot | slots | ^2$ | the boot control HAL answers | the HAL android.hardware.boot is absent, or not in the VINTF manifest
+device | MISSING | boot | successful | ^yes$ | the running slot is marked successful | the start did not finish: vold commits the checkpoint after sys.boot_completed
+device | MISSING | boot | misc | ^yes$ | partition misc | it is not in the partition table: no message to the bootloader, no state of the slots
+device | MISSING | boot | metadata | ^yes$ | /metadata is mounted | no partition metadata, or no entry in the fstab: the state of the snapshots is stored there
+device | MISSING | programs | engine | ^running$ | update_engine runs | the package is not installed, or init found no slot_suffix
+device | WARNING | programs | verifier | ^yes$ | update_verifier | needed without userspace snapshots; with them, snapuserd reads all the blocks
+device | MISSING | programs | snapuserd | ^yes$ | snapuserd | the package is not installed: the snapshots cannot be read after the restart
+device | WARNING | programs | postinstall | ^yes$ | otapreopt_script | the applications are compiled after the restart, which will be slow
+device | MISSING | fstab | fstab_slotselect | ^none$ | slotselect on the logical partitions | the old slot would be mounted after the update
+device | MISSING | fstab | fstab_first_stage_mount | ^none$ | first_stage_mount on the logical partitions | the first stage of init does not create the snapshots
+device | MISSING | fstab | fstab_avb | ^none$ | avb on the logical partitions | no dm-verity: a damaged update is not detected
+device | WARNING | fstab | checkpoint | ^(fs|block)$ | checkpoint on /data | without it, a new version that fails has already changed the data of the old one
+device | MISSING | kernel | kernel_dm | ^yes$ | device mapper | CONFIG_BLK_DEV_DM
+device | MISSING | kernel | kernel_verity | ^yes$ | dm-verity | CONFIG_DM_VERITY
+device | MISSING | kernel | kernel_user | ^yes$ | block device served by a process | CONFIG_BLK_DEV_UBLK or CONFIG_DM_USER
+device | MISSING | client | package_dir | ^system:cache 770$ | /data/ota_package | created by init.rc: the updater writes there, update_engine reads
+device | MISSING | client | certificates | ^[1-9] | certificates of the packages (otacerts.zip) | the package otacerts is not installed
+device | MISSING | client | client | [a-z] | an application with the permission RECOVERY | AOSP has no updater: write one, privileged, with its allowlist
+device | WARNING | product | test_key | ^no$ | the packages are not signed by the test key | PRODUCT_DEFAULT_DEV_CERTIFICATE still points to the public key of AOSP
+device | WARNING | product | bootloader | ^locked$ | the bootloader is locked | an unlocked device accepts any image: normal for development only
+device | WARNING | state | verity | ^enforcing$ | dm-verity is enforcing | disabled by adb, or damaged blocks were found
+device | MISSING | state | overlay | ^0$ | no overlay on the partitions | "adb remount" was used: update_engine refuses with the error 64
+device | WARNING | state | merge | ^none$ | no merge in progress | the previous update is not finished: the next one waits
+
+product | MISSING | build | - | ^[ ]*AB_OTA_PARTITIONS *[+:]= | AB_OTA_PARTITIONS | nothing would be updated
+product | MISSING | build | - | virtual_ab_ota/(vabc_features|compression|compression_with_xor|launch|launch_with_vendor_ramdisk)\.mk | inherits a makefile of virtual_ab_ota | no Virtual A/B
+product | MISSING | build | - | ^[ ]*PRODUCT_USE_DYNAMIC_PARTITIONS *:= *true | PRODUCT_USE_DYNAMIC_PARTITIONS | Virtual A/B needs dynamic partitions
+product | MISSING | build | - | ^[ ]*BOARD_SUPER_PARTITION_SIZE *:= | BOARD_SUPER_PARTITION_SIZE | size of the partition super
+product | MISSING | build | - | ^[ ]*BOARD_SUPER_PARTITION_GROUPS *:= | BOARD_SUPER_PARTITION_GROUPS | groups of dynamic partitions
+product | MISSING | boot | - | (com\.android\.hardware\.boot|boot-service) | boot control HAL | bootctl and update_engine cannot change the slot
+product | MISSING | boot | - | boot-service[a-z0-9._]*_recovery | boot control HAL in recovery | no sideload, no fastbootd set_active
+product | MISSING | recovery | - | ^[ ]*(BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT|BOARD_USES_RECOVERY_AS_BOOT) *:= *true | recovery without its own partition | an A/B device has no slot-less recovery
+product | MISSING | recovery | - | update_engine_sideload | update_engine_sideload | "adb sideload" cannot install a package
+product | WARNING | build | - | RUN_POSTINSTALL_system=true | AB_OTA_POSTINSTALL_CONFIG for system | the applications are compiled after the restart
+product | WARNING | build | - | checkpoint_gc | checkpoint_gc | the first start with a checkpoint may lack free space on f2fs
+product | MISSING | fstab | - | logical.*slotselect|slotselect.*logical | logical partitions with slotselect | the old slot would be mounted
+product | MISSING | fstab | - | /metadata .*first_stage_mount | /metadata in the first stage | the snapshots cannot be found
+product | WARNING | fstab | - | /data .*checkpoint= | checkpoint on /data | the data are not protected during the first start
+product | WARNING | keys | - | ^[ ]*PRODUCT_DEFAULT_DEV_CERTIFICATE *:= | PRODUCT_DEFAULT_DEV_CERTIFICATE | the packages are signed by the public test key
+product | MISSING | client | - | [Uu]pdater | an updater application | AOSP has none

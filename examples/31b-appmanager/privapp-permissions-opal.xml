@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- privapp-permissions-opal.xml - the privileged permissions granted to the two applications of the product.
+     A permission requested by a privileged application and absent from such a file stops the boot. -->
+<permissions>
+    <privapp-permissions package="org.example.opal.updater">
+        <permission name="android.permission.REBOOT" />
+        <permission name="android.permission.RECOVERY" />
+    </privapp-permissions>
+    <privapp-permissions package="org.example.opal.apps">
+        <permission name="android.permission.CHANGE_COMPONENT_ENABLED_STATE" />
+        <permission name="android.permission.DELETE_PACKAGES" />
+        <permission name="android.permission.FORCE_STOP_PACKAGES" />
+        <permission name="android.permission.INSTALL_PACKAGES" />
+        <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND" />
+    </privapp-permissions>
+</permissions>

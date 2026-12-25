@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- values.xml - one resource of each kind of value. -->
+<resources>
+    <string name="app_name">Sample</string>
+    <string name="welcome">Hello <b>world</b></string>
+    <color name="background">#fff8f8f8</color>
+    <dimen name="margin">16dp</dimen>
+    <dimen name="text">14.5sp</dimen>
+    <fraction name="ratio">25%</fraction>
+    <integer name="answer">42</integer>
+    <integer name="minus">-1</integer>
+    <bool name="wide">false</bool>
+    <item name="speed" type="dimen" format="float">1.5</item>
+    <array name="sizes">
+        <item>@dimen/margin</item>
+        <item>@dimen/text</item>
+    </array>
+    <plurals name="files">
+        <item quantity="one">one file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+    <attr name="mode">
+        <enum name="slow" value="0" />
+        <enum name="fast" value="1" />
+    </attr>
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:colorAccent">@color/background</item>
+        <item name="mode">fast</item>
+    </style>
+    <!-- only these resources may be replaced by an overlay that has the same signature -->
+    <overlayable name="Look">
+        <policy type="signature">
+            <item type="color" name="background" />
+        </policy>
+    </overlayable>
+</resources>

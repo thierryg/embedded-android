@@ -1,0 +1,17 @@
+// ch09-outputs.dot - from the installed files to the packages that leave the build
+digraph outputs {
+  rankdir=TB; nodesep=0.22; ranksep=0.4;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style=filled, fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=9.5];
+  dirs [label="staging directories\nsystem/ vendor/ product/ ..."]; kern [label="kernel, modules,\ndevice tree"];
+  fs [label="file system images\nsystem.img, vendor.img ...", fillcolor="#e2f0d9"];
+  bi [label="boot images\nboot.img, vendor_boot.img ...", fillcolor="#e2f0d9"];
+  vb [label="vbmeta.img", fillcolor="#e2f0d9"]; sup [label="super.img", fillcolor="#e2f0d9"];
+  tf [label="target_files.zip\nthe files, the images,\nand META/misc_info.txt", fillcolor="#fff2cc"];
+  img [label="-img.zip\nfor fastboot", fillcolor="#e8e0f0"]; ota [label="-ota.zip\nfor the updater", fillcolor="#e8e0f0"];
+  sg [label="signed target_files.zip", fillcolor="#fff2cc"];
+  dirs -> fs [label=" mkfs.erofs"]; dirs -> bi [label=" ramdisk"]; kern -> bi [label=" mkbootimg"];
+  fs -> vb [label=" avbtool"]; bi -> vb; fs -> sup [label=" lpmake"];
+  dirs -> tf; vb -> tf; sup -> tf [style=invis];
+  tf -> sg [label=" sign_target_files_apks"]; sg -> img [label=" img_from_target_files"]; sg -> ota [label=" ota_from_target_files"];
+}

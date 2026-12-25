@@ -1,0 +1,34 @@
+// vendor/example/opal/java/Android.bp - a Java library, and a shared library with a checked API
+
+// [snippet:java]
+// Compiled into the application that uses it (static_libs): there is no file on the device.
+java_library {
+    name: "opal-colors",
+    srcs: ["src/org/example/opal/colors/*.java"],
+    sdk_version: "current", // only the public API
+    min_sdk_version: "35",
+    lint: {
+        strict_updatability_linting: true,
+    },
+}
+
+// A library that applications name in <uses-library>. It is installed as a jar with the XML file
+// that declares it, and its public API is recorded in api/*.txt. A change of the API fails
+// the build until "m update-api" is run and the new files are reviewed.
+java_sdk_library {
+    name: "org.example.opal.client",
+    srcs: ["src/org/example/opal/client/*.java"],
+    api_packages: ["org.example.opal.client"],
+    libs: ["org.example.opal-V1-java"],
+    sdk_version: "system_current",
+    system_ext_specific: true,
+    public: {
+        enabled: true,
+    },
+    // No version was released yet. Later, prebuilt_apis gives the released API files instead, and
+    // the build verifies that the new API is compatible with them.
+    unsafe_ignore_missing_latest_api: true,
+    visibility: ["//visibility:public"],
+}
+
+// [/snippet]

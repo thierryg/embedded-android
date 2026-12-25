@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AndroidManifest.xml - the same small service, started by the four zygotes of the system. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.example.species">
+    <uses-sdk android:minSdkVersion="37" android:targetSdkVersion="37" />
+    <!-- [snippet:preload] -->
+    <application android:label="Species" android:extractNativeLibs="false"
+        android:zygotePreloadName="org.example.species.Preload"
+        android:zygotePreloadNativeLib="libspecies.so"
+        android:zygotePreloadNativeFunc="species_preload">
+        <!-- [/snippet] -->
+
+        <!-- 1. managed code, forked by the zygote -->
+        <service android:name=".Managed" android:process=":managed"
+            android:isolatedProcess="true" android:exported="false" />
+
+        <!-- 2. managed code, forked by a zygote that belongs to this application -->
+        <service android:name=".ManagedPreloaded" android:process=":managed2"
+            android:isolatedProcess="true" android:useAppZygote="true" android:exported="false" />
+
+        <!-- [snippet:native] -->
+        <!-- 3. no virtual machine at all, forked by zygote_next. There is no class Native. -->
+        <service android:name=".Native" android:process=":native"
+            android:isolatedProcess="true" android:nativeService="true" android:exported="false">
+            <property android:name="android.app.PROPERTY_NATIVE_SERVICE_LIBRARY_NAME"
+                android:value="libspecies.so" />
+        </service>
+        <!-- [/snippet] -->
+
+        <!-- 4. the same, forked by a native zygote of this application -->
+        <service android:name=".NativePreloaded" android:process=":native2"
+            android:isolatedProcess="true" android:nativeService="true"
+            android:useAppZygote="true" android:exported="false">
+            <property android:name="android.app.PROPERTY_NATIVE_SERVICE_LIBRARY_NAME"
+                android:value="libspecies.so" />
+        </service>
+    </application>
+    <instrumentation android:name=".Report" android:targetPackage="org.example.species" />
+</manifest>

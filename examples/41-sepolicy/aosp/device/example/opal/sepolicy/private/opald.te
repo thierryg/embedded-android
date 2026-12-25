@@ -1,0 +1,29 @@
+# opald.te - domain of the daemon opald, in a directory of SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS.
+
+# [snippet:domain]
+# The domain, the label of the program, and the transition: init starts opald_exec in opald.
+type opald, domain, coredomain;
+type opald_exec, system_file_type, exec_type, file_type;
+init_daemon_domain(opald)
+
+# Its files under /data/misc/opal: no other domain knows this type.
+type opal_data_file, file_type, data_file_type, core_data_file_type;
+allow opald opal_data_file:dir rw_dir_perms;
+allow opald opal_data_file:file create_file_perms;
+
+# Its service: who may add it, and who may find it.
+type opald_service, service_manager_type;
+binder_use(opald)
+add_service(opald, opald_service)
+allow { system_server shell } opald_service:service_manager find;
+binder_call({ system_server shell }, opald)
+
+# One property that it may set.
+system_internal_prop(opal_prop)
+set_prop(opald, opal_prop)
+# [/snippet]
+
+# [snippet:guard]
+# Nobody else touches its files: a mistake in another file of the product stops the build.
+neverallow { domain -opald -init -vold_prepare_subdirs } opal_data_file:file no_rw_file_perms;
+# [/snippet]

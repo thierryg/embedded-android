@@ -1,0 +1,18 @@
+// ch41b-cgroup.dot - the four hierarchies of cgroups, and where one process is
+digraph cgroup {
+  graph [rankdir=TB, fontname="Helvetica", nodesep=0.2, ranksep=0.35];
+  node [shape=box, style=filled, fontname="Helvetica", fontsize=11, fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=10];
+  v2 [label="/sys/fs/cgroup\nversion 2: memory, freezer, BPF", fillcolor="#e2f0d9"];
+  sys [label="system/", fillcolor="#e2f0d9"]; apps [label="apps/", fillcolor="#e2f0d9"];
+  u1000 [label="uid_1000/", fillcolor="#e2f0d9"]; u10084 [label="uid_10084/", fillcolor="#e2f0d9"];
+  sf [label="pid_714/", fillcolor="#e2f0d9"]; la [label="pid_3062/\nmemory.high 2 GB\ncgroup.freeze 0", fillcolor="#e2f0d9"];
+  cpuset [label="/dev/cpuset\nversion 1: which cores"]; cpuctl [label="/dev/cpuctl\nversion 1: share, uclamp"];
+  blkio [label="/dev/blkio\nversion 1: disk"];
+  csys [label="system-background/"]; ctop [label="top-app/"]; ptop [label="top-app/"]; pfg [label="foreground/"];
+  psf [label="surfaceflinger", fillcolor="#fff2cc"]; pla [label="com.android.launcher3", fillcolor="#fff2cc"];
+  v2 -> sys -> u1000 -> sf; v2 -> apps -> u10084 -> la;
+  cpuset -> csys; cpuset -> ctop; cpuctl -> pfg; cpuctl -> ptop;
+  sf -> psf; csys -> psf; pfg -> psf; blkio -> psf;
+  la -> pla; ctop -> pla; ptop -> pla; blkio -> pla;
+}

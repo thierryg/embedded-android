@@ -1,0 +1,44 @@
+// vendor/example/opal/app/Android.bp - an application of the platform, its key, a prebuilt one
+
+// [snippet:app]
+android_app {
+    name: "OpalSettings",
+    srcs: ["src/**/*.java"],
+    resource_dirs: ["res"], // the default value
+    manifest: "AndroidManifest.xml", // the default value
+    sdk_version: "system_current", // public and system API; platform_apis: true gives all
+    certificate: ":org.example.opal.certificate",
+    static_libs: ["opal-colors"],
+    libs: ["org.example.opal.client.stubs"], // compile against the API, not the implementation
+    system_ext_specific: true,
+    privileged: true, // /system_ext/priv-app/OpalSettings/OpalSettings.apk
+    privapp_allowlist: "privapp_org.example.opal.settings.xml",
+    optimize: {
+        proguard_flags_files: ["proguard.flags"],
+    },
+}
+
+android_app_certificate {
+    name: "org.example.opal.certificate",
+    certificate: "opal", // opal.x509.pem and opal.pk8; a real key stays out of the tree
+}
+
+// The same application with another package name, for a second brand.
+override_android_app {
+    name: "OpalSettingsGarnet",
+    base: "OpalSettings",
+    package_name: "org.example.garnet.settings",
+}
+
+// An APK delivered by a partner, installed with its own signature.
+android_app_import {
+    name: "OpalPartnerApp",
+    apk: "OpalPartnerApp.apk",
+    presigned: true,
+    product_specific: true, // /product/app/OpalPartnerApp
+    dex_preopt: {
+        enabled: true,
+    },
+}
+
+// [/snippet]

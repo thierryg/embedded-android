@@ -1,0 +1,16 @@
+// ch31-kiosk.dot - the states of a kiosk
+digraph kiosk {
+  rankdir=LR; nodesep=0.35; ranksep=0.75;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style="filled,rounded", fillcolor="#e2f0d9"];
+  edge [fontname="Helvetica", fontsize=9.5];
+  normal [label="Ordinary device\nLOCK_TASK_MODE_NONE", fillcolor="#eeeeee"];
+  owner [label="Device with an owner\nallowlist, home, restrictions"];
+  locked [label="Lock task mode\nLOCK_TASK_MODE_LOCKED", fillcolor="#fff2cc"];
+  pinned [label="Pinned screen\nLOCK_TASK_MODE_PINNED", fillcolor="#dbe9f6"];
+  normal -> owner [label="setDeviceOwner\nbefore any account"];
+  owner -> locked [label="startLockTask()\nin an allowed package"];
+  locked -> owner [label="stopLockTask() by the\napplication, or package\nremoved from the list"];
+  normal -> pinned [label="startLockTask()\nwithout an owner"];
+  pinned -> normal [label="the user holds\ntwo keys"];
+  owner -> normal [label="clearDeviceOwnerApp(),\nfactory reset"];
+}

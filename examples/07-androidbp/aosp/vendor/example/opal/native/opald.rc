@@ -1,0 +1,5 @@
+# opald.rc - starts the daemon of the example with the class of the HALs
+service vendor.opald /vendor/bin/hw/opald
+    class hal
+    user nobody
+    group nobody

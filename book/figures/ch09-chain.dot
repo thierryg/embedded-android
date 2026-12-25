@@ -1,0 +1,17 @@
+// ch09-chain.dot - what vouches for what, from the key in the bootloader to a block of /system
+digraph chain {
+  rankdir=TB; nodesep=0.2; ranksep=0.45;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style=filled, fillcolor="#dbe9f6"];
+  edge [fontname="Helvetica", fontsize=9.5];
+  key [label="public key\nin the bootloader", fillcolor="#fff2cc"];
+  vb [label="vbmeta\nsigned"];
+  sys [label="vbmeta_system\nsigned"]; dl [label="vbmeta_vendor_dlkm,\nvbmeta_system_dlkm\nsigned"];
+  boot [label="boot, init_boot\nsigned (footer)"];
+  node [fillcolor="#e2f0d9"];
+  k [label="kernel,\nramdisk"]; vend [label="vendor, odm,\nodm_dlkm"]; vboot [label="vendor_boot,\npvmfw"];
+  s [label="system, system_ext,\nproduct"]; d [label="vendor_dlkm,\nsystem_dlkm"];
+  key -> vb [label=" signature"];
+  vb -> boot [label=" key"]; vb -> sys [label=" key"]; vb -> dl [label=" key"];
+  vb -> vboot [label=" hash"]; vb -> vend [label=" root of\n hash tree"];
+  boot -> k [label=" hash"]; sys -> s [label=" root of\n hash tree"]; dl -> d [label=" root of\n hash tree"];
+}

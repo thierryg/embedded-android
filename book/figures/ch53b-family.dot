@@ -1,0 +1,19 @@
+// ch53b-family.dot - which distribution is built on which one (default branches, December 2026)
+digraph family {
+  rankdir=LR; nodesep=0.14; ranksep=0.9;
+  node [fontname="Helvetica", fontsize=11, shape=box, style=filled, color="#555555", fillcolor="#dbe9f6"];
+  edge [color="#555555"];
+  aosp [label="AOSP\ntag android-17.0.0_rN", penwidth=2, fillcolor="#eeeeee"];
+  crdroid [label="crDroid, AxionAOSP, RisingOS Revived"];
+  evo [label="Evolution X", fillcolor="#fff2cc"];
+  eos [label="/e/OS, iodéOS, LineageOS for microG", fillcolor="#e2f0d9"];
+  way [label="Waydroid, KonstaKANG (Raspberry Pi)", fillcolor="#e8e0f0"];
+  los [label="LineageOS\n20 to 24.0", penwidth=2];
+  hard [label="GrapheneOS, CalyxOS", fillcolor="#e2f0d9"];
+  aospa [label="Paranoid Android\nwith projects of CodeLinaro"];
+  volt [label="VoltageOS"];
+  pixelos [label="PixelOS", fillcolor="#fff2cc"];
+  emb [label="TrebleDroid (GSI), raspberry-vanilla", fillcolor="#e8e0f0"];
+  aosp -> los; aosp -> hard; aosp -> aospa; aosp -> volt; aosp -> pixelos; aosp -> emb;
+  los -> crdroid; los -> evo; los -> eos; los -> way;
+}

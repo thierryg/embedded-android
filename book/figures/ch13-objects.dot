@@ -1,0 +1,17 @@
+// ch13-objects.dot - the main classes of init (system/core/init)
+digraph objects {
+    rankdir=TB; nodesep=0.35; ranksep=0.45;
+    node [fontname="Helvetica", fontsize=9, shape=record, style=filled, fillcolor="#dbe9f6", color="#555555"];
+    edge [fontname="Helvetica", fontsize=9, color="#555555"];
+    parser [label="{Parser|ParseConfig(path)\l|one SectionParser per keyword\l}", fillcolor="#eeeeee"];
+    am [label="{ActionManager|actions_\levent_queue_\lcurrent_executing_actions_\l|QueueEventTrigger()\lQueueAllPropertyActions()\lExecuteOneCommand()\l}"];
+    action [label="{Action|event_trigger_\lproperty_triggers_\loneshot_\lsubcontext_\l|CheckEvent()\lExecuteCommand()\l}"];
+    cmd [label="{Command|func_\largs_\lline_\l|InvokeFunc()\l}"];
+    sl [label="{ServiceList|services_\l|FindService()\lFindInterface()\l}", fillcolor="#e2f0d9"];
+    svc [label="{Service|name_, classnames_\lflags_, pid_\lproc_attr_, seclabel_\lsockets_, files_\lonrestart_\l|Start(), Stop()\lReap(), Restart()\l}", fillcolor="#e2f0d9"];
+    sub [label="{Subcontext|context_, pid_\l|Execute()\l}", fillcolor="#e8e0f0"];
+    parser -> am [label="on"]; parser -> sl [label="service"];
+    am -> action [label="*"]; action -> cmd [label="*, in order"];
+    sl -> svc [label="*"];
+    action -> sub [label="vendor"];
+}

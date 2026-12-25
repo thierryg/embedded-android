@@ -1,0 +1,20 @@
+// ch27-classes.dot - the tree of containers of WindowManager, by class
+digraph classes {
+  rankdir=BT; nodesep=0.28; ranksep=0.42;
+  node [fontname="Helvetica", fontsize=10.5, shape=box, style=filled, fillcolor="#eeeeee"];
+  edge [arrowhead=empty, fontname="Helvetica", fontsize=9.5];
+  cc [label="ConfigurationContainer\nsize, density, locale, inherited", fillcolor="#fff2cc"];
+  wc [label="WindowContainer\nparent, children, one SurfaceControl", fillcolor="#fff2cc"];
+  root [label="RootWindowContainer\nall the displays"];
+  da [label="DisplayArea\na range of layers"];
+  dc [label="DisplayContent\none display", fillcolor="#dbe9f6"];
+  tda [label="TaskDisplayArea\nwhere the tasks are"];
+  tf [label="TaskFragment\na part of a task"];
+  task [label="Task\nwhat Overview shows", fillcolor="#e2f0d9"];
+  tok [label="WindowToken\nright to add windows"];
+  act [label="ActivityRecord\none activity", fillcolor="#e2f0d9"];
+  wall [label="WallpaperWindowToken"];
+  win [label="WindowState\none window of a client", fillcolor="#f8d7da"];
+  wc -> cc; root -> wc; da -> wc; tf -> wc; tok -> wc; win -> wc;
+  dc -> da; tda -> da; task -> tf; act -> tok; wall -> tok;
+}

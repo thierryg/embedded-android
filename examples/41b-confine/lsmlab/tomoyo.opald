@@ -1,0 +1,12 @@
+# tomoyo.opald - TOMOYO: a domain is the chain of the programs that led to a process.
+<kernel>
+use_profile 0
+use_group 0
+
+<kernel> /sbin/opald
+use_profile 3
+use_group 0
+file read /etc/opal.conf
+file read/write /var/opal/state
+misc env \*
+# Nothing else: no other file, no execution, no network. Signals are not controlled.

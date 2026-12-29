@@ -37,6 +37,7 @@ Every tool written in Python also exists in bash, with the same options and the 
 | [`03-notice`](03-notice/README.md) | The licenses of what is in the images |
 | [`04-apk`](04-apk/README.md) | Read an APK without the SDK |
 | [`04-app`](04-app/README.md) | A complete application, driven from the shell |
+| [`04-screen`](04-screen/README.md) | A screen, as an application sees it |
 | [`04b-apk-inspect`](04b-apk-inspect/README.md) | The map of an APK, its signing block, its resources |
 | [`04b-shared-library`](04b-shared-library/README.md) | One Java library, shared in every way |
 | [`04c-languages`](04c-languages/README.md) | One function, thirteen versions, one package |

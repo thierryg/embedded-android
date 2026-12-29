@@ -82,6 +82,28 @@ A phone with a screen lock may stay for hours between the third line and the las
 rings, and shows alarms, but nobody has typed the PIN, and the files protected by it stay encrypted
 ([chapter 47](#ch-storage)).
 
+### Compared with a PC and with embedded Linux {#sec-boot-compared}
+
+The first half of the sequence is that of any embedded system. Android differs after the kernel, and in the verification:
+
+| Step | PC with Linux | Embedded Linux | Android |
+|:------------------|:-------------------------|:-------------------------|:-----------------------------------|
+| First code | UEFI firmware in flash (BIOS in the past) | Boot ROM of the SoC | Boot ROM of the SoC |
+| Memory | Initialized by the firmware | First loader, often the SPL of U-Boot | First loader of the SoC vendor |
+| Bootloader | GRUB, systemd-boot, or none (EFI stub) | U-Boot, barebox | Loader of the vendor, or [GBL](#sec-boot-gbl) |
+| Description of the hardware | ACPI tables | Device tree | Device tree, and bootconfig for `init` |
+| Kernel | That of the distribution | Built for the board | [GKI](#ch-kernel), and modules of the vendor |
+| First file system | initramfs with tools to find the root | The root itself, or a small initramfs | Two ramdisks, generic and vendor; no shell |
+| First process | systemd, or another `init` | BusyBox `init`, systemd | `init` of Android |
+| What it starts | Units | Scripts or units | `.rc` files: daemons and HALs, then the Zygote |
+| Last step | Login prompt or desktop | Your application | `system_server`, home screen, `BOOT_COMPLETED` |
+| Verification | Secure Boot, until the kernel | If the product adds it | From the boot ROM to each block read from the system partitions |
+
+: Three systems, from power on to the user {#tbl-boot-compared}
+
+Two rows matter for a schedule. The Zygote and `system_server` have no equivalent on the left: they are the largest part of the boot time in [the table of dates](#tbl-boot-dates). And the last row explains why a file of
+an Android device cannot be corrected in place, as on the two other systems.
+
 ## Measure your own device {#sec-boot-measure}
 
 Android dates its own boot. `init` leaves the time of each stage, and of the first start of each

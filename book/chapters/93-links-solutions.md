@@ -38,6 +38,8 @@ Site | Content
 [Android common kernels](https://source.android.com/docs/core/architecture/kernel/android-common) | Branches, support dates, and compatibility with the platform versions
 [Android Automotive](https://source.android.com/docs/automotive) | Vehicle HAL, car services, power policy, software-defined vehicle
 [Android developers](https://developer.android.com/) | API reference, guides, and behavior changes of each version
+[Distribution dashboard](https://developer.android.com/about/dashboards) | The versions of OpenGL ES and Vulkan on the devices in use
+[Window size classes](https://developer.android.com/develop/ui/views/layout/use-window-size-classes) | The limits in dp, and how to choose a layout
 [Android Developers Blog](https://android-developers.googleblog.com/) | Announcements of versions and of policies
 [Kotlin](https://kotlinlang.org/docs/home.html) | Language reference, coroutines, compiler options
 [Kotlin and Java interoperability](https://developer.android.com/kotlin/interop) | How to write each language so that the other can call it
@@ -156,6 +158,8 @@ Site | Content
 [Media](https://source.android.com/docs/core/media) | Codecs, extractors, sandbox, DRM for the implementer
 [Camera](https://source.android.com/docs/core/camera) | The model of the camera HAL and its test suites
 [Connectivity](https://source.android.com/docs/core/connect) | Wi-Fi, Bluetooth, NFC, telephony, network
+[Wi-Fi Direct](https://developer.android.com/develop/connectivity/wifi/wifi-direct) | Discovery, group owner, and permissions, from the application
+[NFC basics](https://developer.android.com/develop/connectivity/nfc/nfc) | NDEF records, order of the intents, filters, rules for Web addresses
 [Carrier configuration](https://source.android.com/docs/core/connect/carrier) | Keys of an operator, and where they come from
 [Sensors](https://source.android.com/docs/core/interaction/sensors) | Types, reporting modes, batching, multi-HAL
 [Context hub](https://source.android.com/docs/core/interaction/contexthub) | Programs on a small processor with CHRE
@@ -345,6 +349,8 @@ Several answers depend on the device; these are those of the virtual device used
 5. The images in PNG (6,243 in `framework-res.apk`), some data files, and `resources.arsc`. PNG and similar formats are already compressed. `resources.arsc` is stored and aligned so that all processes map it in memory and share its pages; the installation of an application for Android 11 or later requires it.
 6. The installation fails: the digest of the APK does not match the signature (`INSTALL_PARSE_FAILED_NO_CERTIFICATES`). On the device, `base.apk` belongs to `system` with the SELinux type `apk_data_file`, so no application can write it, and the content is encrypted on the disk. There is no permanent check of each page on this device: `lsattr` shows `E` (encrypted) and not `V`; the installer enables fs-verity only for an APK that comes with its signature file `.idsig`. A process with the rights of the system could therefore modify it; only read-only partitions are protected by verified boot.
 7. A foreground service of an application: possible, but the user can stop it and its type limits it. A periodic job: no, the constraints and Doze create holes. A persistent system application, or better a native daemon started by `init` that records, with an application that only displays: the recording does not depend on the memory pressure nor on the framework. Choose the daemon if you build the image; the foreground service if you do not.
+8. At 160 dpi, 1 dp is one pixel: 1024 x 600 dp, *expanded* width and *medium* height, images `mdpi`. At 213 dpi, 769 x 451 dp: *medium* width and *compact* height, images `hdpi`, reduced, unless the application has `tvdpi`. The physical density of the
+   panel is about 170 dpi, so 160 respects the sizes intended by the designer; 213 makes everything larger, which can be right for a machine used with gloves.
 
 ## Application Formats and Shareable Libraries {.unnumbered}
 
@@ -758,6 +764,8 @@ Several answers depend on the device; these are those of the virtual device used
 5. `eth0` keeps the capabilities of the Internet (12, 13, 14, 15) and DHCP. `eth1` has the same list without 12, and `ip=10.0.0.2/24` without a gateway. The request asks for the transport `ETHERNET`, and `removeCapability(NET_CAPABILITY_INTERNET)`. The application then binds its sockets to this network.
 6. `android_setsocknetwork()`, with `android_getaddrinfofornetwork()` for the names. The mobile network must exist: `ConnectivityService` closes it when nothing asks for it, so a component must keep a request for this transport during the connection.
 7. On the server side: open the addresses of the validation in the firewall, or answer them locally with the code 204. On the device: an overlay of the `NetworkStack` resources gives the addresses of the customer's own server.
+8. The address causes `VIEW` and not `NDEF_DISCOVERED`, and Android 17 asks the user to confirm, unless your application is verified for `example.org`. In front of the reader, use `enableReaderMode()`: the tag goes to your activity without any dispatch,
+   and the tags do not change. If the application is not always in front, write in the tags an Android Application Record with its package name.
 
 ## Telephony {.unnumbered}
 

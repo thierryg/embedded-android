@@ -9,6 +9,8 @@ alone, because two tests had used the same application or the same screen, or af
 The first of these cases was also a defect of the example `33-audio-hal`: `halplay` waited for ever when another program
 was playing. It now stops and says why.
 
+Added after this run, and not in the totals: `04-screen`, December 25, 2026, 27 checks, nothing failed. It needs no device.
+
 ## Examples (`make check`)
 
 | Test | Result | Checks | Time |

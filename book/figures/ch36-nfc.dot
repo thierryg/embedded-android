@@ -1,0 +1,29 @@
+// ch36-nfc.dot - NfcDispatcher.dispatchTag(): the order of the tests, and who receives the tag.
+digraph nfc {
+    rankdir=LR; nodesep=0.22; ranksep=0.5;
+    node [fontname="Helvetica", fontsize=11, shape=box, style="filled,rounded", color="#555555", fillcolor="#dbe9f6", width=3.1];
+    edge [fontname="Helvetica", fontsize=10, color="#555555"];
+    subgraph tests {
+        tag [label="Tag present, screen on and unlocked", fillcolor="#eeeeee"];
+        front [label="Does the application in front ask for tags?"];
+        system [label="Bluetooth accessory, or Wi-Fi configuration?"];
+        aar [label="NDEF: does a record name a package?"];
+        web [label="NDEF: is it a Web address?"];
+        ndef [label="NDEF: does a filter match the type?"];
+        tech [label="Does a filter match the technology?"];
+        any [label="Does an activity accept every tag?"];
+        none [label="The tag is ignored", fillcolor="#f8d7da"];
+    }
+    node [fillcolor="#e2f0d9"];
+    a1 [label="The activity in front"];
+    a2 [label="The system: pairing, connection"];
+    a3 [label="This application, or its page in the store"];
+    a4 [label="VIEW: verified application,\nor the user confirms"];
+    a5 [label="NDEF_DISCOVERED"];
+    a6 [label="TECH_DISCOVERED"];
+    a7 [label="TAG_DISCOVERED"];
+    { rank=same; tag -> front [label=" "]; front -> system [label=" no"]; system -> aar [label=" no"]; aar -> web [label=" no"];
+      web -> ndef [label=" no"]; ndef -> tech [label=" no"]; tech -> any [label=" no"]; any -> none [label=" no"]; }
+    front -> a1 [label="yes"]; system -> a2 [label="yes"]; aar -> a3 [label="yes"]; web -> a4 [label="yes"];
+    ndef -> a5 [label="yes"]; tech -> a6 [label="yes"]; any -> a7 [label="yes"];
+}

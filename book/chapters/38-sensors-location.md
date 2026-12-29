@@ -38,6 +38,27 @@ The mode says when events come:
 
 : The reporting modes {#tbl-sensors-modes}
 
+### The axes {#sec-sensors-axes}
+
+The axes are attached to the *device*, held in its natural orientation: X to the right, Y to the top, Z out of the screen, toward the user. They do not turn when the display turns. The accelerometer measures the acceleration *minus gravity*, so a device
+that does not move does not read zero:
+
+| Position of the device, at rest | X | Y | Z |
+|:--------------------------------------------|------:|------:|------:|
+| Flat on a table, screen up | 0 | 0 | +9.81 |
+| Flat on a table, screen down | 0 | 0 | -9.81 |
+| Upright, in its natural orientation | 0 | +9.81 | 0 |
+| Upright, turned a quarter to the left | +9.81 | 0 | 0 |
+| In free fall | 0 | 0 | 0 |
+
+: What the accelerometer must give, in m/s² {#tbl-sensors-axes}
+
+This table is the first test of a new board, because the chip is rarely soldered in the direction of the screen. The correction, an exchange of axes and signs, belongs to the HAL or to its configuration, never to the applications. Two errors have typical signs: if the
+picture turns the wrong way, X and Y are exchanged or one sign is false; if the device seems upside down on a table, it is Z.
+
+The natural orientation is portrait for a phone, and usually landscape for a panel. An application that draws must therefore combine the axes with the rotation of the display: `SensorManager.remapCoordinateSystem()` does it. To separate gravity from the movement, use the virtual sensors
+`TYPE_GRAVITY` and `TYPE_LINEAR_ACCELERATION`; their sum is the accelerometer.
+
 ## Rate, batches, and power {#sec-sensors-rate}
 
 Reading is a loop on the queue:

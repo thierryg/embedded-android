@@ -161,6 +161,40 @@ Slides | Subject in 2014 | Now | What changed
 
 : The original slides and this book {#tbl-slides}
 
+## The prerequisites of Android development {.unnumbered}
+
+The second set has 111 slides, most of them a single diagram.
+
+Slides | Subject in 2014 | Now | What changed
+---|-------|----|--------
+1–5 | architecture: layers, processes, components | [chapter 2](#ch-arch) | Treble separates the vendor from the system; more programs are modules
+6–13, 16 | Dalvik, JAR and DEX, from Java to DEX | [chapter 27](#ch-art), [chapter 28](#ch-dex) | ART, D8 and R8; the comparison of the formats is made byte by byte
+8, 43 | two services drawn with all their processes: location, a log service in Java and C | [chapter 2](#ch-arch), [chapter 25](#ch-aidl), [chapter 37](#ch-new-service) | the HAL is in its own process; `/dev/log` has disappeared
+14, 34–36 | contents of an APK, build, signature | [chapter 5](#ch-app-formats), [chapter 4](#sec-apps-package) | `aapt2`, signatures v2 to v4, a debug certificate valid for 30 years
+17–19 | history and versions until 4.4 | [chapter 1](#ch-intro) | 18 more API levels, minor versions of the SDK
+20–27 | distribution of versions, sizes and names of the screens | [section on screens](#sec-apps-screens) | window size classes; only the graphics figures are still public
+28 | distribution of OpenGL ES | [section on the devices in use](#sec-apps-dashboards) | OpenGL ES 3.2 nearly everywhere, and Vulkan
+29 | Eclipse project | [chapter 4](#ch-apps), [chapter 5](#ch-app-formats) | Gradle or Soong; Eclipse ADT ended in 2015
+30–33 | manifest, its elements, permissions | [elements of the manifest](#sec-apps-manifest-elements), [chapter 48](#ch-security) | `<queries>`, `<profileable>`, permissions at run time, `exported` required
+37 | development for Android and for iOS | [the same path on an iPhone](#sec-apps-ios) | Swift; ART compiles on the device
+38–42 | Java and C, NDK, JNI | [chapter 16](#ch-sdk), [chapter 27](#ch-art), [chapter 5](#ch-app-formats) | CMake, 64 bits, pages of 16 KB, libraries mapped from the APK
+44–49 | boot, compared with Linux; order of the processes | [comparison](#sec-boot-compared), [chapter 17](#ch-boot), [chapter 20](#ch-bootcomplete) | verified boot, two stages, ramdisks, slots
+50–54 | life of an activity, saved state | [callbacks](#sec-apps-callbacks), [chapter 31](#ch-am) | the state is saved after `onStop()`
+55–57 | life of a service | [started, bound, or both](#sec-apps-service-life), [chapter 31](#sec-am-services) | limits in the background, types of foreground services
+58–63 | Binder: driver, service manager, proxy and stub | [chapter 24](#ch-binder), [chapter 25](#ch-aidl) | driver in Rust or C, stable AIDL, servers in four languages
+64–70 | intents, results, authenticator | [intents](#sec-apps-intents), [results](#sec-apps-result), [authenticator](#sec-apps-authenticator) | Activity Result API, explicit intents for services, visibility of packages
+71–74 | MediaCrypto and Widevine; comparison of the administration functions of six systems | [chapter 42](#sec-media-drm), [chapter 36](#ch-catalog), [chapter 48](#ch-security) | DRM plug-ins are HAL services; encryption, remote lock, and policies are now part of Android (device owner, work profile)
+75–77 | media: Stagefright, OpenMAX, AudioFlinger | [chapter 42](#ch-media), [chapter 41](#ch-audio) | Codec2, processes without privileges
+78–80 | camera: buffers, processing of the image | [chapter 43](#ch-camera) | HAL with requests and results, physical cameras
+81–84 | accelerometer: the axes | [axes](#sec-sensors-axes), [chapter 46](#ch-sensors) | the same axes; events by shared memory
+85–90 | RIL, `rild`, IMS | [chapter 45](#ch-telephony) | AIDL interfaces of the radio; voice on IMS only, in 4G and 5G
+91–94 | Wi-Fi, Wi-Fi Direct | [chapter 44](#sec-net-wifi), [Wi-Fi Direct](#sec-net-p2p) | module, AIDL HALs, address of the group owner chosen at run time
+95–101 | NFC: libraries, dispatch of a tag | [chapter 44](#sec-net-others), [dispatch](#sec-net-nfc-dispatch) | module, reader mode, confirmation of Web addresses
+102–110 | Bluetooth: BlueZ, Bluedroid, profiles | [chapter 44](#sec-net-bluetooth), [profiles](#sec-net-bt-profiles) | one process, partly in Rust; LE Audio
+111 | questions | | the exercises have [solutions](#app-solutions)
+
+: The slides of the prerequisites and this book {#tbl-slides-prerequisites}
+
 # Commands by Task {#app-commands}
 
 All these commands were executed on the version described in this book. `#` marks those that need root (a `userdebug` build). The reference cards in `refcards/` contain more
@@ -386,6 +420,7 @@ Tool, in `examples/` | What it does
 `02-journey/owners.py` | which partition owns the programs that run on an Android device
 `03-notice/notice.py` | which licenses are cited for the files of a partition of Android
 `04-apk/apk.py` | look inside an APK, byte by byte, without the SDK
+`04-screen/screen.py` | what a screen is for an application: size in dp, directory of the images, size class
 `04b-apk-inspect/apkmap.py` | what ../04-apk leaves out of an APK: the map of the file, the signing block, resources
 `05-manifest/manifest.py` | read a repo manifest, and fetch one directory of AOSP without repo
 `06-incremental/minisoong.py` | the stages of an incremental build of Android, in one page

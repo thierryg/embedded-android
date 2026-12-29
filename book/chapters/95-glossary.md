@@ -535,6 +535,9 @@ Domain verification
 Doze
 :   State of a device that is unused: network and jobs are stopped, except in short maintenance windows.
 
+dp (density-independent pixel)
+:   Unit of length of the user interface: one pixel at 160 dots per inch. A device with the density 420 has 2.625 pixels in one dp.
+
 DRM/KMS
 :   Subsystem of the kernel for displays: *Direct Rendering Manager* and *Kernel Mode Setting*. Not to be confused with the protection of content, also called DRM.
 
@@ -720,6 +723,9 @@ Gradle module metadata
 
 Gralloc
 :   Historical name of the graphics memory allocator: today the allocator HAL and the mapper library.
+
+Group owner
+:   In Wi-Fi Direct, the device that plays the part of the access point and gives the addresses.
 
 grsecurity
 :   Commercial set of hardening patches for Linux, public until April 2017. It includes PaX.
@@ -1042,6 +1048,9 @@ NativeActivity
 NativeAOT
 :   The compilation of a .NET program to machine code without a virtual machine; experimental on Android.
 
+NDEF
+:   NFC Data Exchange Format: the messages in an NFC tag, a list of records with a type.
+
 NDK
 :   Native Development Kit: Clang, headers, and stub libraries to compile C, C++, and assembly for Android outside of the platform.
 
@@ -1173,6 +1182,9 @@ Product flash
 
 Profile (ART)
 :   File `.prof` with the hot methods and the classes of an application, written by the runtime, read by `dex2oat`.
+
+Profile (Bluetooth)
+:   Definition of one use of Bluetooth: the protocols, and the role of each side. A2DP is music, HFP is calls.
 
 Project quota
 :   Counter of the space used by the files that carry the same project number, kept by the file system.
@@ -1602,6 +1614,12 @@ Waydroid
 
 Weaver
 :   HAL of a secure element that gives a secret against a key, with a delay that grows after each wrong try.
+
+Wi-Fi Direct
+:   Connection of Wi-Fi devices without an access point, also called P2P: one of them becomes the group owner.
+
+Window size class
+:   Name of an interval of widths or heights in dp (compact, medium, expanded...), used to choose a layout.
 
 Write amplification
 :   Bytes written in the flash cells, divided by the bytes that the application wrote.

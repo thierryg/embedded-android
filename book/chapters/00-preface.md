@@ -10,7 +10,7 @@ a car, a payment terminal, or a machine tool, and who must build it, start it, m
 ## Where it comes from {- #sec-origin}
 
 The starting point is a French course of 2014 by Thierry Gayet, *Embedded Android*: 626 slides, for Android 2.3 to 4.4 and the BeagleBone Black. A large part of it was derived from the courseware *Embedded Android* that Karim Yaghmour (Opersys) publishes under a free license,
-and that he also turned into a book [@yaghmour2013]. All the subjects of the course are treated here, in new words; [appendix A](#app-slides) says where each group of slides went.
+and that he also turned into a book [@yaghmour2013]. All the subjects of the course are treated here, in new words; [appendix A](#app-slides) says where each group of slides went. A second set of slides of the same period, *Prerequisites of Android Development* (111 slides), completes it: the life cycles, the manifest, the screens, and the diagrams of the radios.
 
 The course described a system in which `system.img` was one partition, HALs were `.so` files loaded by `system_server`, applications were executed by Dalvik, and an update replaced everything. Little of that remains. Binder, `init`, the Zygote, and `system_server` are still at the center, but
 Treble has separated the hardware from the system, updatable modules have separated the system from its own version, and SELinux and Verified Boot have closed what used to be open.

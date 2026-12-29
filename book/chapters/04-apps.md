@@ -105,6 +105,41 @@ of its creator*. It is a capability, held by `system_server`. If its creator lea
 receiver may fill in the rest and act in their name; since the API level 31, the creator must say `FLAG_IMMUTABLE` or
 `FLAG_MUTABLE`.
 
+### An activity that returns a result {#sec-apps-result}
+
+An intent also carries an answer. The caller asks for something (a photo, a contact, a file) without knowing who will do the work, and the other activity
+sends back a code and a second intent:
+
+```{.seq caption="A result between two applications" #fig-apps-result}
+participants: Caller, system_server, Camera application
+Caller -> system_server: startActivityForResult(IMAGE_CAPTURE, code)
+system_server: implicit intent: finds the activity
+system_server -> Camera application: onCreate(intent), extras
+Camera application: takes the picture
+Camera application -> system_server: setResult(RESULT_OK, data), finish()
+system_server -> Caller: onActivityResult(code, RESULT_OK, data)
+Caller -> system_server: explicit intent to its own second activity
+```
+
+The caller may have been destroyed while the other application was in front: a camera needs memory. Jetpack therefore separates the two halves.
+`registerForActivityResult()` declares the callback each time the activity is created, and `launch()` sends the request. The callback then exists again when the
+result arrives in a new process. The system below is the same.
+
+[Extras]{.idx key="Intent!extras"} are a `Bundle`, copied in a Binder transaction, whose buffer is limited to 1 MB for the whole process ([chapter 24](#ch-binder)). Send the URI of an image, never the image, and give the right
+to read it with `FLAG_GRANT_READ_URI_PERMISSION`.
+
+### An example that uses everything: an authenticator {#sec-apps-authenticator}
+
+The [account manager]{.idx key="AccountManager"} shows how a system service, a bound service, and an activity work together. An application that manages accounts declares a service with the action
+`android.accounts.AccountAuthenticator` and an XML file that names its type of account. When an account must be added:
+
+1. `AccountManagerService` binds to this service, whose `onBind()` returns `getIBinder()` of a subclass of `AbstractAccountAuthenticator`;
+2. it calls `addAccount()` through this Binder;
+3. the authenticator cannot display anything from a service, so it returns a `Bundle` whose key `KEY_INTENT` contains an intent for its login activity;
+4. the activity asks the user, then gives the final result to the `AccountAuthenticatorResponse` that it received in its extras.
+
+Remember the pattern: a service that needs the user returns an *intent*, and the caller, which is visible, starts it. Several interfaces of the platform use it.
+
 ## The life of an activity {#sec-apps-lifecycle}
 
 The user has one screen, and each new activity covers the previous one. The system tells each activity its state, by callbacks, in the main
@@ -147,6 +182,39 @@ org.example.journal 2333 Activity.onCreate title=Journal de bord restored=5
 The pid has changed, the counter has not. For a kiosk or a machine with one permanent screen, this mechanism explains why "the application lost its
 state during the night". Test it with `am kill`, and with the developer option "Don't keep activities".
 
+### The callbacks, and when the process may die {#sec-apps-callbacks}
+
+The callbacks form three nested intervals. Reserve and release each thing in the two methods of the same line:
+
+| Interval | From | To | What to reserve there |
+|:-------------------|:---------------|:---------------|:--------------------------------------------------|
+| Entire life | `onCreate()` | `onDestroy()` | The views, the connection to the data |
+| Visible | `onStart()` | `onStop()` | Animations, position, updates of the display |
+| In front | `onResume()` | `onPause()` | The camera, exclusive resources, the fast sensors |
+
+: The three intervals of an activity {#tbl-apps-intervals}
+
+The second question is when the system may kill the process without another line of code being executed. The documentation of the class `Activity` answers for each method:
+
+| Method | Called when | Killable after it | Next |
+|:----------------|:--------------------------------------------|:----------|:------------------------|
+| `onCreate()` | The activity is created, with the saved state if there is one | No | `onStart()` |
+| `onRestart()` | It was stopped, and will be visible again | No | `onStart()` |
+| `onStart()` | It becomes visible | No | `onResume()` or `onStop()` |
+| `onResume()` | It is in front and receives the input | No | `onPause()` |
+| `onPause()` | It loses the focus, but may still be visible | No | `onResume()` or `onStop()` |
+| `onStop()` | It is no longer visible | **Yes** | `onRestart()` or `onDestroy()` |
+| `onDestroy()` | It ends, or the system destroys this instance | **Yes** | nothing |
+
+: The callbacks of an activity (`Activity.java`, Android 17) {#tbl-apps-callbacks}
+
+Three consequences are often missed:
+
+- `onPause()` must be short: the next activity is not resumed before it returns. A paused activity can still be visible, for example behind a transparent one, and must continue to draw.
+- `onSaveInstanceState()` is not in the table because it is not always called: an activity that the user closes has no state to save. For applications that target the API level 28 or more, it
+  comes after `onStop()`. Write the documents of the user in a file or a database in `onStop()` at the latest; the `Bundle` is only for the state of the screen.
+- `onDestroy()` may never come. In it, `isFinishing()` separates an activity that ends from one that will be created again.
+
 ## Work without a screen {#sec-apps-background}
 
 A service does not mean a thread nor a process: it runs in the main thread of the application, unless it creates threads. In the manifest, `android:process=":worker"` puts
@@ -177,6 +245,23 @@ question is not "how do I write a service" but "which form of work will the syst
 
 The last line is the privilege of the manufacturer: an application of the system image, signed with the platform key, may be [persistent]{.idx key="application!persistent"}. It starts before the
 others and is restarted if it dies. Use it for one application, not for ten: each keeps its memory forever ([chapter 32](#ch-memory)).
+
+### Started, bound, or both {#sec-apps-service-life}
+
+A service has two reasons to exist, and lives as long as one of them remains.
+
+![The two lives of a service](figures/ch04-service.pdf){#fig-apps-service width=78%}
+
+- *Started*: `startService()` calls `onStartCommand()` each time, but the calls do not add up. One `stopService()`, or one `stopSelf()`, ends the service whatever the number of starts. `stopSelf(id)` ends it only if
+  `id` is the last request received: use this form when requests can overlap.
+- *Bound*: `bindService()` calls `onBind()` once, and gives the same `IBinder` to all clients. `onStartCommand()` is not called. When the last client leaves, `onUnbind()` is called. If it returns `true`, the next client
+  causes `onRebind()`.
+- *Both*: a music player is started to continue without a screen, and bound by the activity that displays its buttons. `onDestroy()` comes only when it is stopped *and* no client is bound with `BIND_AUTO_CREATE`.
+
+The value returned by `onStartCommand()` says what to do if the process dies: `START_NOT_STICKY` forgets the service, `START_STICKY` creates it again with a null intent, `START_REDELIVER_INTENT` creates it again with
+the last intent. [Chapter 31](#sec-am-services) gives the delays and the types of foreground services.
+
+### Two rules for broadcasts {#sec-apps-broadcast-rules}
 
 [Broadcasts]{.idx key="broadcast"} have two more rules. A package that is *stopped*, because it was never opened or because the user forced its stop,
 receives nothing:
@@ -213,6 +298,89 @@ width of at least 600 density-independent pixels). At run time, the best match i
 platform. The framework itself is a package of resources, `0x01`, in `framework-res.apk`; its file `config.xml` contains hundreds of
 parameters of the device. And a product may replace values without touching the package, with a [runtime resource
 overlay]{.idx} ([chapter 12](#ch-products)).
+
+### Screens: density, dp, and size classes {#sec-apps-screens}
+
+An application does not know the size of the screens on which it will run. It counts in [density-independent pixels]{.idx key="dp (density-independent pixel)"} (dp): one dp is one pixel at 160 dots per inch, and
+`pixels = dp x density / 160`. The *density* of a device is a number that the manufacturer chooses (`ro.sf.lcd_density`), near the physical one. The program `04-screen` applies the rules of the
+platform to the values that `wm size` and `wm density` print:
+
+```console
+$ ./screen.py 1080x2400 420
+scale      1 dp = 2.625 pixels
+size       411 x 914 dp, smallest width 411 dp
+drawables  xxhdpi (480 dpi)
+class      compact width, expanded height
+old name   normal
+$ ./screen.py 1280x800 160
+scale      1 dp = 1.000 pixels
+size       1280 x 800 dp, smallest width 800 dp
+drawables  mdpi (160 dpi)
+class      large width, medium height
+old name   xlarge
+```
+
+The phone has more pixels than the 10-inch panel, and only a third of its width: for the layout, only the dp count.
+
+**The images.** A drawable exists in several densities, and the system scales what it finds. The rule of Android 17 is short (`ResTable_config::isBetterThan()`): take the smallest density that is equal to or greater than the one of the screen,
+otherwise the largest that exists. Reducing an image is always preferred to enlarging it.
+
+```{.python include="04-screen/screen.py" snippet="bucket"}
+```
+
+| Qualifier | Density | Pixels for 1 dp | An icon of 48 dp |
+|:--------------|-----------:|---------------:|:-------------------------|
+| `ldpi` | 120 | 0.75 | 36 |
+| `mdpi` | 160 | 1 | 48 |
+| `tvdpi` | 213 | 1.33 | 64 |
+| `hdpi` | 240 | 1.5 | 72 |
+| `xhdpi` | 320 | 2 | 96 |
+| `xxhdpi` | 480 | 3 | 144 |
+| `xxxhdpi` | 640 | 4 | 192 |
+| `anydpi` | any | | A vector image: preferred to all others |
+| `nodpi` | any | | Never scaled |
+
+: The densities of the resources (`DisplayMetrics.java`) {#tbl-apps-densities}
+
+`DisplayMetrics` also contains 17 intermediate values, from 140 to 600, that devices use and for which no application prepares images.
+
+**The layout.** Three generations of rules exist, and you will meet all of them:
+
+| Rule | Since | Values |
+|:------------------------|:------------|:--------------------------------------------------------------|
+| `small`, `normal`, `large`, `xlarge` | 1.6 | Long side under 470 dp; the others; at least 640 x 480 dp; at least 960 x 720 dp |
+| `swNdp`, `wNdp`, `hNdp` | 3.2 | Smallest width, present width and height; usual limits: `sw600dp` (7 inches), `sw720dp` (10 inches) |
+| [Window size classes]{.idx key="window size class"} | Jetpack | Width: compact, medium (600 dp), expanded (840), large (1200), extra-large (1600). Height: compact, medium (480), expanded (900) |
+
+: Describing a size to an application [@apps-size-classes] {#tbl-apps-sizes}
+
+The last one describes the *window*, not the screen, because an application no longer owns the screen: split screen, desktop windows, foldable devices, external displays ([chapter 34](#ch-windows)).
+
+On a product with a fixed panel, choose the density first: it decides at once the size of the texts, whether SystemUI takes its form for tablets, and the number of columns of the launcher. Try values with `wm density N` before you write the property, and prefer
+a standard density, so that no image is scaled.
+
+### What the devices in use can do {#sec-apps-dashboards}
+
+The course showed the distribution of the versions, of the screens, and of OpenGL ES in December 2013. Google still publishes a part of these figures for the devices that use its store. The page consulted for this book, in December 2026, gives data that end on
+November 24, 2025 [@apps-dashboards]:
+
+| Graphics interface | Handheld devices | All devices | In December 2013 |
+|:-------------------------|-----------------:|-----------------:|:-----------------|
+| OpenGL ES 3.2 | 98.24 % | 94.64 % | |
+| OpenGL ES 3.1 | 0.39 % | 2.62 % | |
+| OpenGL ES 3.0 | 0.86 % | 0.80 % | 3.6 % |
+| OpenGL ES 2.0 | 0.49 % | 1.91 % | 96.3 % |
+| Vulkan 1.3 or more | 26.68 % | 26.81 % | did not exist |
+| Vulkan 1.1 | 62.09 % | 60.52 % | |
+| Vulkan 1.0.3 | 3.86 % | 3.82 % | |
+| No Vulkan | 7.37 % | 8.85 % | |
+
+: The highest version that each device supports {#tbl-apps-dashboards}
+
+The distribution of the versions of Android and of the screens is now in the Play Console, for each application (*Reach and devices*). An application declares the minimum that it needs in `<uses-feature android:glEsVersion>`, or with the feature
+`android.hardware.vulkan.version`, and the store does not offer it to other devices. [Chapter 40](#ch-graphics) describes what is behind these versions.
+
+### Views and Compose {#sec-apps-toolkits}
 
 On the screen, an activity owns a *window*, and the window contains a tree of [views]{.idx key="View"}: objects that measure themselves, place their children, and draw. There are two ways to
 write it.
@@ -310,6 +478,50 @@ The digest covers the whole file: if one byte changes, the installation is refus
 The format, byte by byte, the resources, the signature schemes from v1 to v4, and the libraries that can be shared are in [the chapter on
 the formats](#ch-app-formats); the DEX format is in [chapter 27](#ch-art).
 
+### The elements of the manifest {#sec-apps-manifest-elements}
+
+The parser of the platform (`ParsingPackageUtils.java`) decides which elements exist; it ignores the others with a line in the log. Those that you will meet:
+
+| Element | Parent | What it says |
+|:--------------------------|:--------------|:-----------------------------------------------------------------|
+| `<manifest>` | | Package name, version code, shared user ID (only in old system applications) |
+| `<uses-sdk>` | `manifest` | Minimum and target API levels; the build normally writes it |
+| `<uses-permission>` | `manifest` | Requests a permission; `maxSdkVersion` limits the request to old versions |
+| `<permission>`, `<permission-group>`, `<permission-tree>` | `manifest` | Defines a permission, with its protection level |
+| `<uses-feature>` | `manifest` | Hardware or software needed: a filter for the stores; the installation does not check it |
+| `<uses-configuration>`, `<supports-screens>`, `<compatible-screens>` | `manifest` | Old filters on keyboards and screens |
+| `<queries>` | `manifest` | The other packages that this one wants to see (level 30) |
+| `<instrumentation>` | `manifest` | A test program that runs in the process of a package |
+| `<overlay>` | `manifest` | This package replaces resources of another ([chapter 12](#ch-products)) |
+| `<protected-broadcast>` | `manifest` | Only the system may send this action; system packages only |
+| `<application>` | `manifest` | Class, theme, process, backup, debugging, heap; default values of the components |
+| `<activity>`, `<service>`, `<receiver>`, `<provider>` | `application` | The four components |
+| `<activity-alias>` | `application` | Another name, icon, or filter for an activity: keeps a shortcut when a class is renamed |
+| `<intent-filter>` | component | The implicit intents accepted: `<action>`, `<category>`, `<data>` |
+| `<meta-data>`, `<property>` | component | A value for another program that reads the manifest; also in `<application>` |
+| `<grant-uri-permission>`, `<path-permission>` | `provider` | Access to a part of the data |
+| `<uses-library>`, `<uses-native-library>` | `application` | A library of the device, in Java or native ([chapter 5](#ch-app-formats)) |
+| `<profileable>` | `application` | Allows `simpleperf` and Perfetto on a release build |
+
+: The useful elements of `AndroidManifest.xml` {#tbl-apps-manifest}
+
+In an application that targets the API level 31 or more, a component with an `<intent-filter>` must also have the attribute `android:exported`. Without it, the installation fails.
+
+### The same path on an iPhone {#sec-apps-ios}
+
+The course compared the two development chains. The difference that remains is the moment when machine code is made:
+
+| | Android | iOS |
+|:------------------------|:----------------------------------------------|:----------------------------------------------|
+| Languages of the system API | Kotlin, Java; C and C++ with the NDK | Swift, Objective-C, C, and C++ |
+| Product of the compiler | DEX bytecode for all processors, native libraries for each ABI | Machine code (Mach-O, arm64), by LLVM |
+| Machine code of the application | Made on the device by ART: at the installation, when idle, or during the execution ([chapter 27](#ch-art)) | Made by the developer |
+| Package | APK, a ZIP archive | IPA, a ZIP archive |
+| Certificate | Made by the developer; the store may hold the key | Issued by Apple, with a provisioning profile |
+| Start of a process | `fork()` of the Zygote, with the classes already loaded | A new process with shared system libraries |
+
+: Two ways from the source to the processor {#tbl-apps-ios}
+
 ## The commands of the platform engineer {#sec-apps-commands}
 
 Everything of this chapter can be done without touching the screen. Each command is a client of a service, often through `cmd`.
@@ -332,6 +544,9 @@ The course installed Eclipse with the ADT plug-in, created an emulator image, an
 in 2015 and DDMS was removed from the SDK. Android Studio with Gradle is the tool of application developers; the applications of the
 platform are built by Soong, with an `Android.bp`; and the examples of this book need neither of them: `aapt2`, `javac` or `kotlinc`, `d8`,
 and `apksigner` in a makefile (`examples/app.mk`). The four components and the intents, on the contrary, have not changed.
+
+Two details of the slides are out of date. They announced an `UnknownHostException` for an application without the permission `INTERNET`: the exception is now a `SecurityException` that names the missing permission. And the debug certificate of the
+tools expired after 365 days, which stopped many projects on their first birthday: it is now valid for 30 years.
 :::
 
 ::: exercises
@@ -346,4 +561,5 @@ and `apksigner` in a makefile (`examples/app.mk`). The four components and the i
    protects it on the device.
 7. A machine must record a sensor 24 hours a day, even when its screen shows another application. Compare three solutions from [the table](#tbl-apps-background),
    and choose.
+8. Your product has a panel of 1024 x 600 pixels, with a diagonal of 7 inches. With `04-screen/screen.py`, compare the densities 160 and 213. Which size class does the application receive in each case, and which images are used?
 :::

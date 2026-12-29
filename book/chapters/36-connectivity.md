@@ -311,6 +311,30 @@ For a new product, most of the work is in the vendor part: a mainline driver wit
 
 Useful commands: `cmd wifi help` lists more than a hundred, among which `status`, `connect-network`, `start-softap`, and `force-country-code`. The channels and the power depend on the country code. A device without a SIM card and without a configured code (`ro.boot.wificountrycode`) stays in the most restrictive mode, without most of the 5 GHz band.
 
+### Wi-Fi Direct {#sec-net-p2p}
+
+[Wi-Fi Direct]{.idx key="Wi-Fi Direct"} (P2P) connects devices without an access point: one of them becomes the access point. It is what a camera, a printer, or a machine without a network uses to talk to a tablet.
+`WifiP2pServiceImpl` is a second state machine, beside the one of the normal Wi-Fi, and speaks to the same `wpa_supplicant`:
+
+```{.seq caption="Two devices make a group" #fig-net-p2p}
+participants: Tablet, Machine
+Tablet -> Machine: probe requests: discoverPeers(), 120 s at most
+Machine -> Tablet: name, type of device
+Tablet -> Machine: negotiation: who is the group owner? (intent 0 to 15)
+Machine: group owner: network "DIRECT-xy-...", WPA key
+Tablet -> Machine: association, four-way handshake
+Tablet -> Machine: DHCP: the group owner gives the address
+Tablet -> Machine: TCP to the address of the group owner
+```
+
+- Each side gives an *intent*, from 0 to 15; the highest becomes the [group owner]{.idx key="Wi-Fi Direct!group owner"}. The default value of the platform is 6. A machine that must always play this role calls `createGroup()` and does not negotiate.
+- The group owner runs the same code as the tethering, `IpServer`, with a DHCP server. Its address is chosen at run time. Many programs suppose `192.168.49.1`, the fixed address of the old versions: read `groupOwnerAddress` in `WifiP2pInfo`, or
+  set `config_tether_enable_legacy_wifi_p2p_dedicated_ip` in an overlay of the product.
+- The application needs `NEARBY_WIFI_DEVICES` since the API level 33 (before, the position), and receives the changes as broadcasts.
+- A device without support for Wi-Fi Direct can join a group: for it, `DIRECT-xy-...` is an ordinary network, with a password.
+
+The interface is created when it is needed, and removed after 150 seconds without use. Whether the station and the group can work at the same time, and on which channels, depends on the driver: `iw list` prints the valid combinations.
+
 ## Bluetooth {#sec-net-bluetooth}
 
 The [Bluetooth]{.idx key="Bluetooth"} stack of Android is a program of its own. It is not BlueZ, and the `hci0` interface of Linux is normally not used. The whole stack is in the APEX `com.android.bt`: the class `BluetoothManagerService` in `system_server` decides when to start it, and everything else is in one process, `com.android.bluetooth`, with the UID `bluetooth`:
@@ -328,6 +352,31 @@ The older layers come from a commercial stack that Broadcom gave to Android, lat
 
 The best tool is the [snoop log]{.idx key="Bluetooth!snoop log"}, a copy of all HCI packets. `setprop persist.bluetooth.btsnooplogmode full` and a restart of Bluetooth produce `/data/misc/bluetooth/logs/btsnoop_hci.log`, which Wireshark opens. The default mode on this build, `filtered`, removes the contents of the user. `dumpsys bluetooth_manager` gives the state, and Cuttlefish has a virtual controller on the host (`rootcanal`), to which several virtual devices can connect.
 
+### The profiles {#sec-net-bt-profiles}
+
+A Bluetooth *profile* defines one use: which protocols, in which order, and which role for each side. In the process `com.android.bluetooth`, almost every profile is a service with its own directory (`android/app/src/com/android/bluetooth/`):
+
+| Use | Profile | Directory | Below it |
+|:-------------------------|:--------------------------|:------------------------|:--------------------------------|
+| Music | A2DP; AVRCP for the buttons | `a2dp`, `a2dpsink`, `avrcp`, `avrcpcontroller` | AVDTP and AVCTP, on L2CAP |
+| Calls | HFP | `hfp`, `hfpclient` | RFCOMM for the commands, SCO for the voice |
+| Music and calls on Bluetooth LE | LE Audio (BAP) | `le_audio`, `csip`, `vc`, `mcp`, `tbs` | GATT for the control, isochronous channels for the sound |
+| Hearing aids | ASHA, HAP | `hearingaid`, `hap` | L2CAP channels on LE; LE Audio |
+| Keyboard, mouse | HID | `hid` | L2CAP, or GATT |
+| Files, contacts, messages | OPP, PBAP, MAP | `opp`, `pbap`, `pbapclient`, `map`, `mapclient` | OBEX, on RFCOMM or L2CAP |
+| Network | PAN | `pan` | BNEP, on L2CAP |
+| Your own protocol | none | `gatt`; sockets | GATT, RFCOMM, or an L2CAP channel |
+
+: Profiles of the Bluetooth module {#tbl-net-bt-profiles}
+
+Many profiles have two roles, in two directories: a phone is the *source* of the music, a car or a speaker is the *sink*. The product chooses with properties, for example `bluetooth.profile.a2dp.source.enabled` and `bluetooth.profile.hfp.hf.enabled`. A profile that
+is not enabled does not exist for the applications. For a machine with a serial port over radio, two choices are simple: RFCOMM, the emulation of a serial line, or GATT, which every phone can use, iPhones included.
+
+::: {.history title="From the 2014 course"}
+Most diagrams of the course showed BlueZ: `bluetoothd`, reached through D-Bus, the protocols in the kernel, and `hciattach` to give the UART to it. Android 4.2 replaced all of it in 2012 by Bluedroid, in user space. If you port an old driver,
+the consequence is still visible: the kernel does not need its Bluetooth protocols, only a way to reach the controller.
+:::
+
 ## NFC, UWB, and Thread {#sec-net-others}
 
 These three radios have the same structure: a module of the platform that contains the protocol, and a HAL that carries messages without understanding them.
@@ -339,6 +388,23 @@ These three radios have the same structure: a module of the platform that contai
 **Thread.** [Thread]{.idx key="Thread (network)"} is a mesh network for low-power home devices, on IEEE 802.15.4, and the basis of Matter. The daemon `ot-daemon` is OpenThread compiled for Android, part of the Connectivity module; the HAL `IThreadChip` transports the *spinel* protocol to the radio. The class `ThreadNetworkControllerService` creates a TUN interface (`thread-wpan`) and presents the mesh as a network of type `THREAD`. With an infrastructure link, the device is a border router: `cmd thread_network help` shows the commands, and `cmd thread_network ot-ctl state` talks to the daemon.
 
 A product that does not have a radio must not declare its feature, for example `android.hardware.uwb`, and must remove the HAL. The framework then does not start the service, and saves its memory.
+
+### Which application receives a tag {#sec-net-nfc-dispatch}
+
+A tag is presented, and one application must react. The order is in `NfcDispatcher.dispatchTag()`:
+
+![How a tag finds its application (Android 17)](figures/ch36-nfc.pdf){#fig-net-nfc width=92%}
+
+- Nothing happens if the screen is off or locked. The antenna is normally not even polled.
+- The application in front is first. With `enableForegroundDispatch()` it receives an intent before all the others. With `enableReaderMode()` the dispatcher is not used at all: the tag goes directly to a callback. This is the right choice for
+  a terminal that has one application.
+- Two uses belong to the system: a tag that describes a Bluetooth accessory, and one that contains a Wi-Fi configuration.
+- Then the content decides. [NDEF]{.idx key="NDEF"} is the standard format of the messages in a tag: a list of records with a type. A record of the type *Android Application Record* names a package; it is started, or the store is opened at its page. Otherwise
+  the first record gives a MIME type or a URI, and the usual resolution applies, with the action `NDEF_DISCOVERED`.
+- Without an answer, the technology of the tag is used (`TECH_DISCOVERED`, with a list in an XML file), then `TAG_DISCOVERED`.
+
+The rules for Web addresses are new. Since Android 16, a tag with an `https` address sends `VIEW`, not `NDEF_DISCOVERED`; in Android 17, the user must confirm, except for a verified link of an application [@net-nfc-doc]. A product that started its application with an address
+in a tag must change: use an application record, or your own MIME type.
 
 ## Reading a network problem {#sec-net-debug}
 
@@ -379,4 +445,5 @@ The two sizes of the ping find an MTU problem, the gateway separates the local l
 5. Two ports: `eth0` goes to the company network, `eth1` to a machine at 10.0.0.1 without Internet. Write the overlay, and the `NetworkRequest` of the application that talks to the machine.
 6. A vendor daemon in C opens a TCP connection to a server. It must use the modem even when Wi-Fi is connected. Which function of the NDK (`android/multinetwork.h`) does it need, and which condition must the network fulfill?
 7. A customer has a firewall that blocks everything except its own servers. The tablets show "no Internet access", and applications refuse to work. Give two solutions, one on the server side.
+8. A badge reader must open your application when a tag is presented, and nothing else. The tags already contain the address `https://example.org/badge/17`. What happens in Android 17, and what do you change: the tags, the application, or both?
 :::

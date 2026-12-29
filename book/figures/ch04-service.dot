@@ -1,0 +1,21 @@
+// ch04-service.dot - the two lives of a service: started and bound.
+digraph service {
+    rankdir=TB; nodesep=0.5; ranksep=0.36;
+    node [fontname="Helvetica", fontsize=11, shape=box, style="filled,rounded", color="#555555", fillcolor="#dbe9f6"];
+    edge [fontname="Helvetica", fontsize=10, color="#555555"];
+    start [label="startService()", fillcolor="#eeeeee"];
+    bind [label="bindService()", fillcolor="#eeeeee"];
+    c1 [label="onCreate()"]; c2 [label="onCreate()"];
+    cmd [label="onStartCommand()\nonce for each start"];
+    onbind [label="onBind()\nonce, for all clients"];
+    run [label="Running\nuntil stopSelf() or stopService()", fillcolor="#e2f0d9"];
+    bound [label="Clients are bound\ncalls through the IBinder", fillcolor="#e2f0d9"];
+    unbind [label="onUnbind()\nthe last client has left"];
+    d1 [label="onDestroy()", fillcolor="#f8d7da"]; d2 [label="onDestroy()", fillcolor="#f8d7da"];
+    start -> c1 -> cmd -> run -> d1;
+    bind -> c2 -> onbind -> bound -> unbind -> d2;
+    run -> cmd [label="  another\n  start", style=dashed, constraint=false];
+    unbind -> bound [label="  onRebind()", style=dashed, constraint=false];
+    { rank=same; start; bind; } { rank=same; c1; c2; } { rank=same; cmd; onbind; }
+    { rank=same; run; bound; } { rank=same; d1; d2; }
+}
